@@ -38,7 +38,8 @@
     "modifiedPerson": {
      "id": 1
     }
-   }
+   },
+   "isValidElectronicInvoice": false
   }
  }
 }

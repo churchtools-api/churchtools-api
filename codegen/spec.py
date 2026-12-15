@@ -122,6 +122,9 @@ NAME_OVERRIDES: dict[str, tuple[str, str]] = {
     "post-finance-donators-donatorCoupleId": ("finance.donators", "create_receipts_for"),
     "delete-finance-donators-receipts": ("finance.donators", "delete_receipts"),
     "delete-finance-donators-donatorCoupleId": ("finance.donators", "delete_latest_receipt_for"),
+    "post-finance-clients-id-donation-receipt-tax-office-confirmation": ("finance.clients", "confirm_tax_office"),
+    "delete-finance-clients-id-donation-receipt-tax-office-confirmation": ("finance.clients", "revoke_tax_office"),
+    "post-donation-receipt-access-token": ("donation_receipt_access", "authorize"),
     # Images
     "get-images-fileId-hash": ("images", "get"),
     "get-images-fileId-hash-queryParams": ("images", "get_with_params"),
@@ -153,6 +156,7 @@ NAME_OVERRIDES: dict[str, tuple[str, str]] = {
     "post-tags-domainType": ("tags", "create"),
     "post-tags-domainType-domainId": ("tags", "attach_new"),
     "put-tags-domainType-domainId-tagId": ("tags", "attach"),
+    "put-tags-domainType-domainId": ("tags", "replace_for_object"),
     "put-tags-tagId": ("tags", "update"),
     "delete-tags-domainType-domainId-tagId": ("tags", "detach"),
     "delete-tags-tagId": ("tags", "delete"),
@@ -429,8 +433,8 @@ class Op:
     deprecated: bool
     tags: list[str] = field(default_factory=list)
     content_type: str = ""  # for result == "bytes"
-    # multipart/form-data upload: (name of the file field, other form fields)
-    upload: tuple[str, list[Field_]] | None = None
+    # multipart/form-data upload: (name of the file field, other form fields, whether it takes several files)
+    upload: tuple[str, list[Field_], bool] | None = None
     chain: tuple[str, ...] = ()
     name: str = ""
 
@@ -484,14 +488,17 @@ def collect_ops(spec: dict, schemas: Schemas) -> list[Op]:
             if "multipart/form-data" in rb.get("content", {}):
                 props = rb["content"]["multipart/form-data"].get("schema", {}).get("properties", {})
                 file_field = next(
-                    k for k, v in props.items() if v.get("type") == "array" and v.get("items", {}).get("format") == "binary"
+                    k
+                    for k, v in props.items()
+                    if v.get("format") == "binary"
+                    or (v.get("type") == "array" and v.get("items", {}).get("format") == "binary")
                 )
                 form = [
                     Field_(k, schemas.type_of(v, f"{op_name}Form{pascal(k)}"), False, clean_doc(v.get("description")), False, v.get("example"))
                     for k, v in props.items()
                     if k != file_field and not v.get("deprecated")
                 ]
-                upload = (file_field, form)
+                upload = (file_field, form, props[file_field].get("type") == "array")
 
             result, result_type, content_type = "none", None, ""
             for code in ("200", "201", "202", "204"):

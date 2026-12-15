@@ -173,7 +173,8 @@
     "translationArgs": {
      "actor": "Armin Adendorf",
      "title": "Nachfragen",
-     "personName": "ctrs-test Nachsorge"
+     "personName": "ctrs-test Nachsorge",
+     "groupName": "ctrs-test Seed-Gruppe 825a19"
     },
     "translatedTitle": "follow-up.deleted.history",
     "beforeAfterValues": [
@@ -257,7 +258,8 @@
     "translationArgs": {
      "actor": "Armin Adendorf",
      "title": "Nachfragen",
-     "personName": "ctrs-test Nachsorge"
+     "personName": "ctrs-test Nachsorge",
+     "groupName": "ctrs-test Seed-Gruppe 825a19"
     },
     "translatedTitle": "Armin Adendorf hat das Follow-up “Nachfragen” für ctrs-test Nachsorge verworfen.",
     "beforeAfterValues": [],
@@ -300,7 +302,8 @@
     "translationArgs": {
      "actor": "Armin Adendorf",
      "title": "Nachfragen",
-     "personName": "ctrs-test Nachsorge"
+     "personName": "ctrs-test Nachsorge",
+     "groupName": "ctrs-test Seed-Gruppe 825a19"
     },
     "translatedTitle": "Armin Adendorf hat das Follow-up “Nachfragen” für ctrs-test Nachsorge zurückgesetzt.",
     "beforeAfterValues": [
@@ -354,7 +357,8 @@
     "translationArgs": {
      "actor": "Armin Adendorf",
      "title": "Nachfragen",
-     "personName": "ctrs-test Nachsorge"
+     "personName": "ctrs-test Nachsorge",
+     "groupName": "ctrs-test Seed-Gruppe 825a19"
     },
     "translatedTitle": "Armin Adendorf hat das Follow-up “Nachfragen” für ctrs-test Nachsorge als erledigt markiert.",
     "beforeAfterValues": [],
@@ -398,7 +402,8 @@
      "actor": "Armin Adendorf",
      "title": "Nachfragen",
      "personName": "ctrs-test Nachsorge",
-     "newDueDate": "2026-11-06"
+     "newDueDate": "2026-11-06",
+     "groupName": "ctrs-test Seed-Gruppe 825a19"
     },
     "translatedTitle": "Armin Adendorf hat das Follow-up “Nachfragen” für ctrs-test Nachsorge verschoben.",
     "beforeAfterValues": [
@@ -452,7 +457,8 @@
     "translationArgs": {
      "actor": "Armin Adendorf",
      "title": "Nachfragen",
-     "personName": "ctrs-test Nachsorge"
+     "personName": "ctrs-test Nachsorge",
+     "groupName": "ctrs-test Seed-Gruppe 825a19"
     },
     "translatedTitle": "Armin Adendorf hat das Follow-up “Nachfragen” für ctrs-test Nachsorge geändert.",
     "beforeAfterValues": [
@@ -516,7 +522,8 @@
     "translationArgs": {
      "actor": "Armin Adendorf",
      "title": "Nachfragen, wie es geht",
-     "personName": "ctrs-test Nachsorge"
+     "personName": "ctrs-test Nachsorge",
+     "groupName": "ctrs-test Seed-Gruppe 825a19"
     },
     "translatedTitle": "Armin Adendorf hat das Follow-up “Nachfragen, wie es geht” für ctrs-test Nachsorge geplant.",
     "beforeAfterValues": [

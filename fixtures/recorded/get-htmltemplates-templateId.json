@@ -24,7 +24,9 @@
     "modifiedPerson": {
      "id": 1
     }
-   }
+   },
+   "signatureType": null,
+   "contentVersion": 1
   }
  }
 }

@@ -195,8 +195,11 @@ def python_params(op: Op) -> list[PyParam]:
     elif op.body is not None:
         out.append(PyParam("body", "", "body", op.body, op.body_required, ""))
     if op.upload is not None:
-        file_field, form = op.upload
-        out.append(PyParam("upload", file_field, unique("files", taken), ANY, True, "Files to upload."))
+        file_field, form, multiple = op.upload
+        if multiple:
+            out.append(PyParam("upload", file_field, unique("files", taken), ANY, True, "Files to upload."))
+        else:
+            out.append(PyParam("upload", file_field, unique("file", taken), ANY, True, "File to upload."))
         for f in form:
             out.append(PyParam("form", f.json_name, unique(py_ident(f.json_name), taken), f.type, False, f.doc, f.example))
     return out
@@ -224,8 +227,12 @@ def python_method(op: Op) -> list[str]:
                 sig_kw.append((1, f"{p.py}: {base} = None"))
             query_items.append(f"({p.wire!r}, {p.py})")
         elif p.kind == "upload":
-            sig_kw.append((0, f"{p.py}: _t.Sequence[Upload]"))
-            upload_expr = p.py
+            if op.upload[2]:
+                sig_kw.append((0, f"{p.py}: _t.Sequence[Upload]"))
+                upload_expr = p.py
+            else:
+                sig_kw.append((0, f"{p.py}: Upload"))
+                upload_expr = f"[{p.py}]"
         elif p.kind == "form":
             sig_kw.append((1, f"{p.py}: {ann if ann.startswith('_t.Optional[') else f'_t.Optional[{ann}]'} = None"))
             form_items.append(f"({p.wire!r}, {p.py})")

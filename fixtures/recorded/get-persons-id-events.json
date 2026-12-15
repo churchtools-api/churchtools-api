@@ -68,7 +68,7 @@
       "name": "Armin Adendorf",
       "serviceId": 6,
       "serviceName": "Ton",
-      "index": null,
+      "index": 1,
       "isValid": true,
       "isAccepted": false,
       "comment": null,

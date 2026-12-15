@@ -6,8 +6,10 @@ fails, its reason ends up in the results and the others still run. `Seed.remove(
 deletes everything again and restores changed settings, in reverse order.
 
 Side effects worth knowing on a real instance: enabling QR check-in creates
-tickets for the members, and the sync module and an eUBP business number are
-switched on temporarily.
+tickets for the members, and the sync module, membership automations and an
+eUBP business number are switched on temporarily. The signature type of the
+first donation-receipt cover letter is confirmed as "inserted" and stays so
+(the server does not accept resetting it).
 """
 
 from __future__ import annotations
@@ -118,6 +120,8 @@ class Seed:
         self.undo("dynamic ruleset", lambda: c.dynamic_groups.delete_ruleset(gid))
         for path in ("/dynamicgroups/{groupId}/ruleset", "/dynamicgroups/{groupId}/status"):
             self.paths[(path, "groupId")] = gid
+        # Converting a dynamic group into an automation needs exactly one rule, as here.
+        self.paths[("/groups/{groupId}/members/automation/migration-preview", "groupId")] = gid
 
         self.step("membership document template", lambda: self.document_template(gid))
 
@@ -166,6 +170,88 @@ class Seed:
         self.undo("absence", lambda: c.persons.absences.delete(me, absence.id))
         c.persons.devices.update(me, f"{PREFIX}-device", type_="FCM")
         self.undo("device", lambda: c.persons.devices.delete(me, f"{PREFIX}-device"))
+
+    def membership_automation(self) -> None:
+        """A disabled automation (adds the current user, keeps everyone else) with one preview run."""
+        me = self.me
+        if not self.raw("GET", "/config").get("feature_probe_automations"):
+            self.raw("PUT", "/config", {"feature_probe_automations": True})
+            self.undo("automation feature", lambda: self.raw("PUT", "/config", {"feature_probe_automations": False}))
+        gid = self.group("Automatisierung")  # deleting the group deletes its automation and runs
+        keep = {"default": {"operation": "keep"}}
+        definition = {
+            "schemaVersion": 1,
+            "scope": {"includeArchivedPersons": False, "includeDeceasedPersons": False},
+            "rules": [
+                {
+                    "id": "me",
+                    "name": f"{PREFIX} Regel",
+                    "condition": {"probe": "probe-person-field", "data": {"fieldKey": "id", "operator": "eq", "value": me}},
+                    "whenAbsent": {"operation": "keep"},
+                    "whenPresent": keep,
+                }
+            ],
+            "whenNoMatch": keep,
+        }
+        automation = self.raw("POST", f"/groups/{gid}/members/automation", {"name": PREFIX, "definition": definition})["data"]
+        run = self.raw(
+            "POST",
+            f"/groups/{gid}/members/automation/runs",
+            {"mode": "preview", "revision": automation["revision"], "personIds": [me]},
+        )["data"]
+        for path in ("", "/controls", "/runs", "/runs/{runId}"):
+            self.paths[(f"/groups/{{groupId}}/members/automation{path}", "groupId")] = gid
+        self.paths[("/groups/{groupId}/members/automation/runs/{runId}", "runId")] = run["id"]
+
+    def service_assignment(self) -> None:
+        """The current user in a free service slot of an upcoming event, without notification."""
+        me = self.me
+        events = self.raw("GET", "/events", query=[("include", "eventServices"), ("limit", "20")])["data"]
+        event, slot = next((e, s) for e in events for s in e.get("eventServices") or [] if s.get("personId") is None and s.get("name") is None)
+        request = self.raw(
+            "PUT",
+            f"/events/{event['id']}/servicerequests/{slot['id']}",
+            {"personId": me, "isAccepted": True, "informPerson": False},
+        )["data"]
+        # Declining frees the slot again; the replacement record has no person.
+        self.undo("service assignment", lambda: self.raw("DELETE", f"/persons/{me}/servicerequests/{request['id']}"))
+
+    def donation_receipt(self) -> None:
+        """A receipt for a donor with an email address in the first accounting period."""
+        c = self.client
+        period = c.finance.accounting_periods.list()[0].id
+        donors = self.raw("GET", "/finance/donators", query=[("accounting_period_id", str(period))])["data"]
+        # One donor gets a receipt; the email previews need another one without a receipt (an archived
+        # original counts as signed by hand unless the tax office notification was confirmed before).
+        with_email = [d for d in donors if d.get("hasDonationReceiptEmail")] + donors
+        donor = with_email[0]
+        preview = next(d for d in with_email if d is not donor and not d.get("hasDonationReceipt"))
+        couple = "-".join(p["domainIdentifier"] for p in donor["persons"])
+        letter = self.raw("GET", "/htmltemplates", query=[("domain_type", "donation-receipt-letter")])["data"][0]
+        attachment = self.raw("GET", "/htmltemplates", query=[("domain_type", "donation-receipt-attachment")])["data"][0]
+        if not letter.get("signatureType"):
+            # Receipts by email need a confirmed signature; "inserted" allows sending.
+            self.raw("PATCH", f"/htmltemplates/{letter['id']}", {"signatureType": "inserted", "contentVersion": letter["contentVersion"]})
+        if not donor.get("hasDonationReceipt"):
+            self.raw(
+                "POST",
+                f"/finance/donators/{couple}/receipts",
+                {
+                    "accounting_period_id": period,
+                    "donation_receipt_letter_template_id": str(letter["id"]),
+                    "donation_receipt_attachment_template_id": str(attachment["id"]),
+                    "type": "ORIGINAL",  # the default draft is not stored
+                },
+            )
+            self.undo(
+                "donation receipt",
+                lambda: self.raw("DELETE", f"/finance/donators/{couple}/receipts", query=[("accounting_period_id", str(period))]),
+            )
+        self.paths[("/finance/donators/{donatorCoupleId}/receipts", "donatorCoupleId")] = couple
+        for path in ("/delivery-preview", "/email-preview"):
+            self.paths[(f"/finance/donators/{{donatorCoupleId}}/receipts{path}", "donatorCoupleId")] = "-".join(
+                p["domainIdentifier"] for p in preview["persons"]
+            )
 
     def further_link(self) -> None:
         c = self.client
@@ -371,6 +457,9 @@ class Seed:
             ("event fact", self.event_fact),
             ("appointment in the first calendar", self.appointment),
             ("finance", self.finance),
+            ("donation receipt", self.donation_receipt),
+            ("membership automation", self.membership_automation),
+            ("service assignment", self.service_assignment),
             ("sync", self.sync),
             ("external logins", self.external_logins),
         ):

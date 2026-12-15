@@ -1,0 +1,18 @@
+{
+ "operation": "get-groups-groupId-members-automation-migration-preview",
+ "request": {
+  "method": "GET",
+  "path": "/groups/865/members/automation/migration-preview",
+  "query": [],
+  "body": null
+ },
+ "body": {
+  "data": {
+   "definition": null,
+   "issues": [
+    "query.params.filter: expected a configured person checkbox field, got {\"var\":\"person.id\"}"
+   ],
+   "warnings": []
+  }
+ }
+}

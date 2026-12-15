@@ -14,14 +14,10 @@ _SYNC = "Sync-Modul auf der Instanz nicht aktiv"
 
 # operationId -> (HTTP status, explanation)
 EXPECTED_ERRORS: dict[str, tuple[int, str]] = {
-    # Bugs in ChurchTools 3.138.0, still present in 3.138.3
+    # Bugs in ChurchTools 3.138.0, still present in 3.140.0
     "get-calendars-calendarId-appointments-appointmentId-ical": (
         500,
         "Serverfehler 'is no valid URI' bei jedem getesteten Termin",
-    ),
-    "get-dbfields-fieldId-options-metadata": (
-        500,
-        "PHP-TypeError in DbFieldOptionsService (quote_identifier(null)) bei Feld 132",
     ),
     "get-images-fileId-hash": (
         404,
@@ -37,7 +33,6 @@ EXPECTED_ERRORS: dict[str, tuple[int, str]] = {
     # Not configured or no data on the demo
     "get-evangelischetermine-eventtypes": (500, "SoapFault: evangelische-termine.de nicht eingerichtet (500 statt 4xx)"),
     "get-externallogins-oidc-callback": (401, "Callback ohne laufenden OIDC-Login"),
-    "get-finance-donators-receipts": (400, "noch keine Zuwendungsbestätigungen für die Buchungsperiode erstellt"),
     "get-ccli-songs": (502, "CCLI ist nicht verbunden ('ccli.upstream.failed')"),
     "get-saml-login": (404, "SAML ist nicht eingerichtet"),
     "get-saml-metadata": (404, "SAML ist nicht eingerichtet"),

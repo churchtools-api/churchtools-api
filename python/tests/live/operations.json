@@ -474,6 +474,49 @@
    },
    {
     "kind": "field",
+    "wire": "confirmedDispatchRecipientCount",
+    "py": "confirmed_dispatch_recipient_count",
+    "type": "int",
+    "required": false,
+    "enum": null,
+    "default": null,
+    "example": 2
+   },
+   {
+    "kind": "field",
+    "wire": "confirmedDispatchRecipientIds",
+    "py": "confirmed_dispatch_recipient_ids",
+    "type": "List[int]",
+    "required": false,
+    "enum": null,
+    "default": null,
+    "example": [
+     41,
+     42
+    ]
+   },
+   {
+    "kind": "field",
+    "wire": "confirmedDispatchRecipientToken",
+    "py": "confirmed_dispatch_recipient_token",
+    "type": "str",
+    "required": false,
+    "enum": null,
+    "default": null,
+    "example": null
+   },
+   {
+    "kind": "field",
+    "wire": "dispatchNotice",
+    "py": "dispatch_notice",
+    "type": "bool",
+    "required": false,
+    "enum": null,
+    "default": null,
+    "example": null
+   },
+   {
+    "kind": "field",
     "wire": "eventIds",
     "py": "event_ids",
     "type": "List[int]",
@@ -2131,8 +2174,14 @@
     "type": "str",
     "required": true,
     "enum": [
+     "add-auth-person",
+     "add-department-person",
      "add-member-to-group",
+     "add-parent-group",
+     "add-person-to-event-service-event",
      "add-person-to-group",
+     "add-tag-group",
+     "add-tag-person",
      "addDepartment",
      "addParentGroup",
      "addPersonAuth",
@@ -2143,6 +2192,10 @@
      "archive-member",
      "archive-person",
      "archivePerson",
+     "cancel-event",
+     "change-campus-person",
+     "change-family-status-person",
+     "change-group-role-and-status-person",
      "change-member-status-active-requested",
      "change-member-status-active-to_delete",
      "change-member-status-requested-active",
@@ -2153,6 +2206,9 @@
      "change-member-status-waiting-active",
      "change-member-status-waiting-requested",
      "change-member-status-waiting-to_delete",
+     "change-nationality-person",
+     "change-sex-person",
+     "change-status-person",
      "changeCampus",
      "changeFamilyStatus",
      "changeGroupMemberField",
@@ -2160,12 +2216,18 @@
      "changeNationality",
      "changeSex",
      "changeStatus",
-     "create-follow-up",
      "deactivateForceTwoFactor",
+     "decline-event",
      "declineEvent",
      "delPersonTag",
      "delTag",
      "delete",
+     "delete-department-person",
+     "delete-from-group-person",
+     "delete-group",
+     "delete-person",
+     "delete-tag-group",
+     "delete-tag-person",
      "deleteDepartment",
      "deleteFromGroup",
      "deletePerson",
@@ -2174,12 +2236,27 @@
      "edit-person",
      "edit-tags-for-member",
      "edit-tags-for-person",
+     "force-two-factor-person",
      "forceTwoFactor",
      "invite-member",
      "invite-person",
      "invitePerson",
+     "modify-group-custom-field-person",
+     "remove-force-two-factor-person",
      "remove-member",
-     "send-member-email",
+     "set-age-group",
+     "set-campus-group",
+     "set-category-group",
+     "set-inform-leader-group",
+     "set-max-members-group",
+     "set-meeting-time-group",
+     "set-show-in-member-statistic-group",
+     "set-signup-open-group",
+     "set-status-group",
+     "set-target-group",
+     "set-visibility-group",
+     "set-weekday-group",
+     "set-weekly-meeting-group",
      "setAgeGroups",
      "setCampus",
      "setGroupCategory",
@@ -2193,6 +2270,8 @@
      "setVisibility",
      "setWeekday",
      "setWeeklyMeeting",
+     "unarchive-person",
+     "undo-archive-person",
      "undoArchivePerson"
     ],
     "default": null,
@@ -2227,7 +2306,7 @@
     "kind": "field",
     "wire": "jobData",
     "py": "job_data",
-    "type": "Union[StrMap[Any], BulkGroupSetMaxMembersUpdate, BulkGroupSetCampusUpdate, BulkGroupSetGroupCategoryUpdate, BulkGroupSetTargetGroupUpdate, BulkGroupAddParentGroupUpdate, BulkGroupDelTagUpdate, BulkGroupSetInformLeaderUpdate, BulkGroupSetShowInMemberStatisticUpdate, BulkGroupSetWeeklyMeetingUpdate, BulkGroupSetSignUpOpenUpdate, BulkGroupMeetingTimeUpdate, BulkGroupWeekdayUpdate, BulkGroupAgeGroupsUpdate, BulkGroupStatusUpdate, BulkGroupVisibilityUpdate, BulkTagCreate, BulkPersonChangeNationalityUpdate, BulkPersonChangeFamilyStatusUpdate, BulkPersonChangeSexUpdate, BulkPersonChangeCampusUpdate, BulkPersonChangeStatusUpdate, BulkPersonAddPersonAuthUpdate, BulkPersonAddDepartmentUpdate, BulkPersonDeleteDepartmentUpdate, BulkPersonDelPersonTagUpdate, BulkPersonDeleteFromGroupUpdate, BulkPersonMembershipCreate, BulkPersonMembershipUpdate, BulkPersonMembershipFieldUpdate, BulkEventDeclineUpdate, BulkEventServiceAssignmentCreate, BulkMembershipActionUpdate, BulkMembershipActionCreate, BulkPersonTagsActionUpdate, BulkMemberEmailActionCreate, BulkFollowUpActionCreate]",
+    "type": "Union[StrMap[Any], BulkGroupSetMaxMembersUpdate, BulkGroupSetCampusUpdate, BulkGroupSetGroupCategoryUpdate, BulkGroupSetTargetGroupUpdate, BulkGroupAddParentGroupUpdate, BulkGroupDelTagUpdate, BulkGroupSetInformLeaderUpdate, BulkGroupSetShowInMemberStatisticUpdate, BulkGroupSetWeeklyMeetingUpdate, BulkGroupSetSignUpOpenUpdate, BulkGroupMeetingTimeUpdate, BulkGroupWeekdayUpdate, BulkGroupAgeGroupsUpdate, BulkGroupStatusUpdate, BulkGroupVisibilityUpdate, BulkTagCreate, BulkPersonChangeNationalityUpdate, BulkPersonChangeFamilyStatusUpdate, BulkPersonChangeSexUpdate, BulkPersonChangeCampusUpdate, BulkPersonChangeStatusUpdate, BulkPersonAddPersonAuthUpdate, BulkPersonAddDepartmentUpdate, BulkPersonDeleteDepartmentUpdate, BulkPersonDelPersonTagUpdate, BulkPersonDeleteFromGroupUpdate, BulkPersonMembershipCreate, BulkPersonMembershipUpdate, BulkPersonMembershipFieldUpdate, BulkEventDeclineUpdate, BulkEventServiceAssignmentCreate, BulkMembershipActionUpdate, BulkMembershipActionCreate, BulkPersonTagsActionUpdate]",
     "required": true,
     "enum": null,
     "default": null,
@@ -2270,8 +2349,14 @@
     "type": "str",
     "required": true,
     "enum": [
+     "add-auth-person",
+     "add-department-person",
      "add-member-to-group",
+     "add-parent-group",
+     "add-person-to-event-service-event",
      "add-person-to-group",
+     "add-tag-group",
+     "add-tag-person",
      "addDepartment",
      "addParentGroup",
      "addPersonAuth",
@@ -2282,6 +2367,10 @@
      "archive-member",
      "archive-person",
      "archivePerson",
+     "cancel-event",
+     "change-campus-person",
+     "change-family-status-person",
+     "change-group-role-and-status-person",
      "change-member-status-active-requested",
      "change-member-status-active-to_delete",
      "change-member-status-requested-active",
@@ -2292,6 +2381,9 @@
      "change-member-status-waiting-active",
      "change-member-status-waiting-requested",
      "change-member-status-waiting-to_delete",
+     "change-nationality-person",
+     "change-sex-person",
+     "change-status-person",
      "changeCampus",
      "changeFamilyStatus",
      "changeGroupMemberField",
@@ -2299,12 +2391,18 @@
      "changeNationality",
      "changeSex",
      "changeStatus",
-     "create-follow-up",
      "deactivateForceTwoFactor",
+     "decline-event",
      "declineEvent",
      "delPersonTag",
      "delTag",
      "delete",
+     "delete-department-person",
+     "delete-from-group-person",
+     "delete-group",
+     "delete-person",
+     "delete-tag-group",
+     "delete-tag-person",
      "deleteDepartment",
      "deleteFromGroup",
      "deletePerson",
@@ -2313,12 +2411,27 @@
      "edit-person",
      "edit-tags-for-member",
      "edit-tags-for-person",
+     "force-two-factor-person",
      "forceTwoFactor",
      "invite-member",
      "invite-person",
      "invitePerson",
+     "modify-group-custom-field-person",
+     "remove-force-two-factor-person",
      "remove-member",
-     "send-member-email",
+     "set-age-group",
+     "set-campus-group",
+     "set-category-group",
+     "set-inform-leader-group",
+     "set-max-members-group",
+     "set-meeting-time-group",
+     "set-show-in-member-statistic-group",
+     "set-signup-open-group",
+     "set-status-group",
+     "set-target-group",
+     "set-visibility-group",
+     "set-weekday-group",
+     "set-weekly-meeting-group",
      "setAgeGroups",
      "setCampus",
      "setGroupCategory",
@@ -2332,6 +2445,8 @@
      "setVisibility",
      "setWeekday",
      "setWeeklyMeeting",
+     "unarchive-person",
+     "undo-archive-person",
      "undoArchivePerson"
     ],
     "default": null,
@@ -2366,7 +2481,7 @@
     "kind": "field",
     "wire": "jobData",
     "py": "job_data",
-    "type": "Union[StrMap[Any], BulkGroupSetMaxMembersUpdate, BulkGroupSetCampusUpdate, BulkGroupSetGroupCategoryUpdate, BulkGroupSetTargetGroupUpdate, BulkGroupAddParentGroupUpdate, BulkGroupDelTagUpdate, BulkGroupSetInformLeaderUpdate, BulkGroupSetShowInMemberStatisticUpdate, BulkGroupSetWeeklyMeetingUpdate, BulkGroupSetSignUpOpenUpdate, BulkGroupMeetingTimeUpdate, BulkGroupWeekdayUpdate, BulkGroupAgeGroupsUpdate, BulkGroupStatusUpdate, BulkGroupVisibilityUpdate, BulkTagCreate, BulkPersonChangeNationalityUpdate, BulkPersonChangeFamilyStatusUpdate, BulkPersonChangeSexUpdate, BulkPersonChangeCampusUpdate, BulkPersonChangeStatusUpdate, BulkPersonAddPersonAuthUpdate, BulkPersonAddDepartmentUpdate, BulkPersonDeleteDepartmentUpdate, BulkPersonDelPersonTagUpdate, BulkPersonDeleteFromGroupUpdate, BulkPersonMembershipCreate, BulkPersonMembershipUpdate, BulkPersonMembershipFieldUpdate, BulkEventDeclineUpdate, BulkEventServiceAssignmentCreate, BulkMembershipActionUpdate, BulkMembershipActionCreate, BulkPersonTagsActionUpdate, BulkMemberEmailActionCreate, BulkFollowUpActionCreate]",
+    "type": "Union[StrMap[Any], BulkGroupSetMaxMembersUpdate, BulkGroupSetCampusUpdate, BulkGroupSetGroupCategoryUpdate, BulkGroupSetTargetGroupUpdate, BulkGroupAddParentGroupUpdate, BulkGroupDelTagUpdate, BulkGroupSetInformLeaderUpdate, BulkGroupSetShowInMemberStatisticUpdate, BulkGroupSetWeeklyMeetingUpdate, BulkGroupSetSignUpOpenUpdate, BulkGroupMeetingTimeUpdate, BulkGroupWeekdayUpdate, BulkGroupAgeGroupsUpdate, BulkGroupStatusUpdate, BulkGroupVisibilityUpdate, BulkTagCreate, BulkPersonChangeNationalityUpdate, BulkPersonChangeFamilyStatusUpdate, BulkPersonChangeSexUpdate, BulkPersonChangeCampusUpdate, BulkPersonChangeStatusUpdate, BulkPersonAddPersonAuthUpdate, BulkPersonAddDepartmentUpdate, BulkPersonDeleteDepartmentUpdate, BulkPersonDelPersonTagUpdate, BulkPersonDeleteFromGroupUpdate, BulkPersonMembershipCreate, BulkPersonMembershipUpdate, BulkPersonMembershipFieldUpdate, BulkEventDeclineUpdate, BulkEventServiceAssignmentCreate, BulkMembershipActionUpdate, BulkMembershipActionCreate, BulkPersonTagsActionUpdate]",
     "required": true,
     "enum": null,
     "default": null,
@@ -4936,6 +5051,41 @@
   ]
  },
  {
+  "op_id": "post-calendars-calendarId-ics-import",
+  "method": "POST",
+  "path": "/calendars/{calendarId}/ics-import",
+  "call": "calendars.ics_import",
+  "tags": [
+   "Calendar"
+  ],
+  "deprecated": false,
+  "paginated": false,
+  "result": "data",
+  "result_type": "CalendarICalImportResult",
+  "params": [
+   {
+    "kind": "path",
+    "wire": "calendarId",
+    "py": "calendar_id",
+    "type": "int",
+    "required": true,
+    "enum": null,
+    "default": null,
+    "example": 42
+   },
+   {
+    "kind": "upload",
+    "wire": "file",
+    "py": "file",
+    "type": "Any",
+    "required": true,
+    "enum": null,
+    "default": null,
+    "example": null
+   }
+  ]
+ },
+ {
   "op_id": "get-calendars-calendarId-meetingrequest-candidates",
   "method": "GET",
   "path": "/calendars/{calendarId}/meetingrequest/candidates",
@@ -6886,6 +7036,16 @@
    },
    {
     "kind": "field",
+    "wire": "person_duplicate_name_matching_enabled",
+    "py": "person_duplicate_name_matching_enabled",
+    "type": "bool",
+    "required": false,
+    "enum": null,
+    "default": null,
+    "example": false
+   },
+   {
+    "kind": "field",
     "wire": "post_active",
     "py": "post_active",
     "type": "bool",
@@ -6929,6 +7089,16 @@
     "wire": "post_email_summary_default_weekdays",
     "py": "post_email_summary_default_weekdays",
     "type": "str",
+    "required": false,
+    "enum": null,
+    "default": null,
+    "example": null
+   },
+   {
+    "kind": "field",
+    "wire": "post_email_summary_without_account",
+    "py": "post_email_summary_without_account",
+    "type": "bool",
     "required": false,
     "enum": null,
     "default": null,
@@ -7049,6 +7219,16 @@
     "wire": "privacy_policy_internal",
     "py": "privacy_policy_internal",
     "type": "bool",
+    "required": false,
+    "enum": null,
+    "default": null,
+    "example": null
+   },
+   {
+    "kind": "field",
+    "wire": "privacy_policy_minimum_age",
+    "py": "privacy_policy_minimum_age",
+    "type": "int",
     "required": false,
     "enum": null,
     "default": null,
@@ -7464,6 +7644,16 @@
    },
    {
     "kind": "field",
+    "wire": "isAvailableInDuplicateMerge",
+    "py": "is_available_in_duplicate_merge",
+    "type": "bool",
+    "required": false,
+    "enum": null,
+    "default": null,
+    "example": true
+   },
+   {
+    "kind": "field",
     "wire": "isAvailableInRoutines",
     "py": "is_available_in_routines",
     "type": "bool",
@@ -7626,6 +7816,16 @@
     "kind": "field",
     "wire": "isActive",
     "py": "is_active",
+    "type": "bool",
+    "required": false,
+    "enum": null,
+    "default": null,
+    "example": true
+   },
+   {
+    "kind": "field",
+    "wire": "isAvailableInDuplicateMerge",
+    "py": "is_available_in_duplicate_merge",
     "type": "bool",
     "required": false,
     "enum": null,
@@ -8074,6 +8274,101 @@
   ]
  },
  {
+  "op_id": "get-donation-receipt-access-token",
+  "method": "GET",
+  "path": "/donation-receipt-access/{token}",
+  "call": "donation_receipt_access.get",
+  "tags": [
+   "Finance"
+  ],
+  "deprecated": false,
+  "paginated": false,
+  "result": "data",
+  "result_type": "DonationReceiptAccess",
+  "params": [
+   {
+    "kind": "path",
+    "wire": "token",
+    "py": "token",
+    "type": "str",
+    "required": true,
+    "enum": null,
+    "default": null,
+    "example": null
+   }
+  ]
+ },
+ {
+  "op_id": "post-donation-receipt-access-token",
+  "method": "POST",
+  "path": "/donation-receipt-access/{token}",
+  "call": "donation_receipt_access.authorize",
+  "tags": [
+   "Finance"
+  ],
+  "deprecated": false,
+  "paginated": false,
+  "result": "data",
+  "result_type": "DonationReceiptAccess",
+  "params": [
+   {
+    "kind": "path",
+    "wire": "token",
+    "py": "token",
+    "type": "str",
+    "required": true,
+    "enum": null,
+    "default": null,
+    "example": null
+   },
+   {
+    "kind": "field",
+    "wire": "postalCode",
+    "py": "postal_code",
+    "type": "str",
+    "required": false,
+    "enum": null,
+    "default": null,
+    "example": null
+   }
+  ]
+ },
+ {
+  "op_id": "get-donation-receipt-access-token-pdf",
+  "method": "GET",
+  "path": "/donation-receipt-access/{token}/pdf",
+  "call": "donation_receipt_access.get_pdf",
+  "tags": [
+   "Finance"
+  ],
+  "deprecated": false,
+  "paginated": false,
+  "result": "bytes",
+  "result_type": null,
+  "params": [
+   {
+    "kind": "path",
+    "wire": "token",
+    "py": "token",
+    "type": "str",
+    "required": true,
+    "enum": null,
+    "default": null,
+    "example": null
+   },
+   {
+    "kind": "query",
+    "wire": "download",
+    "py": "download",
+    "type": "bool",
+    "required": false,
+    "enum": null,
+    "default": false,
+    "example": null
+   }
+  ]
+ },
+ {
   "op_id": "get-dynamicgroups",
   "method": "GET",
   "path": "/dynamicgroups",
@@ -8385,6 +8680,26 @@
     "enum": null,
     "default": null,
     "example": 11
+   },
+   {
+    "kind": "field",
+    "wire": "dispatchNoticeRecipientCount",
+    "py": "dispatch_notice_recipient_count",
+    "type": "int",
+    "required": false,
+    "enum": null,
+    "default": null,
+    "example": 2
+   },
+   {
+    "kind": "field",
+    "wire": "eventDispatchNotice",
+    "py": "event_dispatch_notice",
+    "type": "EmailPreviewCreateEventDispatchNotice",
+    "required": false,
+    "enum": null,
+    "default": null,
+    "example": null
    },
    {
     "kind": "field",
@@ -8781,6 +9096,49 @@
     "enum": null,
     "default": null,
     "example": "<p>Please review the updated agenda for Sunday.</p>"
+   },
+   {
+    "kind": "field",
+    "wire": "confirmedDispatchRecipientCount",
+    "py": "confirmed_dispatch_recipient_count",
+    "type": "int",
+    "required": false,
+    "enum": null,
+    "default": null,
+    "example": 2
+   },
+   {
+    "kind": "field",
+    "wire": "confirmedDispatchRecipientIds",
+    "py": "confirmed_dispatch_recipient_ids",
+    "type": "List[int]",
+    "required": false,
+    "enum": null,
+    "default": null,
+    "example": [
+     41,
+     42
+    ]
+   },
+   {
+    "kind": "field",
+    "wire": "confirmedDispatchRecipientToken",
+    "py": "confirmed_dispatch_recipient_token",
+    "type": "str",
+    "required": false,
+    "enum": null,
+    "default": null,
+    "example": null
+   },
+   {
+    "kind": "field",
+    "wire": "dispatchNotice",
+    "py": "dispatch_notice",
+    "type": "bool",
+    "required": false,
+    "enum": null,
+    "default": null,
+    "example": null
    },
    {
     "kind": "field",
@@ -14072,7 +14430,7 @@
     "type": "bool",
     "required": false,
     "enum": null,
-    "default": true,
+    "default": false,
     "example": true
    }
   ]
@@ -14753,6 +15111,31 @@
   ]
  },
  {
+  "op_id": "post-finance-bills-electronic-invoice-inspect",
+  "method": "POST",
+  "path": "/finance/bills/electronic-invoice/inspect",
+  "call": "finance.bills.electronic_invoice.inspect",
+  "tags": [
+   "Finance"
+  ],
+  "deprecated": false,
+  "paginated": false,
+  "result": "data",
+  "result_type": "Optional[ElectronicInvoice]",
+  "params": [
+   {
+    "kind": "field",
+    "wire": "fileId",
+    "py": "file_id",
+    "type": "int",
+    "required": true,
+    "enum": null,
+    "default": null,
+    "example": 42
+   }
+  ]
+ },
+ {
   "op_id": "get-finance-bills-id",
   "method": "GET",
   "path": "/finance/bills/{id}",
@@ -14894,6 +15277,31 @@
     "enum": null,
     "default": null,
     "example": true
+   }
+  ]
+ },
+ {
+  "op_id": "get-finance-bills-id-electronic-invoice",
+  "method": "GET",
+  "path": "/finance/bills/{id}/electronic-invoice",
+  "call": "finance.bills.get_electronic_invoice",
+  "tags": [
+   "Finance"
+  ],
+  "deprecated": false,
+  "paginated": false,
+  "result": "data",
+  "result_type": "Optional[ElectronicInvoice]",
+  "params": [
+   {
+    "kind": "path",
+    "wire": "id",
+    "py": "id",
+    "type": "int",
+    "required": true,
+    "enum": null,
+    "default": null,
+    "example": 1
    }
   ]
  },
@@ -15141,6 +15549,16 @@
    },
    {
     "kind": "field",
+    "wire": "donationReceiptTaxOfficeConfirmed",
+    "py": "donation_receipt_tax_office_confirmed",
+    "type": "bool",
+    "required": false,
+    "enum": null,
+    "default": null,
+    "example": null
+   },
+   {
+    "kind": "field",
     "wire": "email",
     "py": "email",
     "type": "Optional[str]",
@@ -15311,6 +15729,16 @@
    },
    {
     "kind": "field",
+    "wire": "donationReceiptTaxOfficeConfirmed",
+    "py": "donation_receipt_tax_office_confirmed",
+    "type": "bool",
+    "required": false,
+    "enum": null,
+    "default": null,
+    "example": null
+   },
+   {
+    "kind": "field",
     "wire": "email",
     "py": "email",
     "type": "Optional[str]",
@@ -15433,6 +15861,56 @@
     "enum": null,
     "default": null,
     "example": true
+   }
+  ]
+ },
+ {
+  "op_id": "post-finance-clients-id-donation-receipt-tax-office-confirmation",
+  "method": "POST",
+  "path": "/finance/clients/{id}/donation-receipt-tax-office-confirmation",
+  "call": "finance.clients.confirm_tax_office",
+  "tags": [
+   "Finance"
+  ],
+  "deprecated": false,
+  "paginated": false,
+  "result": "data",
+  "result_type": "Client",
+  "params": [
+   {
+    "kind": "path",
+    "wire": "id",
+    "py": "id",
+    "type": "int",
+    "required": true,
+    "enum": null,
+    "default": null,
+    "example": null
+   }
+  ]
+ },
+ {
+  "op_id": "delete-finance-clients-id-donation-receipt-tax-office-confirmation",
+  "method": "DELETE",
+  "path": "/finance/clients/{id}/donation-receipt-tax-office-confirmation",
+  "call": "finance.clients.revoke_tax_office",
+  "tags": [
+   "Finance"
+  ],
+  "deprecated": false,
+  "paginated": false,
+  "result": "data",
+  "result_type": "Client",
+  "params": [
+   {
+    "kind": "path",
+    "wire": "id",
+    "py": "id",
+    "type": "int",
+    "required": true,
+    "enum": null,
+    "default": null,
+    "example": null
    }
   ]
  },
@@ -15792,6 +16270,23 @@
    },
    {
     "kind": "query",
+    "wire": "receipt_filter",
+    "py": "receipt_filter",
+    "type": "str",
+    "required": false,
+    "enum": [
+     "all",
+     "created",
+     "missing",
+     "paper",
+     "pending",
+     "sent"
+    ],
+    "default": "all",
+    "example": null
+   },
+   {
+    "kind": "query",
     "wire": "order_by",
     "py": "order_by",
     "type": "str",
@@ -15937,6 +16432,16 @@
     "enum": null,
     "default": null,
     "example": null
+   },
+   {
+    "kind": "field",
+    "wire": "donator_couple_ids",
+    "py": "donator_couple_ids",
+    "type": "List[str]",
+    "required": false,
+    "enum": null,
+    "default": null,
+    "example": null
    }
   ]
  },
@@ -16049,6 +16554,26 @@
    },
    {
     "kind": "field",
+    "wire": "donation_receipt_attachment_template_id",
+    "py": "donation_receipt_attachment_template_id",
+    "type": "str",
+    "required": false,
+    "enum": null,
+    "default": null,
+    "example": null
+   },
+   {
+    "kind": "field",
+    "wire": "donation_receipt_letter_template_id",
+    "py": "donation_receipt_letter_template_id",
+    "type": "str",
+    "required": false,
+    "enum": null,
+    "default": null,
+    "example": null
+   },
+   {
+    "kind": "field",
     "wire": "type",
     "py": "type_",
     "type": "str",
@@ -16091,6 +16616,256 @@
     "enum": null,
     "default": null,
     "example": 1
+   }
+  ]
+ },
+ {
+  "op_id": "post-finance-donators-donatorCoupleId-receipts-delivery",
+  "method": "POST",
+  "path": "/finance/donators/{donatorCoupleId}/receipts/delivery",
+  "call": "finance.donators.receipts.delivery",
+  "tags": [
+   "Finance"
+  ],
+  "deprecated": false,
+  "paginated": false,
+  "result": "none",
+  "result_type": null,
+  "params": [
+   {
+    "kind": "path",
+    "wire": "donatorCoupleId",
+    "py": "donator_couple_id",
+    "type": "str",
+    "required": true,
+    "enum": null,
+    "default": null,
+    "example": "42-43"
+   },
+   {
+    "kind": "field",
+    "wire": "accounting_period_id",
+    "py": "accounting_period_id",
+    "type": "int",
+    "required": true,
+    "enum": null,
+    "default": null,
+    "example": null
+   },
+   {
+    "kind": "field",
+    "wire": "donation_receipt_attachment_template_id",
+    "py": "donation_receipt_attachment_template_id",
+    "type": "str",
+    "required": false,
+    "enum": null,
+    "default": null,
+    "example": null
+   },
+   {
+    "kind": "field",
+    "wire": "donation_receipt_letter_template_id",
+    "py": "donation_receipt_letter_template_id",
+    "type": "str",
+    "required": false,
+    "enum": null,
+    "default": null,
+    "example": null
+   },
+   {
+    "kind": "field",
+    "wire": "require_unsent",
+    "py": "require_unsent",
+    "type": "bool",
+    "required": false,
+    "enum": null,
+    "default": null,
+    "example": null
+   },
+   {
+    "kind": "field",
+    "wire": "action",
+    "py": "action",
+    "type": "str",
+    "required": true,
+    "enum": null,
+    "default": null,
+    "example": null
+   }
+  ]
+ },
+ {
+  "op_id": "get-finance-donators-donatorCoupleId-receipts-delivery-preview",
+  "method": "GET",
+  "path": "/finance/donators/{donatorCoupleId}/receipts/delivery-preview",
+  "call": "finance.donators.receipts.get_delivery_preview",
+  "tags": [
+   "Finance"
+  ],
+  "deprecated": false,
+  "paginated": false,
+  "result": "data",
+  "result_type": "DonationReceiptDeliveryPreview",
+  "params": [
+   {
+    "kind": "path",
+    "wire": "donatorCoupleId",
+    "py": "donator_couple_id",
+    "type": "str",
+    "required": true,
+    "enum": null,
+    "default": null,
+    "example": "42-43"
+   },
+   {
+    "kind": "query",
+    "wire": "accounting_period_id",
+    "py": "accounting_period_id",
+    "type": "int",
+    "required": true,
+    "enum": null,
+    "default": null,
+    "example": 1
+   },
+   {
+    "kind": "query",
+    "wire": "donation_receipt_letter_template_id",
+    "py": "donation_receipt_letter_template_id",
+    "type": "str",
+    "required": false,
+    "enum": null,
+    "default": null,
+    "example": "218"
+   },
+   {
+    "kind": "query",
+    "wire": "donation_receipt_attachment_template_id",
+    "py": "donation_receipt_attachment_template_id",
+    "type": "str",
+    "required": false,
+    "enum": null,
+    "default": null,
+    "example": "225"
+   }
+  ]
+ },
+ {
+  "op_id": "get-finance-donators-donatorCoupleId-receipts-email-preview",
+  "method": "GET",
+  "path": "/finance/donators/{donatorCoupleId}/receipts/email-preview",
+  "call": "finance.donators.receipts.get_email_preview",
+  "tags": [
+   "Finance"
+  ],
+  "deprecated": false,
+  "paginated": false,
+  "result": "data",
+  "result_type": "DonationReceiptEmailPreview",
+  "params": [
+   {
+    "kind": "path",
+    "wire": "donatorCoupleId",
+    "py": "donator_couple_id",
+    "type": "str",
+    "required": true,
+    "enum": null,
+    "default": null,
+    "example": "42-43"
+   },
+   {
+    "kind": "query",
+    "wire": "accounting_period_id",
+    "py": "accounting_period_id",
+    "type": "int",
+    "required": true,
+    "enum": null,
+    "default": null,
+    "example": 1
+   },
+   {
+    "kind": "query",
+    "wire": "donation_receipt_letter_template_id",
+    "py": "donation_receipt_letter_template_id",
+    "type": "str",
+    "required": false,
+    "enum": null,
+    "default": null,
+    "example": "218"
+   },
+   {
+    "kind": "query",
+    "wire": "donation_receipt_attachment_template_id",
+    "py": "donation_receipt_attachment_template_id",
+    "type": "str",
+    "required": false,
+    "enum": null,
+    "default": null,
+    "example": "225"
+   }
+  ]
+ },
+ {
+  "op_id": "post-finance-donators-donatorCoupleId-receipts-send",
+  "method": "POST",
+  "path": "/finance/donators/{donatorCoupleId}/receipts/send",
+  "call": "finance.donators.receipts.send",
+  "tags": [
+   "Finance"
+  ],
+  "deprecated": false,
+  "paginated": false,
+  "result": "none",
+  "result_type": null,
+  "params": [
+   {
+    "kind": "path",
+    "wire": "donatorCoupleId",
+    "py": "donator_couple_id",
+    "type": "str",
+    "required": true,
+    "enum": null,
+    "default": null,
+    "example": "42-43"
+   },
+   {
+    "kind": "field",
+    "wire": "accounting_period_id",
+    "py": "accounting_period_id",
+    "type": "int",
+    "required": true,
+    "enum": null,
+    "default": null,
+    "example": null
+   },
+   {
+    "kind": "field",
+    "wire": "donation_receipt_attachment_template_id",
+    "py": "donation_receipt_attachment_template_id",
+    "type": "str",
+    "required": false,
+    "enum": null,
+    "default": null,
+    "example": null
+   },
+   {
+    "kind": "field",
+    "wire": "donation_receipt_letter_template_id",
+    "py": "donation_receipt_letter_template_id",
+    "type": "str",
+    "required": false,
+    "enum": null,
+    "default": null,
+    "example": null
+   },
+   {
+    "kind": "field",
+    "wire": "require_unsent",
+    "py": "require_unsent",
+    "type": "bool",
+    "required": false,
+    "enum": null,
+    "default": null,
+    "example": null
    }
   ]
  },
@@ -16612,8 +17387,8 @@
   ],
   "deprecated": false,
   "paginated": false,
-  "result": "none",
-  "result_type": null,
+  "result": "data",
+  "result_type": "EubpSubmission",
   "params": [
    {
     "kind": "path",
@@ -22897,6 +23672,16 @@
    },
    {
     "kind": "field",
+    "wire": "defaultPostSummaryWithoutAccount",
+    "py": "default_post_summary_without_account",
+    "type": "Optional[bool]",
+    "required": false,
+    "enum": null,
+    "default": null,
+    "example": null
+   },
+   {
+    "kind": "field",
     "wire": "groupTypeId",
     "py": "group_type_id",
     "type": "int",
@@ -25390,6 +26175,391 @@
   ]
  },
  {
+  "op_id": "get-groups-groupId-members-automation",
+  "method": "GET",
+  "path": "/groups/{groupId}/members/automation",
+  "call": "groups.members.automation.get",
+  "tags": [
+   "Hidden"
+  ],
+  "deprecated": false,
+  "paginated": false,
+  "result": "data",
+  "result_type": "MembershipAutomation",
+  "params": [
+   {
+    "kind": "path",
+    "wire": "groupId",
+    "py": "group_id",
+    "type": "int",
+    "required": true,
+    "enum": null,
+    "default": null,
+    "example": 42
+   }
+  ]
+ },
+ {
+  "op_id": "post-groups-groupId-members-automation",
+  "method": "POST",
+  "path": "/groups/{groupId}/members/automation",
+  "call": "groups.members.automation.create",
+  "tags": [
+   "Hidden"
+  ],
+  "deprecated": false,
+  "paginated": false,
+  "result": "data",
+  "result_type": "MembershipAutomation",
+  "params": [
+   {
+    "kind": "path",
+    "wire": "groupId",
+    "py": "group_id",
+    "type": "int",
+    "required": true,
+    "enum": null,
+    "default": null,
+    "example": 42
+   },
+   {
+    "kind": "field",
+    "wire": "definition",
+    "py": "definition",
+    "type": "MembershipAutomationDefinition",
+    "required": true,
+    "enum": null,
+    "default": null,
+    "example": null
+   },
+   {
+    "kind": "field",
+    "wire": "description",
+    "py": "description",
+    "type": "Optional[str]",
+    "required": false,
+    "enum": null,
+    "default": null,
+    "example": "Manage memberships for persons with an email address."
+   },
+   {
+    "kind": "field",
+    "wire": "name",
+    "py": "name",
+    "type": "str",
+    "required": true,
+    "enum": null,
+    "default": null,
+    "example": "Membership with email"
+   }
+  ]
+ },
+ {
+  "op_id": "patch-groups-groupId-members-automation",
+  "method": "PATCH",
+  "path": "/groups/{groupId}/members/automation",
+  "call": "groups.members.automation.patch",
+  "tags": [
+   "Hidden"
+  ],
+  "deprecated": false,
+  "paginated": false,
+  "result": "data",
+  "result_type": "MembershipAutomation",
+  "params": [
+   {
+    "kind": "path",
+    "wire": "groupId",
+    "py": "group_id",
+    "type": "int",
+    "required": true,
+    "enum": null,
+    "default": null,
+    "example": 42
+   },
+   {
+    "kind": "field",
+    "wire": "definition",
+    "py": "definition",
+    "type": "MembershipAutomationDefinition",
+    "required": false,
+    "enum": null,
+    "default": null,
+    "example": null
+   },
+   {
+    "kind": "field",
+    "wire": "description",
+    "py": "description",
+    "type": "Optional[str]",
+    "required": false,
+    "enum": null,
+    "default": null,
+    "example": "Manage memberships for persons with an email address."
+   },
+   {
+    "kind": "field",
+    "wire": "name",
+    "py": "name",
+    "type": "str",
+    "required": false,
+    "enum": null,
+    "default": null,
+    "example": "Membership with email"
+   },
+   {
+    "kind": "field",
+    "wire": "revision",
+    "py": "revision",
+    "type": "int",
+    "required": true,
+    "enum": null,
+    "default": null,
+    "example": 1
+   },
+   {
+    "kind": "field",
+    "wire": "status",
+    "py": "status",
+    "type": "str",
+    "required": false,
+    "enum": null,
+    "default": null,
+    "example": "active"
+   }
+  ]
+ },
+ {
+  "op_id": "get-groups-groupId-members-automation-controls",
+  "method": "GET",
+  "path": "/groups/{groupId}/members/automation/controls",
+  "call": "groups.members.automation.controls.list",
+  "tags": [
+   "Hidden"
+  ],
+  "deprecated": false,
+  "paginated": true,
+  "result": "data",
+  "result_type": "List[MembershipAutomationControl]",
+  "params": [
+   {
+    "kind": "path",
+    "wire": "groupId",
+    "py": "group_id",
+    "type": "int",
+    "required": true,
+    "enum": null,
+    "default": null,
+    "example": 42
+   },
+   {
+    "kind": "query",
+    "wire": "limit",
+    "py": "limit",
+    "type": "int",
+    "required": false,
+    "enum": null,
+    "default": 25,
+    "example": 25
+   }
+  ]
+ },
+ {
+  "op_id": "put-groups-groupId-members-automation-controls-personId",
+  "method": "PUT",
+  "path": "/groups/{groupId}/members/automation/controls/{personId}",
+  "call": "groups.members.automation.controls.update",
+  "tags": [
+   "Hidden"
+  ],
+  "deprecated": false,
+  "paginated": false,
+  "result": "data",
+  "result_type": "MembershipAutomationControl",
+  "params": [
+   {
+    "kind": "path",
+    "wire": "groupId",
+    "py": "group_id",
+    "type": "int",
+    "required": true,
+    "enum": null,
+    "default": null,
+    "example": 42
+   },
+   {
+    "kind": "path",
+    "wire": "personId",
+    "py": "person_id",
+    "type": "int",
+    "required": true,
+    "enum": null,
+    "default": null,
+    "example": 42
+   },
+   {
+    "kind": "field",
+    "wire": "action",
+    "py": "action",
+    "type": "str",
+    "required": true,
+    "enum": null,
+    "default": null,
+    "example": "adopt"
+   }
+  ]
+ },
+ {
+  "op_id": "get-groups-groupId-members-automation-migration-preview",
+  "method": "GET",
+  "path": "/groups/{groupId}/members/automation/migration-preview",
+  "call": "groups.members.automation.get_migration_preview",
+  "tags": [
+   "Hidden"
+  ],
+  "deprecated": false,
+  "paginated": false,
+  "result": "data",
+  "result_type": "GetGroupsGroupIdMembersAutomationMigrationPreviewData",
+  "params": [
+   {
+    "kind": "path",
+    "wire": "groupId",
+    "py": "group_id",
+    "type": "int",
+    "required": true,
+    "enum": null,
+    "default": null,
+    "example": 42
+   }
+  ]
+ },
+ {
+  "op_id": "get-groups-groupId-members-automation-runs",
+  "method": "GET",
+  "path": "/groups/{groupId}/members/automation/runs",
+  "call": "groups.members.automation.runs.list",
+  "tags": [
+   "Hidden"
+  ],
+  "deprecated": false,
+  "paginated": true,
+  "result": "data",
+  "result_type": "List[MembershipAutomationRun]",
+  "params": [
+   {
+    "kind": "path",
+    "wire": "groupId",
+    "py": "group_id",
+    "type": "int",
+    "required": true,
+    "enum": null,
+    "default": null,
+    "example": 42
+   },
+   {
+    "kind": "query",
+    "wire": "limit",
+    "py": "limit",
+    "type": "int",
+    "required": false,
+    "enum": null,
+    "default": 25,
+    "example": 25
+   }
+  ]
+ },
+ {
+  "op_id": "post-groups-groupId-members-automation-runs",
+  "method": "POST",
+  "path": "/groups/{groupId}/members/automation/runs",
+  "call": "groups.members.automation.runs.create",
+  "tags": [
+   "Hidden"
+  ],
+  "deprecated": false,
+  "paginated": false,
+  "result": "data",
+  "result_type": "MembershipAutomationRun",
+  "params": [
+   {
+    "kind": "path",
+    "wire": "groupId",
+    "py": "group_id",
+    "type": "int",
+    "required": true,
+    "enum": null,
+    "default": null,
+    "example": 42
+   },
+   {
+    "kind": "field",
+    "wire": "mode",
+    "py": "mode",
+    "type": "str",
+    "required": true,
+    "enum": null,
+    "default": null,
+    "example": "preview"
+   },
+   {
+    "kind": "field",
+    "wire": "personIds",
+    "py": "person_ids",
+    "type": "List[int]",
+    "required": false,
+    "enum": null,
+    "default": null,
+    "example": null
+   },
+   {
+    "kind": "field",
+    "wire": "revision",
+    "py": "revision",
+    "type": "int",
+    "required": true,
+    "enum": null,
+    "default": null,
+    "example": 2
+   }
+  ]
+ },
+ {
+  "op_id": "get-groups-groupId-members-automation-runs-runId",
+  "method": "GET",
+  "path": "/groups/{groupId}/members/automation/runs/{runId}",
+  "call": "groups.members.automation.runs.get",
+  "tags": [
+   "Hidden"
+  ],
+  "deprecated": false,
+  "paginated": false,
+  "result": "data",
+  "result_type": "MembershipAutomationRun",
+  "params": [
+   {
+    "kind": "path",
+    "wire": "groupId",
+    "py": "group_id",
+    "type": "int",
+    "required": true,
+    "enum": null,
+    "default": null,
+    "example": 42
+   },
+   {
+    "kind": "path",
+    "wire": "runId",
+    "py": "run_id",
+    "type": "int",
+    "required": true,
+    "enum": null,
+    "default": null,
+    "example": 12
+   }
+  ]
+ },
+ {
   "op_id": "get-groups-groupId-members-export",
   "method": "GET",
   "path": "/groups/{groupId}/members/export",
@@ -27828,6 +28998,16 @@
    },
    {
     "kind": "field",
+    "wire": "contentVersion",
+    "py": "content_version",
+    "type": "int",
+    "required": false,
+    "enum": null,
+    "default": null,
+    "example": 1
+   },
+   {
+    "kind": "field",
     "wire": "html",
     "py": "html",
     "type": "Optional[str]",
@@ -27875,6 +29055,16 @@
     "enum": null,
     "default": null,
     "example": "Updated welcome email"
+   },
+   {
+    "kind": "field",
+    "wire": "signatureType",
+    "py": "signature_type",
+    "type": "str",
+    "required": false,
+    "enum": null,
+    "default": null,
+    "example": "inserted"
    }
   ]
  },
@@ -28901,6 +30091,41 @@
   "params": [
    {
     "kind": "query",
+    "wire": "domain_type",
+    "py": "domain_type",
+    "type": "str",
+    "required": false,
+    "enum": null,
+    "default": null,
+    "example": "group"
+   },
+   {
+    "kind": "query",
+    "wire": "order_by",
+    "py": "order_by",
+    "type": "str",
+    "required": false,
+    "enum": [
+     "date"
+    ],
+    "default": null,
+    "example": "date"
+   },
+   {
+    "kind": "query",
+    "wire": "order_direction",
+    "py": "order_direction",
+    "type": "str",
+    "required": false,
+    "enum": [
+     "ASC",
+     "DESC"
+    ],
+    "default": "DESC",
+    "example": "DESC"
+   },
+   {
+    "kind": "query",
     "wire": "message",
     "py": "message",
     "type": "str",
@@ -28962,6 +30187,20 @@
   ]
  },
  {
+  "op_id": "get-logs-domain-types",
+  "method": "GET",
+  "path": "/logs/domain-types",
+  "call": "logs.list_domain_types",
+  "tags": [
+   "Admin"
+  ],
+  "deprecated": false,
+  "paginated": false,
+  "result": "data",
+  "result_type": "List[str]",
+  "params": []
+ },
+ {
   "op_id": "get-logs-statistics-login",
   "method": "GET",
   "path": "/logs/statistics/login",
@@ -28982,7 +30221,30 @@
     "required": false,
     "enum": null,
     "default": null,
-    "example": null
+    "example": "frequent"
+   },
+   {
+    "kind": "query",
+    "wire": "order_direction",
+    "py": "order_direction",
+    "type": "str",
+    "required": false,
+    "enum": [
+     "ASC",
+     "DESC"
+    ],
+    "default": "DESC",
+    "example": "DESC"
+   },
+   {
+    "kind": "query",
+    "wire": "query",
+    "py": "query",
+    "type": "str",
+    "required": false,
+    "enum": null,
+    "default": "",
+    "example": "Erika Muster"
    },
    {
     "kind": "query",
@@ -29631,6 +30893,19 @@
   "params": [
    {
     "kind": "query",
+    "wire": "cleanup",
+    "py": "cleanup",
+    "type": "str",
+    "required": false,
+    "enum": [
+     "all",
+     "unreasoned"
+    ],
+    "default": null,
+    "example": null
+   },
+   {
+    "kind": "query",
     "wire": "include[]",
     "py": "include",
     "type": "List[str]",
@@ -30115,7 +31390,18 @@
   "paginated": false,
   "result": "data",
   "result_type": "LockedPermissionState",
-  "params": []
+  "params": [
+   {
+    "kind": "query",
+    "wire": "groupId",
+    "py": "group_id",
+    "type": "int",
+    "required": false,
+    "enum": null,
+    "default": null,
+    "example": 10
+   }
+  ]
  },
  {
   "op_id": "put-permissions-locked",
@@ -32336,7 +33622,7 @@
     "kind": "body",
     "wire": "",
     "py": "body",
-    "type": "Union[ProbeInvocation, ProbeLogicalExpression, ProbeMembershipTraversalExpression, ProbeRelationshipTraversalExpression]",
+    "type": "Union[ProbeInvocation, ProbeLogicalExpression, ProbeMembershipGroupTraversalExpression, ProbeMembershipTraversalExpression, ProbeRelationshipTraversalExpression]",
     "required": true,
     "enum": null,
     "default": null,
@@ -37532,6 +38818,16 @@
    },
    {
     "kind": "field",
+    "wire": "memberProfileGuids",
+    "py": "member_profile_guids",
+    "type": "List[str]",
+    "required": false,
+    "enum": null,
+    "default": null,
+    "example": null
+   },
+   {
+    "kind": "field",
     "wire": "name",
     "py": "name",
     "type": "str",
@@ -37774,6 +39070,16 @@
     "wire": "isPublished",
     "py": "is_published",
     "type": "bool",
+    "required": false,
+    "enum": null,
+    "default": null,
+    "example": null
+   },
+   {
+    "kind": "field",
+    "wire": "memberProfileGuids",
+    "py": "member_profile_guids",
+    "type": "List[str]",
     "required": false,
     "enum": null,
     "default": null,
@@ -46586,6 +47892,59 @@
     "enum": null,
     "default": null,
     "example": "Mission"
+   }
+  ]
+ },
+ {
+  "op_id": "put-tags-domainType-domainId",
+  "method": "PUT",
+  "path": "/tags/{domainType}/{domainId}",
+  "call": "tags.replace_for_object",
+  "tags": [
+   "Tag"
+  ],
+  "deprecated": false,
+  "paginated": false,
+  "result": "data",
+  "result_type": "List[TagWithCount]",
+  "params": [
+   {
+    "kind": "path",
+    "wire": "domainType",
+    "py": "domain_type",
+    "type": "str",
+    "required": true,
+    "enum": [
+     "appointment",
+     "group",
+     "person",
+     "song"
+    ],
+    "default": null,
+    "example": "person"
+   },
+   {
+    "kind": "path",
+    "wire": "domainId",
+    "py": "domain_id",
+    "type": "int",
+    "required": true,
+    "enum": null,
+    "default": null,
+    "example": 35
+   },
+   {
+    "kind": "field",
+    "wire": "tagIds",
+    "py": "tag_ids",
+    "type": "List[int]",
+    "required": true,
+    "enum": null,
+    "default": null,
+    "example": [
+     12,
+     34
+    ]
    }
   ]
  },

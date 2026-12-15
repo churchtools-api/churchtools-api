@@ -49,7 +49,9 @@
     "modifiedPerson": {
      "id": 1
     }
-   }
+   },
+   "donationReceiptTaxOfficeConfirmedDate": null,
+   "donationReceiptTaxOfficeConfirmedPid": null
   }
  }
 }

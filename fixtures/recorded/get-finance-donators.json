@@ -43,7 +43,7 @@
     "lastModifiedDate": "2020-05-13T14:46:01Z",
     "hasDonationReceipt": false,
     "isDonationReceiptOutdated": false,
-    "donationReceiptCreatedDate": null,
+    "donationReceiptCreatedDate": "2026-12-15T13:52:59Z",
     "hasDonatorData": {
      "firstName": true,
      "lastName": true,
@@ -55,7 +55,14 @@
      "lastModified": "lastModifiedDate"
     },
     "lastModified": "2020-05-13T14:46:01Z",
-    "hasAllDonatorData": true
+    "hasAllDonatorData": true,
+    "donationReceiptSentDate": null,
+    "donationReceiptRetrievedDate": null,
+    "donationReceiptPaperDeliveryDate": null,
+    "donationReceiptRecipientEmail": null,
+    "donationReceiptAccessLocked": false,
+    "donationReceiptEmailApproved": false,
+    "hasDonationReceiptEmail": false
    },
    {
     "persons": [
@@ -99,7 +106,14 @@
      "lastModified": "lastModifiedDate"
     },
     "lastModified": "2020-05-13T15:08:07Z",
-    "hasAllDonatorData": true
+    "hasAllDonatorData": true,
+    "donationReceiptSentDate": null,
+    "donationReceiptRetrievedDate": null,
+    "donationReceiptPaperDeliveryDate": null,
+    "donationReceiptRecipientEmail": null,
+    "donationReceiptAccessLocked": false,
+    "donationReceiptEmailApproved": false,
+    "hasDonationReceiptEmail": false
    },
    {
     "persons": [
@@ -143,7 +157,14 @@
      "lastModified": "lastModifiedDate"
     },
     "lastModified": "2020-05-13T15:08:20Z",
-    "hasAllDonatorData": true
+    "hasAllDonatorData": true,
+    "donationReceiptSentDate": null,
+    "donationReceiptRetrievedDate": null,
+    "donationReceiptPaperDeliveryDate": null,
+    "donationReceiptRecipientEmail": null,
+    "donationReceiptAccessLocked": false,
+    "donationReceiptEmailApproved": false,
+    "hasDonationReceiptEmail": false
    },
    {
     "persons": [
@@ -187,7 +208,14 @@
      "lastModified": "lastModifiedDate"
     },
     "lastModified": "2020-05-13T14:53:37Z",
-    "hasAllDonatorData": true
+    "hasAllDonatorData": true,
+    "donationReceiptSentDate": null,
+    "donationReceiptRetrievedDate": null,
+    "donationReceiptPaperDeliveryDate": null,
+    "donationReceiptRecipientEmail": null,
+    "donationReceiptAccessLocked": false,
+    "donationReceiptEmailApproved": false,
+    "hasDonationReceiptEmail": false
    }
   ],
   "meta": {
@@ -198,7 +226,17 @@
     "current": 1,
     "lastPage": 1
    },
-   "incompleteCount": 0
+   "incompleteCount": 0,
+   "receiptCounts": {
+    "all": 4,
+    "missing": 0,
+    "pending": 4,
+    "created": 0,
+    "sent": 0,
+    "paper": 0,
+    "archived": 0,
+    "downloadable": 0
+   }
   }
  }
 }

@@ -1543,6 +1543,11 @@ def example_put_calendars_calendarid(client: ct.Client) -> None:
 def example_delete_calendars_calendarid(client: ct.Client) -> None:
     client.calendars.delete(42)
 
+# post-calendars-calendarId-ics-import
+def example_post_calendars_calendarid_ics_import(client: ct.Client) -> None:
+    calendar = client.calendars.ics_import(42, file=ct.Upload.from_path("termine.ics"))
+    print(calendar.created)
+
 # get-calendars-appointments
 def example_get_calendars_appointments(client: ct.Client) -> None:
     for appointment in client.calendars.appointments.list(calendar_ids=[2, 3]):
@@ -2472,6 +2477,11 @@ def example_post_tags_domaintype_domainid(client: ct.Client) -> None:
 def example_delete_tags_domaintype_domainid_tagid(client: ct.Client) -> None:
     client.tags.detach("person", 35, 42)
 
+# put-tags-domainType-domainId
+def example_put_tags_domaintype_domainid(client: ct.Client) -> None:
+    for tag in client.tags.replace_for_object("person", 35, tag_ids=[12, 34]):
+        print(tag.name)
+
 # get-files-domainType-domainIdentifier
 def example_get_files_domaintype_domainidentifier(client: ct.Client) -> None:
     for file in client.files.list("agenda_PRO_PRESENTER_6", "42"):
@@ -3328,7 +3338,23 @@ def example_post_emails_placeholderstatistics(client: ct.Client) -> None:
 # post-emails-preview
 def example_post_emails_preview(client: ct.Client) -> None:
     email = client.emails.preview(content=["Hello {{person.firstName}}"], person_id=1)
-    print(email.html)
+    print(email.dispatch_notice_recipient_count)
+
+# get-donation-receipt-access-token
+def example_get_donation_receipt_access_token(client: ct.Client) -> None:
+    donation_receipt_access = client.donation_receipt_access.get("abc123")
+    print(donation_receipt_access.title)
+
+# get-donation-receipt-access-token-pdf
+def example_get_donation_receipt_access_token_pdf(client: ct.Client) -> None:
+    data = client.donation_receipt_access.get_pdf("abc123")
+    with open("ergebnis.pdf", "wb") as f:
+        f.write(data)
+
+# post-donation-receipt-access-token
+def example_post_donation_receipt_access_token(client: ct.Client) -> None:
+    donation_receipt_access = client.donation_receipt_access.authorize("abc123", postal_code="beispiel")
+    print(donation_receipt_access.title)
 
 # get-finance-masterdata
 def example_get_finance_masterdata(client: ct.Client) -> None:
@@ -3599,6 +3625,11 @@ def example_get_finance_bills_id(client: ct.Client) -> None:
     bill = client.finance.bills.get(1)
     print(bill.id)
 
+# get-finance-bills-id-electronic-invoice
+def example_get_finance_bills_id_electronic_invoice(client: ct.Client) -> None:
+    electronic_invoice = client.finance.bills.get_electronic_invoice(1)
+    print(electronic_invoice)
+
 # post-finance-bills
 def example_post_finance_bills(client: ct.Client) -> None:
     result = client.finance.bills.create(
@@ -3614,6 +3645,11 @@ def example_put_finance_bills_id(client: ct.Client) -> None:
 # delete-finance-bills-id
 def example_delete_finance_bills_id(client: ct.Client) -> None:
     client.finance.bills.delete(1)
+
+# post-finance-bills-electronic-invoice-inspect
+def example_post_finance_bills_electronic_invoice_inspect(client: ct.Client) -> None:
+    electronic_invoice = client.finance.bills.electronic_invoice.inspect(file_id=42)
+    print(electronic_invoice)
 
 # get-finance-cashdiscounts
 def example_get_finance_cashdiscounts(client: ct.Client) -> None:
@@ -3662,6 +3698,16 @@ def example_put_finance_clients_id(client: ct.Client) -> None:
 # delete-finance-clients-id
 def example_delete_finance_clients_id(client: ct.Client) -> None:
     client.finance.clients.delete(1)
+
+# post-finance-clients-id-donation-receipt-tax-office-confirmation
+def example_post_finance_clients_id_donation_receipt_tax_office_confirmation(client: ct.Client) -> None:
+    item = client.finance.clients.confirm_tax_office(42)
+    print(item.name)
+
+# delete-finance-clients-id-donation-receipt-tax-office-confirmation
+def example_delete_finance_clients_id_donation_receipt_tax_office_confirmation(client: ct.Client) -> None:
+    item = client.finance.clients.revoke_tax_office(42)
+    print(item.name)
 
 # get-finance-costcenters
 def example_get_finance_costcenters(client: ct.Client) -> None:
@@ -3741,6 +3787,28 @@ def example_delete_finance_donators_donatorcoupleid(client: ct.Client) -> None:
 def example_delete_finance_donators_receipts(client: ct.Client) -> None:
     client.finance.donators.delete_receipts(accounting_period_id=1)
 
+# get-finance-donators-donatorCoupleId-receipts-delivery-preview
+def example_get_finance_donators_donatorcoupleid_receipts_delivery_preview(client: ct.Client) -> None:
+    delivery_preview = client.finance.donators.receipts.get_delivery_preview("42-43", accounting_period_id=1)
+    print(delivery_preview.email_address)
+
+# get-finance-donators-donatorCoupleId-receipts-email-preview
+def example_get_finance_donators_donatorcoupleid_receipts_email_preview(client: ct.Client) -> None:
+    email_preview = client.finance.donators.receipts.get_email_preview("42-43", accounting_period_id=1)
+    print(email_preview.email_address)
+
+# post-finance-donators-donatorCoupleId-receipts-delivery
+def example_post_finance_donators_donatorcoupleid_receipts_delivery(client: ct.Client) -> None:
+    client.finance.donators.receipts.delivery(
+        "42-43",
+        accounting_period_id=42,
+        action="paper",
+    )
+
+# post-finance-donators-donatorCoupleId-receipts-send
+def example_post_finance_donators_donatorcoupleid_receipts_send(client: ct.Client) -> None:
+    client.finance.donators.receipts.send("42-43", accounting_period_id=42)
+
 # get-finance-eubp-health
 def example_get_finance_eubp_health(client: ct.Client) -> None:
     health = client.finance.eubp.get_health()
@@ -3812,7 +3880,8 @@ def example_post_finance_eubp_submissions_id_reopen(client: ct.Client) -> None:
 
 # post-finance-eubp-submissions-id-send
 def example_post_finance_eubp_submissions_id_send(client: ct.Client) -> None:
-    client.finance.eubp.submissions.send(1)
+    submission = client.finance.eubp.submissions.send(1)
+    print(submission.title)
 
 # put-finance-eubp-submissions-id-periods-periodId-accounts
 def example_put_finance_eubp_submissions_id_periods_periodid_accounts(client: ct.Client) -> None:
@@ -4251,6 +4320,11 @@ def example_get_permissions_origins_internal_persons_personid(client: ct.Client)
 def example_get_logs(client: ct.Client) -> None:
     for log in client.logs.list():
         print(log.id)
+
+# get-logs-domain-types
+def example_get_logs_domain_types(client: ct.Client) -> None:
+    for domain_type in client.logs.list_domain_types():
+        print(domain_type)
 
 # get-logs-id
 def example_get_logs_id(client: ct.Client) -> None:
@@ -4828,7 +4902,7 @@ def example_post_bulkjobs_infos(client: ct.Client) -> None:
         domain_object_identifiers=[42],
         job_data=ct.models.BulkGroupSetMaxMembersUpdate.model_validate({}),
     )
-    print(bulk_job)
+    print(bulk_job.status)
 
 # get-domainobjects
 def example_get_domainobjects(client: ct.Client) -> None:
@@ -4947,6 +5021,55 @@ def example_post_externallogins_id_saml_test(client: ct.Client) -> None:
 # post-featureusage
 def example_post_featureusage(client: ct.Client) -> None:
     client.feature_usage.create()
+
+# get-groups-groupId-members-automation
+def example_get_groups_groupid_members_automation(client: ct.Client) -> None:
+    automation = client.groups.members.automation.get(42)
+    print(automation.name)
+
+# get-groups-groupId-members-automation-migration-preview
+def example_get_groups_groupid_members_automation_migration_preview(client: ct.Client) -> None:
+    migration_preview = client.groups.members.automation.get_migration_preview(42)
+    print(migration_preview)
+
+# post-groups-groupId-members-automation
+def example_post_groups_groupid_members_automation(client: ct.Client) -> None:
+    result = client.groups.members.automation.create(
+        42,
+        definition=ct.models.MembershipAutomationDefinition.model_validate({"rules": [{"condition": {}, "id": "members", "name": "Members with email", "whenAbsent": {}, "whenPresent": {}}], "schemaVersion": 1, "scope": {"includeArchivedPersons": False, "includeDeceasedPersons": False}, "whenNoMatch": {"default": {"operation": "keep"}}}),
+        name="Membership with email",
+    )
+    print(result.name)
+
+# patch-groups-groupId-members-automation
+def example_patch_groups_groupid_members_automation(client: ct.Client) -> None:
+    result = client.groups.members.automation.patch(42, revision=1)
+    print(result.name)
+
+# get-groups-groupId-members-automation-controls
+def example_get_groups_groupid_members_automation_controls(client: ct.Client) -> None:
+    for control in client.groups.members.automation.controls.list(42):
+        print(control.id)
+
+# put-groups-groupId-members-automation-controls-personId
+def example_put_groups_groupid_members_automation_controls_personid(client: ct.Client) -> None:
+    result = client.groups.members.automation.controls.update(42, 42, action="adopt")
+    print(result.id)
+
+# get-groups-groupId-members-automation-runs
+def example_get_groups_groupid_members_automation_runs(client: ct.Client) -> None:
+    for run in client.groups.members.automation.runs.list(42):
+        print(run.id)
+
+# get-groups-groupId-members-automation-runs-runId
+def example_get_groups_groupid_members_automation_runs_runid(client: ct.Client) -> None:
+    run = client.groups.members.automation.runs.get(42, 12)
+    print(run.id)
+
+# post-groups-groupId-members-automation-runs
+def example_post_groups_groupid_members_automation_runs(client: ct.Client) -> None:
+    result = client.groups.members.automation.runs.create(42, mode="preview", revision=2)
+    print(result.id)
 
 # get-history
 def example_get_history(client: ct.Client) -> None:
@@ -5390,6 +5513,7 @@ REFERENCE = {
     'post-calendars': example_post_calendars,
     'put-calendars-calendarId': example_put_calendars_calendarid,
     'delete-calendars-calendarId': example_delete_calendars_calendarid,
+    'post-calendars-calendarId-ics-import': example_post_calendars_calendarid_ics_import,
     'get-calendars-appointments': example_get_calendars_appointments,
     'get-calendars-calendarId-appointments': example_get_calendars_calendarid_appointments,
     'get-calendars-calendarId-appointments-appointmentId': example_get_calendars_calendarid_appointments_appointmentid,
@@ -5553,6 +5677,7 @@ REFERENCE = {
     'put-tags-domainType-domainId-tagId': example_put_tags_domaintype_domainid_tagid,
     'post-tags-domainType-domainId': example_post_tags_domaintype_domainid,
     'delete-tags-domainType-domainId-tagId': example_delete_tags_domaintype_domainid_tagid,
+    'put-tags-domainType-domainId': example_put_tags_domaintype_domainid,
     'get-files-domainType-domainIdentifier': example_get_files_domaintype_domainidentifier,
     'get-files-domainType': example_get_files_domaintype,
     'get-files-id-meta': example_get_files_id_meta,
@@ -5713,6 +5838,9 @@ REFERENCE = {
     'post-bulkletters-execute': example_post_bulkletters_execute,
     'post-emails-placeholderstatistics': example_post_emails_placeholderstatistics,
     'post-emails-preview': example_post_emails_preview,
+    'get-donation-receipt-access-token': example_get_donation_receipt_access_token,
+    'get-donation-receipt-access-token-pdf': example_get_donation_receipt_access_token_pdf,
+    'post-donation-receipt-access-token': example_post_donation_receipt_access_token,
     'get-finance-masterdata': example_get_finance_masterdata,
     'get-finance-accountclasses': example_get_finance_accountclasses,
     'get-finance-accountclasses-id': example_get_finance_accountclasses_id,
@@ -5759,9 +5887,11 @@ REFERENCE = {
     'post-finance-accounts-bulkcreate': example_post_finance_accounts_bulkcreate,
     'post-finance-accounts-exporttemplate': example_post_finance_accounts_exporttemplate,
     'get-finance-bills-id': example_get_finance_bills_id,
+    'get-finance-bills-id-electronic-invoice': example_get_finance_bills_id_electronic_invoice,
     'post-finance-bills': example_post_finance_bills,
     'put-finance-bills-id': example_put_finance_bills_id,
     'delete-finance-bills-id': example_delete_finance_bills_id,
+    'post-finance-bills-electronic-invoice-inspect': example_post_finance_bills_electronic_invoice_inspect,
     'get-finance-cashdiscounts': example_get_finance_cashdiscounts,
     'get-finance-cashdiscounts-id': example_get_finance_cashdiscounts_id,
     'post-finance-cashdiscounts': example_post_finance_cashdiscounts,
@@ -5772,6 +5902,8 @@ REFERENCE = {
     'post-finance-clients': example_post_finance_clients,
     'put-finance-clients-id': example_put_finance_clients_id,
     'delete-finance-clients-id': example_delete_finance_clients_id,
+    'post-finance-clients-id-donation-receipt-tax-office-confirmation': example_post_finance_clients_id_donation_receipt_tax_office_confirmation,
+    'delete-finance-clients-id-donation-receipt-tax-office-confirmation': example_delete_finance_clients_id_donation_receipt_tax_office_confirmation,
     'get-finance-costcenters': example_get_finance_costcenters,
     'get-finance-costcenters-id': example_get_finance_costcenters_id,
     'get-finance-costcenters-export': example_get_finance_costcenters_export,
@@ -5786,6 +5918,10 @@ REFERENCE = {
     'post-finance-donators-donatorCoupleId': example_post_finance_donators_donatorcoupleid,
     'delete-finance-donators-donatorCoupleId': example_delete_finance_donators_donatorcoupleid,
     'delete-finance-donators-receipts': example_delete_finance_donators_receipts,
+    'get-finance-donators-donatorCoupleId-receipts-delivery-preview': example_get_finance_donators_donatorcoupleid_receipts_delivery_preview,
+    'get-finance-donators-donatorCoupleId-receipts-email-preview': example_get_finance_donators_donatorcoupleid_receipts_email_preview,
+    'post-finance-donators-donatorCoupleId-receipts-delivery': example_post_finance_donators_donatorcoupleid_receipts_delivery,
+    'post-finance-donators-donatorCoupleId-receipts-send': example_post_finance_donators_donatorcoupleid_receipts_send,
     'get-finance-eubp-health': example_get_finance_eubp_health,
     'get-finance-eubp-submissions': example_get_finance_eubp_submissions,
     'get-finance-eubp-submissions-id-accounts': example_get_finance_eubp_submissions_id_accounts,
@@ -5875,6 +6011,7 @@ REFERENCE = {
     'get-permissions-origins-global-persons-personId': example_get_permissions_origins_global_persons_personid,
     'get-permissions-origins-internal-persons-personId': example_get_permissions_origins_internal_persons_personid,
     'get-logs': example_get_logs,
+    'get-logs-domain-types': example_get_logs_domain_types,
     'get-logs-id': example_get_logs_id,
     'get-logs-statistics-login': example_get_logs_statistics_login,
     'get-securitylevels': example_get_securitylevels,
@@ -5997,6 +6134,15 @@ REFERENCE = {
     'get-externallogins-id-saml-test-state': example_get_externallogins_id_saml_test_state,
     'post-externallogins-id-saml-test': example_post_externallogins_id_saml_test,
     'post-featureusage': example_post_featureusage,
+    'get-groups-groupId-members-automation': example_get_groups_groupid_members_automation,
+    'get-groups-groupId-members-automation-migration-preview': example_get_groups_groupid_members_automation_migration_preview,
+    'post-groups-groupId-members-automation': example_post_groups_groupid_members_automation,
+    'patch-groups-groupId-members-automation': example_patch_groups_groupid_members_automation,
+    'get-groups-groupId-members-automation-controls': example_get_groups_groupid_members_automation_controls,
+    'put-groups-groupId-members-automation-controls-personId': example_put_groups_groupid_members_automation_controls_personid,
+    'get-groups-groupId-members-automation-runs': example_get_groups_groupid_members_automation_runs,
+    'get-groups-groupId-members-automation-runs-runId': example_get_groups_groupid_members_automation_runs_runid,
+    'post-groups-groupId-members-automation-runs': example_post_groups_groupid_members_automation_runs,
     'get-history': example_get_history,
     'post-installation-sync-oidc': example_post_installation_sync_oidc,
     'get-license-fetch': example_get_license_fetch,

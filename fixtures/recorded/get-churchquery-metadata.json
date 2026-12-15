@@ -23,7 +23,12 @@
      "primaryKey": [
       "id"
      ],
-     "data": null,
+     "data": {
+      "type": "query",
+      "api": "/search?query={query}&domain_types[]=group",
+      "get-api": "/groups?group_status_ids[]=1&group_status_ids[]=2&group_status_ids[]=3&group_status_ids[]=4",
+      "get-api-param-name": "ids[]"
+     },
      "fields": {
       "personId": {
        "key": "personId",
@@ -74,6 +79,258 @@
        "key": "modifiedPid",
        "nameTranslated": null,
        "type": "integer"
+      },
+      "id": {
+       "key": "id",
+       "nameTranslated": null,
+       "type": "integer"
+      },
+      "name": {
+       "key": "name",
+       "nameTranslated": "Titel",
+       "type": "string"
+      },
+      "appointmentId": {
+       "key": "appointmentId",
+       "nameTranslated": null,
+       "type": "integer"
+      },
+      "startDate": {
+       "key": "startDate",
+       "nameTranslated": null,
+       "type": "datetime"
+      },
+      "dynamicGroupRuleSet": {
+       "key": "dynamicGroupRuleSet",
+       "nameTranslated": null,
+       "type": "string"
+      },
+      "dynamicGroupUpdateFinished": {
+       "key": "dynamicGroupUpdateFinished",
+       "nameTranslated": null,
+       "type": "datetime"
+      },
+      "dynamicGroupUpdateStarted": {
+       "key": "dynamicGroupUpdateStarted",
+       "nameTranslated": null,
+       "type": "datetime"
+      },
+      "dynamicGroupStatus": {
+       "key": "dynamicGroupStatus",
+       "nameTranslated": null,
+       "type": "string"
+      },
+      "groupStatusId": {
+       "key": "groupStatusId",
+       "nameTranslated": "Gruppenstatus",
+       "type": "idReference",
+       "references": "groupStatusIdEntity"
+      },
+      "groupTypeId": {
+       "key": "groupTypeId",
+       "nameTranslated": "Gruppentyp",
+       "type": "idReference",
+       "references": "groupTypeIdEntity"
+      },
+      "dateOfFoundation": {
+       "key": "dateOfFoundation",
+       "nameTranslated": "Gründungsdatum",
+       "type": "date"
+      },
+      "endDate": {
+       "key": "endDate",
+       "nameTranslated": "Abschlussdatum",
+       "type": "date"
+      },
+      "meetingTime": {
+       "key": "meetingTime",
+       "nameTranslated": "Startzeit",
+       "type": "string"
+      },
+      "weekday": {
+       "key": "weekday",
+       "nameTranslated": "Wochentag",
+       "type": "idReference",
+       "references": "weekdayEntity"
+      },
+      "groupCategoryId": {
+       "key": "groupCategoryId",
+       "nameTranslated": "Kategorie",
+       "type": "idReference",
+       "references": "groupCategoryIdEntity"
+      },
+      "ageGroupIds": {
+       "key": "ageGroupIds",
+       "nameTranslated": "Altersgruppen",
+       "type": "idReference",
+       "references": "ageGroupIdsEntity"
+      },
+      "targetGroupId": {
+       "key": "targetGroupId",
+       "nameTranslated": "Zielgruppe",
+       "type": "idReference",
+       "references": "targetGroupIdEntity"
+      },
+      "note": {
+       "key": "note",
+       "nameTranslated": "Beschreibung",
+       "type": "string"
+      },
+      "campusId": {
+       "key": "campusId",
+       "nameTranslated": "Standort",
+       "type": "idReference",
+       "references": "campusIdEntity"
+      },
+      "autoAccept": {
+       "key": "autoAccept",
+       "nameTranslated": "Für die Gruppenmitgliedschaft ist eine manuelle Freigabe durch die Leitung der Gruppe notwendig. Neue Gruppenmitglieder erhalten den Status \"angefragt\".",
+       "type": "boolean"
+      },
+      "allowWaitinglist": {
+       "key": "allowWaitinglist",
+       "nameTranslated": "Warteliste: Wenn die Gruppe voll ist, weitere Gruppenmitgliedschafts-Anträge erlauben.",
+       "type": "boolean"
+      },
+      "maxMembers": {
+       "key": "maxMembers",
+       "nameTranslated": "Plätze",
+       "type": "integer"
+      },
+      "statusesCountedTowardsSeats": {
+       "key": "statusesCountedTowardsSeats",
+       "nameTranslated": null,
+       "type": "json"
+      },
+      "waitinglistMaxPersons": {
+       "key": "waitinglistMaxPersons",
+       "nameTranslated": "Maximale Anzahl von Personen auf der Warteliste:",
+       "type": "integer"
+      },
+      "automaticMoveUp": {
+       "key": "automaticMoveUp",
+       "nameTranslated": "Wenn in der Gruppe Plätze frei werden, automatisiert entsprechend viele freigeben. Gemeinsam angemeldete Personen werden erst freigegeben, wenn entsprechend viele Plätze frei sind.",
+       "type": "boolean"
+      },
+      "createWeeklyGroupMeetings": {
+       "key": "createWeeklyGroupMeetings",
+       "nameTranslated": "Wöchentliche Gruppentreffen erstellen",
+       "type": "boolean"
+      },
+      "inStatistic": {
+       "key": "inStatistic",
+       "nameTranslated": "In Statistik zeigen",
+       "type": "boolean"
+      },
+      "informLeader": {
+       "key": "informLeader",
+       "nameTranslated": "Per E-Mail über Änderungen informieren",
+       "type": "boolean"
+      },
+      "groupMeetingTemplateId": {
+       "key": "groupMeetingTemplateId",
+       "nameTranslated": "Vorlage für Gruppentreffen",
+       "type": "idReference",
+       "references": "groupMeetingTemplateIdEntity"
+      },
+      "qrCodeCheckin": {
+       "key": "qrCodeCheckin",
+       "nameTranslated": "Check-in-Code aktivieren",
+       "type": "boolean"
+      },
+      "qrCodeCheckinAutomaticEmail": {
+       "key": "qrCodeCheckinAutomaticEmail",
+       "nameTranslated": "Check-in-Codes automatisch per E-Mail versenden",
+       "type": "boolean"
+      },
+      "chatHistoryVisible": {
+       "key": "chatHistoryVisible",
+       "nameTranslated": null,
+       "type": "boolean"
+      },
+      "allowSpouseRegistration": {
+       "key": "allowSpouseRegistration",
+       "nameTranslated": "Ehepartner dürfen mit angemeldet werden.",
+       "type": "boolean"
+      },
+      "allowChildRegistration": {
+       "key": "allowChildRegistration",
+       "nameTranslated": "Eigene Kinder unter 16 Jahren dürfen mit angemeldet werden.",
+       "type": "boolean"
+      },
+      "allowSameEmailRegistration": {
+       "key": "allowSameEmailRegistration",
+       "nameTranslated": "Personen mit gleicher E-Mail-Adresse dürfen mit angemeldet werden.",
+       "type": "boolean"
+      },
+      "allowOtherRegistration": {
+       "key": "allowOtherRegistration",
+       "nameTranslated": "Beliebige weitere Personen dürfen mit angemeldet werden. Das Einverständnis dieser Personen vorausgesetzt.",
+       "type": "boolean"
+      },
+      "hideContactLeader": {
+       "key": "hideContactLeader",
+       "nameTranslated": "\"Leiter kontaktieren\" ausblenden",
+       "type": "boolean"
+      },
+      "hideLogin": {
+       "key": "hideLogin",
+       "nameTranslated": "\"Bei ChurchTools einloggen\" ausblenden",
+       "type": "boolean"
+      },
+      "signUpHeadline": {
+       "key": "signUpHeadline",
+       "nameTranslated": "Überschrift der Anmeldung",
+       "type": "string"
+      },
+      "signUpOverrideRoleId": {
+       "key": "signUpOverrideRoleId",
+       "nameTranslated": "Rolle nach Anmeldung",
+       "type": "idReference",
+       "references": "signUpOverrideRoleIdEntity"
+      },
+      "sendDefaultSignUpMail": {
+       "key": "sendDefaultSignUpMail",
+       "nameTranslated": "Standard-E-Mail senden",
+       "type": "boolean"
+      },
+      "postsEnabled": {
+       "key": "postsEnabled",
+       "nameTranslated": "Beiträge aktiviert",
+       "type": "boolean"
+      },
+      "defaultPostSummaryWithoutAccount": {
+       "key": "defaultPostSummaryWithoutAccount",
+       "nameTranslated": "Auch an Personen ohne ChurchTools-Konto versenden",
+       "type": "boolean"
+      },
+      "followUpReminder": {
+       "key": "followUpReminder",
+       "nameTranslated": null,
+       "type": "boolean"
+      },
+      "imageId": {
+       "key": "imageId",
+       "nameTranslated": "Gruppenbild",
+       "type": "string"
+      },
+      "groupMeetings": {
+       "key": "groupMeetings",
+       "nameTranslated": null,
+       "type": "reference",
+       "references": null
+      },
+      "groupHomepage": {
+       "key": "groupHomepage",
+       "nameTranslated": null,
+       "type": "reference",
+       "references": null
+      },
+      "day": {
+       "key": "day",
+       "nameTranslated": null,
+       "type": "reference",
+       "references": null
       }
      }
     },

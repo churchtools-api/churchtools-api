@@ -1,0 +1,26 @@
+{
+ "operation": "get-finance-donators-donatorCoupleId",
+ "request": {
+  "method": "GET",
+  "path": "/finance/donators/154/receipts",
+  "query": [
+   [
+    "accounting_period_id",
+    "1"
+   ]
+  ],
+  "body": null
+ },
+ "body": {
+  "data": {
+   "accountingPeriodId": 1,
+   "donatorId": 154,
+   "donatorSpouseId": null,
+   "coverLetter": "https://gemeinde.example/sites/default/files/downloader/8tmxPiXaa9jwGHSrw906.pdf",
+   "attachment": "https://gemeinde.example/sites/default/files/downloader/QfmjfdazVkaKigviATsr.pdf",
+   "type": "ORIGINAL",
+   "emailApproved": false,
+   "sentDate": null
+  }
+ }
+}

@@ -378,9 +378,13 @@ def rust_method(op: Op) -> tuple[list[str], list[str]]:
         args.append(f"body: &{rust_body_type(op.body)}")
     form_struct = None
     if op.upload is not None:
-        args.append("files: &[Upload]")
-        forward.append("files")
-        file_field, form = op.upload
+        file_field, form, multiple = op.upload
+        if multiple:
+            args.append("files: &[Upload]")
+            forward.append("files")
+        else:
+            args.append("file: &Upload")
+            forward.append("file")
         if form:
             form_struct = pascal(op.op_id) + "Form"
             args.append(f"form: &{form_struct}")
@@ -429,8 +433,8 @@ def rust_method(op: Op) -> tuple[list[str], list[str]]:
         call_args = [*forward, *(["body"] if op.body is not None else []), "&Default::default()"]
         if options == "query":
             # The query struct comes before body and files.
-            call_args = [*[a for a in forward if a != "files"], "&Default::default()",
-                         *(["body"] if op.body is not None else []), *(["files"] if "files" in forward else [])]
+            call_args = [*[a for a in forward if a not in ("files", "file")], "&Default::default()",
+                         *(["body"] if op.body is not None else []), *[a for a in forward if a in ("files", "file")]]
         lines.append(f"        self.{op.name}_with({', '.join(call_args)})")
         lines.append("    }\n")
         name = f"{op.name}_with"
@@ -451,8 +455,9 @@ def rust_method(op: Op) -> tuple[list[str], list[str]]:
     if op.upload is not None:
         form_expr = "form.to_query()" if form_struct else "Query::new()"
         lines.append(f"        let form: Query = {form_expr};")
+        files = "files" if op.upload[2] else "std::slice::from_ref(file)"
         lines.append(
-            f'        let bytes = self.client.request_multipart({method}, &path, &query, &form, "{op.upload[0]}", files)?;'
+            f'        let bytes = self.client.request_multipart({method}, &path, &query, &form, "{op.upload[0]}", {files})?;'
         )
         if op.result == "data":
             lines.append("        crate::decode_data(&bytes)")

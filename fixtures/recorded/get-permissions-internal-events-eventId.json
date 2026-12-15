@@ -11,7 +11,8 @@
    "internalPerms": {
     "+attach file": true,
     "+edit info": true,
-    "+edit event": true
+    "+edit event": true,
+    "+edit agenda": true
    },
    "serviceGroups": {
     "3": {

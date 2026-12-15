@@ -1,0 +1,14 @@
+{
+ "operation": "get-donation-receipt-access-token",
+ "request": {
+  "method": "GET",
+  "path": "/donation-receipt-access/ctrs-test-unknown",
+  "query": [],
+  "body": null
+ },
+ "body": {
+  "data": {
+   "state": "invalid"
+  }
+ }
+}

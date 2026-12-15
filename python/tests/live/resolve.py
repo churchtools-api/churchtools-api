@@ -35,6 +35,26 @@ def me(r: Resolver, v: Values) -> int:
     return r.me()
 
 
+def event_with_agenda(r: Resolver, v: Values) -> int:
+    """An event with an agenda; on some demo instances only past events have one."""
+    since = (TODAY - dt.timedelta(days=365)).isoformat()
+    for event in r.data("/events", (("from", since), ("limit", "100"))):
+        try:
+            r.data(f"/events/{event['id']}/agenda")
+            return int(event["id"])
+        except Unresolved:
+            continue
+    raise Unresolved("no event with an agenda")
+
+
+def field_with_option_table(r: Resolver, v: Values) -> int:
+    """A database field backed by an option table (an `…_id` column); only these have option metadata."""
+    for field in r.data("/dbfields"):
+        if str(field.get("column") or "").endswith("_id"):
+            return int(field["id"])
+    raise Unresolved("no database field with an option table")
+
+
 def image_part(index: int) -> Rule:
     """File id or hash from the avatar URL of the current user (`.../images/<id>/<hash>`)."""
     return lambda r, v: r.data("/whoami")["imageUrl"].split("/images/")[1].split("/")[index]
@@ -68,9 +88,15 @@ PATH_VALUES: dict[_t.Any, Rule] = {
     ("/addresses/{domainType}/{domainIdentifier}", "domainIdentifier"): first_of("/groups", "id"),
     ("/placeholders/group/{id}", "id"): first_of("/groups", "id"),
     ("/profiles/slugcheck/{slug}", "slug"): "ctrs-test-slug",
+    # An unknown token answers 200 with state "invalid"; real tokens only come with a receipt email.
+    ("/donation-receipt-access/{token}", "token"): "ctrs-test-unknown",
     ("/grouphomepages/{hash}", "hash"): lambda r, v: r.first("/grouphomepages")["apiUrl"].rsplit("/", 1)[1],
     ("/publicgroups/{groupId}/{hash}", "groupId"): lambda r, v: r.first("/grouphomepages")["domainAttributes"]["childGroupIds"][0],
     ("/publicgroups/{groupId}/{hash}", "hash"): lambda r, v: r.first("/grouphomepages")["apiUrl"].rsplit("/", 1)[1],
+    # Only fields with an option table (an `…_id` column) have metadata; others answer 400 since 3.140.0.
+    ("/dbfields/{fieldId}/options/metadata", "fieldId"): field_with_option_table,
+    ("/events/{eventId}/agenda", "eventId"): event_with_agenda,
+    ("/events/{eventId}/agenda/songs", "eventId"): event_with_agenda,
     ("/htmltemplates/{templateId}", "templateId"): first_of("/htmltemplates", "id", query=(("domain_type", "bulkletter"),)),
     "htmlTemplateId": first_of("/htmltemplates", "id", query=(("domain_type", "groupmember-document"),)),
     ("/persons/{personId}/merge/{duplicateId}", "personId"): lambda r, v: r.first("/persons/duplicates")["relationships"][0]["p1"]["id"],
@@ -135,12 +161,24 @@ QUERY_VALUES: dict[_t.Any, Rule] = {
 }
 
 # Optional parameters the server nevertheless requires, by operationId (Python names).
+def receipt_templates(r: Resolver, v: Values) -> dict[str, str]:
+    """The first cover-letter and attachment templates; without them the server looks for a default that may not exist."""
+    return {
+        "donation_receipt_letter_template_id": str(r.pick(r.first("/htmltemplates", (("domain_type", "donation-receipt-letter"),)), "id")),
+        "donation_receipt_attachment_template_id": str(
+            r.pick(r.first("/htmltemplates", (("domain_type", "donation-receipt-attachment"),)), "id")
+        ),
+    }
+
+
 CALL_EXTRAS: dict[str, Rule] = {
     "get-churchquery-metadata": {"entity_to_search_for": "person"},
     "get-profiles-slugcheck-slug": {"guid": "00000000-0000-0000-0000-000000000000"},
     "get-post-reports": {"domain_type": "post"},
     "get-post-linkings": lambda r, v: {"post_ids": [r.pick(r.first("/posts"), "id")]},
     "get-finance-transactions-summary": lambda r, v: {"account_ids": [r.pick(r.first("/finance/accounts"), "id")]},
+    "get-finance-donators-donatorCoupleId-receipts-delivery-preview": receipt_templates,
+    "get-finance-donators-donatorCoupleId-receipts-email-preview": receipt_templates,
 }
 
 

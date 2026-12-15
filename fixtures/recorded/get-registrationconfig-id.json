@@ -297,7 +297,8 @@
       },
       "nullable": false,
       "notConfigurable": false,
-      "options": []
+      "options": [],
+      "isAvailableInDuplicateMerge": false
      }
     },
     {
@@ -342,7 +343,8 @@
       },
       "nullable": true,
       "notConfigurable": false,
-      "options": []
+      "options": [],
+      "isAvailableInDuplicateMerge": false
      }
     },
     {
@@ -387,7 +389,8 @@
       },
       "nullable": false,
       "notConfigurable": false,
-      "options": []
+      "options": [],
+      "isAvailableInDuplicateMerge": false
      }
     },
     {
@@ -432,7 +435,8 @@
       },
       "nullable": false,
       "notConfigurable": false,
-      "options": []
+      "options": [],
+      "isAvailableInDuplicateMerge": false
      }
     },
     {
@@ -506,7 +510,8 @@
         "salutation_formal": null,
         "salutation_informal": null
        }
-      ]
+      ],
+      "isAvailableInDuplicateMerge": false
      }
     },
     {
@@ -551,7 +556,8 @@
       },
       "nullable": true,
       "notConfigurable": false,
-      "options": []
+      "options": [],
+      "isAvailableInDuplicateMerge": false
      }
     }
    ],

@@ -244,7 +244,8 @@ def python_example(schemas: g.Schemas, op: g.Op) -> str:
         elif p.kind == "body" and p.required:
             args.append(f"body={py_value(p.type, json_example(schemas, p.type, 'body'))}")
         elif p.kind == "upload":
-            args.append(f'{p.py}=[ct.Upload.from_path("{upload_example(op)}")]')
+            file = f'ct.Upload.from_path("{upload_example(op)}")'
+            args.append(f"{p.py}=[{file}]" if op.upload[2] else f"{p.py}={file}")
     call = f"client.{'.'.join(op.chain)}.{op.name}({', '.join(args)})"
     if len(call) > 88 and args:
         call = f"client.{'.'.join(op.chain)}.{op.name}(\n" + "".join(f"    {a},\n" for a in args) + ")"
@@ -372,7 +373,7 @@ def rust_example(schemas: g.Schemas, op: g.Op) -> str:
         args.append("&body")
     if op.upload is not None:
         lines.append(f'let file = Upload::from_path("{upload_example(op)}")?;')
-        args.append("&[file]")
+        args.append("&[file]" if op.upload[2] else "&file")
 
     accessor = "".join(f".{g.rust_ident(c)}()" for c in op.chain)
     call = f"client{accessor}.{g.rust_ident(op.name)}({', '.join(args)})?"
@@ -406,6 +407,8 @@ def upload_example(op: g.Op) -> str:
         return "kontoauszug.xml"
     if "htmltemplates" in op.path:
         return "logo.png"
+    if "ics-import" in op.path:
+        return "termine.ics"
     return "gemeindebrief.pdf"
 
 

@@ -571,17 +571,9 @@
   "undocumented": {}
  },
  "get-dbfields-fieldId-options-metadata": {
-  "outcome": "expected-error",
-  "reason": "PHP-TypeError in DbFieldOptionsService (quote_identifier(null)) bei Feld 132",
-  "call": "db_fields.options.list_metadata(132)",
-  "status": 500,
-  "message": "HTTP 500: 'A server error occurred' (?: quote_identifier(): Argument #1 ($identifier) must be of type string, null given, called in /opt/churchtools_application/versions/churchtools-3.138.1/system/src/Domain/DoctrineDBField/DbFieldOptionsService.php on line 99)",
-  "request": {
-   "method": "GET",
-   "path": "/dbfields/132/options/metadata",
-   "query": [],
-   "body": null
-  }
+  "outcome": "ok",
+  "call": "db_fields.options.list_metadata(57)",
+  "undocumented": {}
  },
  "get-dbfieldtypes": {
   "outcome": "ok",
@@ -606,6 +598,15 @@
     "title"
    ]
   }
+ },
+ "get-donation-receipt-access-token": {
+  "outcome": "ok",
+  "call": "donation_receipt_access.get('ctrs-test-unknown')",
+  "undocumented": {}
+ },
+ "get-donation-receipt-access-token-pdf": {
+  "outcome": "unresolved",
+  "reason": "no value for path parameter token"
  },
  "get-dynamicgroups": {
   "outcome": "ok",
@@ -682,12 +683,12 @@
  },
  "get-events-id-agenda": {
   "outcome": "ok",
-  "call": "events.agenda.get(1816)",
+  "call": "events.agenda.get(1924)",
   "undocumented": {}
  },
  "get-events-id-agenda-songs": {
   "outcome": "ok",
-  "call": "events.agenda.list_songs(1816)",
+  "call": "events.agenda.list_songs(1924)",
   "undocumented": {}
  },
  "get-events-id-possiblepersonsforservice": {
@@ -943,6 +944,10 @@
   "call": "finance.bills.get(10)",
   "undocumented": {}
  },
+ "get-finance-bills-id-electronic-invoice": {
+  "outcome": "unresolved",
+  "reason": "no value for path parameter id"
+ },
  "get-finance-cashdiscounts": {
   "outcome": "ok",
   "call": "finance.cash_discounts.list()",
@@ -984,26 +989,24 @@
   "undocumented": {}
  },
  "get-finance-donators-donatorCoupleId": {
-  "outcome": "unresolved",
-  "reason": "no value for path parameter donatorCoupleId"
+  "outcome": "ok",
+  "call": "finance.donators.get_receipts_for('154', accounting_period_id=1)",
+  "undocumented": {}
+ },
+ "get-finance-donators-donatorCoupleId-receipts-delivery-preview": {
+  "outcome": "ok",
+  "call": "finance.donators.receipts.get_delivery_preview('108', accounting_period_id=1, donation_receipt_letter_template_id='18', donation_receipt_attachment_template_id='22')",
+  "undocumented": {}
+ },
+ "get-finance-donators-donatorCoupleId-receipts-email-preview": {
+  "outcome": "ok",
+  "call": "finance.donators.receipts.get_email_preview('108', accounting_period_id=1, donation_receipt_letter_template_id='18', donation_receipt_attachment_template_id='22')",
+  "undocumented": {}
  },
  "get-finance-donators-receipts": {
-  "outcome": "expected-error",
-  "reason": "noch keine Zuwendungsbestätigungen für die Buchungsperiode erstellt",
+  "outcome": "ok",
   "call": "finance.donators.get_receipts(accounting_period_id=1)",
-  "status": 400,
-  "message": "HTTP 400: 'Donation receipts have not yet been created for accounting period 1'",
-  "request": {
-   "method": "GET",
-   "path": "/finance/donators/receipts",
-   "query": [
-    [
-     "accounting_period_id",
-     "1"
-    ]
-   ],
-   "body": null
-  }
+  "undocumented": {}
  },
  "get-finance-eubp-health": {
   "outcome": "ok",
@@ -1296,6 +1299,31 @@
   "call": "groups.list_member_preview(11)",
   "undocumented": {}
  },
+ "get-groups-groupId-members-automation": {
+  "outcome": "ok",
+  "call": "groups.members.automation.get(871)",
+  "undocumented": {}
+ },
+ "get-groups-groupId-members-automation-controls": {
+  "outcome": "ok",
+  "call": "groups.members.automation.controls.list(871)",
+  "undocumented": {}
+ },
+ "get-groups-groupId-members-automation-migration-preview": {
+  "outcome": "ok",
+  "call": "groups.members.automation.get_migration_preview(865)",
+  "undocumented": {}
+ },
+ "get-groups-groupId-members-automation-runs": {
+  "outcome": "ok",
+  "call": "groups.members.automation.runs.list(871)",
+  "undocumented": {}
+ },
+ "get-groups-groupId-members-automation-runs-runId": {
+  "outcome": "ok",
+  "call": "groups.members.automation.runs.get(871, 4)",
+  "undocumented": {}
+ },
  "get-groups-groupId-members-export": {
   "outcome": "ok",
   "call": "groups.members.get_export(11)",
@@ -1513,6 +1541,11 @@
   "call": "logs.list()",
   "undocumented": {}
  },
+ "get-logs-domain-types": {
+  "outcome": "ok",
+  "call": "logs.list_domain_types()",
+  "undocumented": {}
+ },
  "get-logs-id": {
   "outcome": "ok",
   "call": "logs.get(505591)",
@@ -1534,6 +1567,9 @@
   "undocumented": {
    "GetMenuResponseHelpSecondaryItem": [
     "key"
+   ],
+   "GetMenuResponseStationsItem": [
+    "member_profile_guids"
    ]
   }
  },
@@ -1725,84 +1761,18 @@
  },
  "get-persons-id-events-id-services": {
   "outcome": "ok",
-  "call": "persons.events.services.list(1, 1986)",
+  "call": "persons.events.services.list(1, 1980)",
   "undocumented": {}
  },
  "get-persons-id-events-id-services-id-exchangerequests": {
   "outcome": "ok",
-  "call": "persons.events.services.exchange_requests.list(1, 1986, 33875)",
+  "call": "persons.events.services.exchange_requests.list(1, 1980, 34003)",
   "undocumented": {}
  },
  "get-persons-id-events-id-services-id-exchangerequests-candidates": {
   "outcome": "ok",
-  "call": "persons.events.services.exchange_requests.list_candidates(1, 1986, 33875)",
-  "undocumented": {
-   "ServiceExchangePerson": [
-    "addressAddition",
-    "baptisedBy",
-    "birthName",
-    "birthday",
-    "birthplace",
-    "campusId",
-    "canChat",
-    "castHelper",
-    "city",
-    "cmsUserId",
-    "country",
-    "createdPid",
-    "customFields",
-    "dateOfBaptism",
-    "dateOfBelonging",
-    "dateOfEntry",
-    "dateOfResign",
-    "departmentIds",
-    "email",
-    "emails",
-    "familyImageKey",
-    "familyImageUrl",
-    "familyStatusId",
-    "fax",
-    "firstContact",
-    "firstLogin",
-    "growPathId",
-    "imageKey",
-    "isActive",
-    "isSystemUser",
-    "job",
-    "kids",
-    "lastLogin",
-    "latitude",
-    "latitudeLoose",
-    "loginString",
-    "longitude",
-    "longitudeLoose",
-    "mobile",
-    "modifiedPid",
-    "nationalityId",
-    "nickname",
-    "optigemId",
-    "parents",
-    "password",
-    "phonePrivate",
-    "phoneWork",
-    "placeOfBaptism",
-    "privacyPolicyAgreementDate",
-    "privacyPolicyAgreementTypeId",
-    "privacyPolicyAgreementWhoId",
-    "receivingEmail",
-    "referredBy",
-    "referredTo",
-    "sexId",
-    "sortNameDynamicProperty",
-    "spouse",
-    "statusId",
-    "street",
-    "title",
-    "visibility",
-    "weddingDate",
-    "zip"
-   ]
-  }
+  "call": "persons.events.services.exchange_requests.list_candidates(1, 1980, 34003)",
+  "undocumented": {}
  },
  "get-persons-id-exchangerequests": {
   "outcome": "ok",

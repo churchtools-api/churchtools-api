@@ -482,7 +482,8 @@ client.persons().patch(7, &body)?;""",
             "uploads",
             "Dateien hochladen und herunterladen",
             """
-Endpunkte mit Datei-Upload nehmen eine Liste von `Upload`-Objekten. `Upload.from_path` liest eine Datei und
+Endpunkte mit Datei-Upload nehmen eine Liste von `Upload`-Objekten, solche für genau eine Datei (z. B.
+`calendars.ics_import()`) ein einzelnes `Upload` (Python `file=`, Rust `&file`). `Upload.from_path` liest eine Datei und
 leitet den Dateityp aus der Endung ab; `Upload(name, inhalt, typ)` nimmt Bytes aus dem Speicher.
 
 Downloads (PDF, CSV, Excel, Bilder) kommen als Bytes zurück, die du direkt speichern kannst.

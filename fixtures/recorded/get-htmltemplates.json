@@ -30,7 +30,9 @@
      "modifiedPerson": {
       "id": 1
      }
-    }
+    },
+    "signatureType": null,
+    "contentVersion": 1
    },
    {
     "id": 5,
@@ -49,7 +51,9 @@
      "modifiedPerson": {
       "id": 1
      }
-    }
+    },
+    "signatureType": null,
+    "contentVersion": 1
    }
   ],
   "meta": {
