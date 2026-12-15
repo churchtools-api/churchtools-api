@@ -28,6 +28,7 @@ import urllib.request
 from dataclasses import dataclass, field
 from pathlib import Path
 
+import compat
 from naming import *  # noqa: E402,F403
 from python_out import *  # noqa: E402,F403
 from rust_out import *  # noqa: E402,F403
@@ -78,6 +79,10 @@ def load_spec(path: str | None, refresh: bool) -> tuple[dict, str]:
             spec = json.load(response)
         with urllib.request.urlopen(INFO_URL) as response:
             info = json.load(response)
+        if SPEC_FILE.exists() and api_version()[0] not in ("unknown", str(info.get("version"))):
+            # The replaced spec stays as an earlier version the client keeps working with (compat.py).
+            compat.HISTORY.mkdir(parents=True, exist_ok=True)
+            SPEC_FILE.replace(compat.HISTORY / f"{api_version()[0]}.json.xz")
         SPEC_FILE.parent.mkdir(parents=True, exist_ok=True)
         SPEC_FILE.write_bytes(lzma.compress(json.dumps(spec, ensure_ascii=False, separators=(",", ":")).encode()))
         # Only what identifies the version; the rest describes the demo church.
@@ -92,6 +97,7 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--spec")
     ap.add_argument("--refresh", action="store_true")
+    ap.add_argument("--accept-surface", action="store_true", help="accept incompatible changes (new major version)")
     args = ap.parse_args()
 
     spec, version = load_spec(args.spec, args.refresh)
@@ -101,6 +107,10 @@ def main() -> int:
     )
     schemas = Schemas(spec["components"]["schemas"])
     ops = collect_ops(spec, schemas)
+    import surface
+
+    published = surface.load() if not args.spec else {}
+    surface.lock_names(ops, published)
     problems = check_names(ops)
     if problems:
         print("Name conflicts (add NAME_OVERRIDES):", file=sys.stderr)
@@ -108,11 +118,28 @@ def main() -> int:
             print("  " + p, file=sys.stderr)
         return 1
 
+    if not args.spec:
+        problems = compat.apply(schemas, ops, api_version()[0], compat.load_history(api_version()[0]))
+        if problems:
+            print("Operations of an earlier ChurchTools version are missing (see compat.REMOVED_OPS):", file=sys.stderr)
+            for p in problems:
+                print("  " + p, file=sys.stderr)
+            return 1
+
     import examples as ex
 
-    BODY_ONLY.update(body_only_models(schemas, ops))
+    BODY_ONLY.update(body_only_models(schemas, ops) | compat.CARRIED_BODY_ONLY)
     EXAMPLES.update({op.op_id: ex.example_for(schemas, op) for op in ops})
     RECORDED.update(p.stem for p in (ROOT / "fixtures" / "recorded").glob("*.json"))
+    if not args.spec:
+        described = surface.describe(schemas, ops)
+        broken = surface.breaks(published, described)
+        if broken and not args.accept_surface:
+            print(f"{len(broken)} incompatible change(s) to the published API (see codegen/surface.py):", file=sys.stderr)
+            for b in broken[:60]:
+                print("  " + b, file=sys.stderr)
+            return 1
+        surface.save(described)
 
     py_pkg = ROOT / "python" / "churchtools_api"
     rs_gen = ROOT / "core" / "src" / "generated"
@@ -141,7 +168,7 @@ def main() -> int:
 
     import docs  # imports this module, so only after everything above is defined
 
-    testgen.write(spec, ops, header)
+    testgen.write(spec, schemas, ops, header)
 
     checked = docs.build(schemas, ops, version)
     print(f"{len(ops)} operations, {len(schemas.models)} models, {len(checked)} doc examples", file=sys.stderr)

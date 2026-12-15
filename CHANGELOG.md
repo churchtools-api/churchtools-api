@@ -7,11 +7,47 @@ reine Fehlerkorrekturen die Patch-Version. Wie Versionen und ChurchTools-Version
 
 Jede Version hat denselben Aufbau, `codegen/changelog.py` prüft ihn:
 
-- Überschrift `## [Version] – JJJJ-MM-TT` (vor der Veröffentlichung `## [Unreleased]`).
-- Erste Zeile: `ChurchTools <Version> (Build <Nummer>) · <n> Operationen · <n> Modelle`.
-- Ein Satz, was die Version ausmacht.
-- Danach nur die Abschnitte, die etwas enthalten, in dieser Reihenfolge: `### Inkompatibel` (jeweils mit dem, was
-  beim Umstieg zu ändern ist), `### Neu`, `### Geändert`, `### Korrigiert`.
+- Überschrift `## [Version] – JJJJ-MM-TT` (vor der Veröffentlichung `## [Unreleased]
+
+ChurchTools 3.140.0 (Build 32971) · 898 Operationen · 1196 Modelle
+
+Der Client berücksichtigt ältere ChurchTools-Versionen (ab 3.138.1) und kommt mit Ergänzungen neuerer zurecht.
+
+### Inkompatibel
+
+- Antwortfelder, die ChurchTools nach 3.138.1 eingeführt hat, sind nicht mehr Pflicht, weil ältere Server sie nicht
+  senden. In Python sind sie `Optional`, in Rust `Option<T>`; vor dem Verwenden auf `None` prüfen. Betroffen sind
+  `is_available_in_duplicate_merge` bei Datenbankfeldern (`DbField`, `GroupMemberFieldPersonDbField`,
+  `RegistrationConfigFieldsItemField`), `BookingConflict.quantity`, `BulkInfos.status`, `BulkInfos.missing_input`,
+  `DonationReceipt.email_approved`, `Donator.donation_receipt_email_approved`, `HtmlTemplate.content_version`,
+  `Image.ai_generated`, `PostImageMeta.ai_generated`, `PermissionDefinition.is_publicly_assignable`,
+  `PermissionModification.created_date`, `PermissionModification.created_person`,
+  `PermissionModification.modified_date`, `PermissionModification.modified_person`,
+  `PersonMergeInfo.sync_conflict_source_ids`, `Routine.trigger_key` und `preview_person_ids` in
+  `permissions.assignment_targets.person_summary.query()`. Dasselbe gilt für
+  `GetSecuritylevelsIdResponse.sort_key` und `GetSecuritylevelsIdResponse.data`, weil `security_levels.create()` und
+  `security_levels.patch()` bis 3.138.3 ohne sie antworten.
+- Rust: Die Query-Structs haben das zusätzliche Feld `extra`. Wer ein Query-Struct ohne `..Default::default()`
+  anlegt, ergänzt das.
+
+### Neu
+
+- `client.server_version()` nennt Version und Build des Servers (`GET /info`, einmal abgefragt).
+- `NotSupported` (ein `NotFound`; Rust: `Error::NotSupported`, `Error::is_not_supported()`): Ein Endpunkt, den es
+  erst seit einer neueren ChurchTools-Version gibt, antwortet auf einem älteren Server mit `404`; der Fehler nennt
+  die nötige und die vorhandene Version.
+- `extra_query` bei allen Methoden (Rust: Feld `extra` der Query-Structs) übergibt Query-Parameter, die der Client
+  nicht kennt, etwa aus einer neueren ChurchTools-Version.
+- Argumente mit fester Werteliste nehmen in Python neben den bekannten Werten jeden `str` oder `int` an, wie es
+  Antworten schon tun.
+- Operationen, Argumente und Felder, die neuer als ChurchTools 3.138.1 sind, tragen in der Beschreibung
+  „Since ChurchTools …“.
+- Was ChurchTools 3.139.0 und 3.140.0 gestrichen haben, ist wieder da und als veraltet markiert, damit Code für
+  ältere Server weiter funktioniert: die Modelle `BulkFollowUpActionCreate`, `BulkFollowUpActionCreateDuration`,
+  `BulkMemberEmailActionCreate`, `ClientUpdate`, `ProbeTraversalExpression`, `ProbeTraversalExpressionData`,
+  `PostSecuritylevelsIdResponse` und `PatchSecuritylevelsIdResponse` sowie in `Config` und `GetConfigResponse` die
+  Felder `feature_eubp`, `feature_finance_donators_datatable`, `feature_old_group_module` und
+  `feature_person_probe_filter`.
 
 ## [0.4.0] – 2026-12-15
 

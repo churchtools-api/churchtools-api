@@ -112,6 +112,20 @@ class NotFound(ApiError):
     """404"""
 
 
+class NotSupported(NotFound):
+    """404 for an operation that exists only since a newer ChurchTools version than the server runs."""
+
+    def __init__(
+        self, status: int, body: bytes, since: str, server_version: str, server_build: _t.Optional[str] = None
+    ) -> None:
+        super().__init__(status, body)
+        self.since = since
+        """ChurchTools version that introduced the operation."""
+        self.server_version = server_version
+        self.server_build = server_build
+        self.args = (f"needs ChurchTools {since} or newer, the server runs {server_version} ({self.args[0]})",)
+
+
 class Conflict(ApiError):
     """409"""
 

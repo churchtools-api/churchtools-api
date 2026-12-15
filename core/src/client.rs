@@ -102,6 +102,33 @@ impl std::str::FromStr for Method {
     }
 }
 
+/// Version of ChurchTools a server runs, from `GET /info`; see [`Client::server_version`].
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct ServerVersion {
+    /// E.g. `3.139.0`.
+    pub version: String,
+    /// Build number, e.g. `32955`.
+    pub build: Option<String>,
+}
+
+impl ServerVersion {
+    /// Whether the server runs `version` (e.g. `3.139.0`) or a newer one.
+    pub fn at_least(&self, version: &str) -> bool {
+        version_key(&self.version) >= version_key(version)
+    }
+}
+
+impl std::fmt::Display for ServerVersion {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(&self.version)
+    }
+}
+
+/// The numbers of a version, so that `3.139.10` sorts after `3.139.9`.
+fn version_key(version: &str) -> Vec<u64> {
+    version.split(|c: char| !c.is_ascii_digit()).filter_map(|n| n.parse().ok()).collect()
+}
+
 /// Synchronous ChurchTools API client.
 ///
 /// Cloning is cheap: the connection pool and the rate limit are shared.
@@ -118,6 +145,8 @@ pub struct Client {
     connect_timeout: Duration,
     max_response_size: u64,
     throttle: Option<Arc<Throttle>>,
+    /// What `GET /info` answered last, shared by all clones.
+    server_version: Arc<Mutex<Option<ServerVersion>>>,
 }
 
 impl std::fmt::Debug for Client {
@@ -253,6 +282,7 @@ impl ClientBuilder {
             connect_timeout,
             max_response_size: self.max_response_size,
             throttle: None,
+            server_version: Arc::default(),
         })
     }
 }
@@ -397,6 +427,57 @@ impl Client {
     /// The API root, always ending in `/api`.
     pub fn api_url(&self) -> &str {
         &self.api_url
+    }
+
+    /// The ChurchTools version of the server.
+    ///
+    /// Asks the server once (`GET /info`, which needs no login) and remembers the
+    /// answer for this client and its clones. Compare it with [`API_VERSION`](crate::API_VERSION),
+    /// the version the client was generated from: an older server lacks what was
+    /// added since, a newer one may offer more than the client knows.
+    pub fn server_version(&self) -> Result<ServerVersion> {
+        let known = self.server_version.lock().unwrap_or_else(|e| e.into_inner()).clone();
+        match known {
+            Some(version) => Ok(version),
+            None => self.fetch_server_version(),
+        }
+    }
+
+    fn fetch_server_version(&self) -> Result<ServerVersion> {
+        #[derive(Deserialize)]
+        struct Info {
+            #[serde(deserialize_with = "crate::lenient::string")]
+            version: String,
+            #[serde(default, deserialize_with = "crate::lenient::opt_string")]
+            build: Option<String>,
+        }
+        let info: Info = self.request_json(Method::Get, "/info", &[], None)?;
+        let version = ServerVersion { version: info.version, build: info.build };
+        *self.server_version.lock().unwrap_or_else(|e| e.into_inner()) = Some(version.clone());
+        Ok(version)
+    }
+
+    /// Used by the generated methods of operations that exist since ChurchTools
+    /// `since`; `missing_in` is the newest version known not to have them. A `404`
+    /// from a server that runs `missing_in` or older becomes
+    /// [`Error::NotSupported`]; for a version in between nothing is known, so the
+    /// `404` stays what it is. Unless the server is already known to be newer, the
+    /// version is asked for anew, because a server can have been updated since the
+    /// last look. Every other error is returned as is.
+    #[doc(hidden)]
+    pub fn explain(&self, err: Error, since: &str, missing_in: &str) -> Error {
+        let lacks = |server: &ServerVersion| version_key(&server.version) <= version_key(missing_in);
+        let known = self.server_version.lock().unwrap_or_else(|e| e.into_inner()).clone();
+        if known.is_some_and(|server| !lacks(&server)) {
+            return err;
+        }
+        match err {
+            Error::Api(api) if api.status == 404 => match self.fetch_server_version() {
+                Ok(server) if lacks(&server) => Error::NotSupported { since: since.to_owned(), server, api },
+                _ => Error::Api(api),
+            },
+            err => err,
+        }
     }
 
     /// Sends a request and returns the raw body of a successful response.
@@ -569,7 +650,7 @@ impl Client {
     ///
     /// Ends after the first error; the same rules as for [`Client::pages`] apply.
     pub fn items<T: DeserializeOwned>(&self, path: &str, query: Query) -> Items<T> {
-        Items { fetcher: PageFetcher::new(self, path, query), buffer: Vec::new().into_iter() }
+        Items { fetcher: PageFetcher::new(self, path, query), buffer: Vec::new().into_iter(), since: None }
     }
 }
 
@@ -648,6 +729,8 @@ fn request_page(client: &Client, path: &str, query: &Query, page: u64) -> Result
 pub struct Items<T> {
     fetcher: PageFetcher,
     buffer: std::vec::IntoIter<T>,
+    /// See [`Client::explain`].
+    since: Option<(&'static str, &'static str)>,
 }
 
 impl<T> Items<T> {
@@ -655,6 +738,13 @@ impl<T> Items<T> {
     /// one is being used (the default); see [`Pages::prefetch`].
     pub fn prefetch(mut self, enabled: bool) -> Self {
         self.fetcher.prefetch = enabled;
+        self
+    }
+
+    /// Used by the generated methods; see [`Client::explain`].
+    #[doc(hidden)]
+    pub fn since(mut self, since: &'static str, missing_in: &'static str) -> Self {
+        self.since = Some((since, missing_in));
         self
     }
 }
@@ -682,7 +772,12 @@ impl<T: DeserializeOwned> Iterator for Items<T> {
                     self.buffer = body.data.into_iter();
                 }
                 // Nothing is pending any more: the iteration ends after an error.
-                Err(e) => return Some(Err(e)),
+                Err(e) => {
+                    return Some(Err(match self.since {
+                        Some((since, missing_in)) => self.fetcher.client.explain(e, since, missing_in),
+                        None => e,
+                    }))
+                }
             }
         }
     }
@@ -985,6 +1080,38 @@ mod tests {
             "HTTP/1.1 {status}\r\n{headers}Content-Length: {}\r\nConnection: close\r\n\r\n{body}",
             body.len()
         )
+    }
+
+    #[test]
+    fn a_404_from_an_older_server_becomes_not_supported() {
+        let not_found = || reply("404 Not Found", "", r#"{"message":"nope"}"#);
+        let info = |version: &str| reply("200 OK", "", &format!(r#"{{"version":"{version}","build":32945}}"#));
+        let (url, seen) = serve(vec![not_found(), info("3.138.3"), not_found(), info("3.138.4"), not_found()]);
+        let client = Client::new(&url, None).unwrap();
+        let cancel = || {
+            client
+                .request(Method::Post, "/events/1/cancel", &[], None)
+                .map_err(|e| client.explain(e, "3.139.0", "3.138.3"))
+                .unwrap_err()
+        };
+        let err = cancel();
+        assert!(err.is_not_supported() && err.is_not_found(), "{err:?}");
+        assert_eq!(err.to_string(), "needs ChurchTools 3.139.0 or newer, the server runs 3.138.3 (HTTP 404: nope)");
+        // The server has been updated meanwhile, to a version of which nothing is known: the version is asked
+        // for again, the 404 stays a 404 ...
+        assert!(!cancel().is_not_supported());
+        assert_eq!(client.server_version().unwrap().build.as_deref(), Some("32945"));
+        // ... and once the server is known to be newer, nobody asks any more.
+        assert!(!cancel().is_not_supported());
+        let paths = ["POST /api/events/1/cancel", "GET /api/info"];
+        assert_eq!(*seen.lock().unwrap(), [paths[0], paths[1], paths[0], paths[1], paths[0]]);
+    }
+
+    #[test]
+    fn versions_compare_by_number() {
+        let server = ServerVersion { version: "3.139.10".into(), build: None };
+        assert!(server.at_least("3.139.9") && server.at_least("3.139.10") && server.at_least("3.99"));
+        assert!(!server.at_least("3.140.0") && !server.at_least("4.0"));
     }
 
     #[test]

@@ -523,6 +523,7 @@ def build(schemas: g.Schemas, ops: list[g.Op], version: str) -> list[tuple[str, 
         "TransportError": "Error::Transport / Read / ResponseTooLarge",
         "DecodeError": "Error::Decode",
         "RedirectError": "Error::Redirect",
+        "NotSupported": "Error::NotSupported",
         "InvalidArgument": "Error::InvalidBaseUrl / InvalidToken / InvalidPath",
     }
     errors = "".join(

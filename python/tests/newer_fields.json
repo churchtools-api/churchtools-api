@@ -1,0 +1,253 @@
+{
+ "Agenda": [
+  "eventIds"
+ ],
+ "AgendaMailCreate": [
+  "confirmedDispatchRecipientCount",
+  "confirmedDispatchRecipientIds",
+  "confirmedDispatchRecipientToken",
+  "dispatchNotice"
+ ],
+ "Bill": [
+  "isValidElectronicInvoice"
+ ],
+ "BookingConflict": [
+  "quantity"
+ ],
+ "BulkInfos": [
+  "missingInput",
+  "status"
+ ],
+ "CheckinPerson": [
+  "latitudeLoose",
+  "longitudeLoose"
+ ],
+ "CheckinPersonDataCreate": [
+  "latitude",
+  "longitude"
+ ],
+ "Client": [
+  "donationReceiptTaxOfficeConfirmedDate",
+  "donationReceiptTaxOfficeConfirmedPid"
+ ],
+ "ClientCreate": [
+  "donationReceiptTaxOfficeConfirmed"
+ ],
+ "Config": [
+  "feature_advent_search",
+  "feature_guest_post_summary",
+  "feature_newsfeed_seen",
+  "feature_person_duplicate_identifiers",
+  "feature_probe_automations",
+  "feature_probe_filters",
+  "feature_probe_routines",
+  "feature_resource_quantity",
+  "feature_resource_settings",
+  "person_duplicate_name_matching_enabled",
+  "post_email_summary_without_account",
+  "privacy_policy_minimum_age"
+ ],
+ "DbField": [
+  "isAvailableInDuplicateMerge"
+ ],
+ "DbFieldCreate": [
+  "isAvailableInDuplicateMerge"
+ ],
+ "DbFieldOption": [
+  "isDeletable",
+  "isNameEditable"
+ ],
+ "DbFieldUpdate": [
+  "isAvailableInDuplicateMerge"
+ ],
+ "DonationReceipt": [
+  "emailApproved",
+  "sentDate"
+ ],
+ "DonationReceiptCreate": [
+  "donation_receipt_attachment_template_id",
+  "donation_receipt_letter_template_id"
+ ],
+ "DonationReceiptsCreate": [
+  "donator_couple_ids"
+ ],
+ "Donator": [
+  "donationReceiptAccessLocked",
+  "donationReceiptEmailApproved",
+  "donationReceiptPaperDeliveryDate",
+  "donationReceiptRecipientEmail",
+  "donationReceiptRetrievedDate",
+  "donationReceiptSentDate",
+  "hasDonationReceiptEmail"
+ ],
+ "EmailPreview": [
+  "dispatchNoticeRecipientCount",
+  "dispatchNoticeRecipientToken"
+ ],
+ "EmailPreviewCreate": [
+  "dispatchNoticeRecipientCount",
+  "eventDispatchNotice"
+ ],
+ "EventMailCreate": [
+  "confirmedDispatchRecipientCount",
+  "confirmedDispatchRecipientIds",
+  "confirmedDispatchRecipientToken",
+  "dispatchNotice"
+ ],
+ "GetConfigResponse": [
+  "feature_advent_search",
+  "feature_guest_post_summary",
+  "feature_newsfeed_seen",
+  "feature_person_duplicate_identifiers",
+  "feature_probe_automations",
+  "feature_probe_filters",
+  "feature_probe_routines",
+  "feature_resource_quantity",
+  "feature_resource_settings",
+  "person_duplicate_name_matching_enabled",
+  "post_email_summary_without_account",
+  "privacy_policy_minimum_age"
+ ],
+ "GroupMemberFieldPersonDbField": [
+  "isAvailableInDuplicateMerge"
+ ],
+ "GroupSettings": [
+  "defaultPostSummaryWithoutAccount"
+ ],
+ "HtmlTemplate": [
+  "contentVersion",
+  "signatureType"
+ ],
+ "HtmlTemplateUpdate": [
+  "contentVersion",
+  "signatureType"
+ ],
+ "Image": [
+  "aiGenerated",
+  "annotation",
+  "annotationLink",
+  "description"
+ ],
+ "PatchGroupsIdBody": [
+  "defaultPostSummaryWithoutAccount"
+ ],
+ "PatchPersonsIdBody": [
+  "latitude",
+  "longitude"
+ ],
+ "PatchSecuritylevelsIdBody": [
+  "expectedName"
+ ],
+ "PermissionAssignmentTarget": [
+  "statistics"
+ ],
+ "PermissionDefinition": [
+  "isPubliclyAssignable"
+ ],
+ "PermissionModification": [
+  "createdDate",
+  "createdPerson",
+  "modifiedPerson"
+ ],
+ "PermissionPersonWithOriginsOriginsItemVariant1": [
+  "contributesUnrestricted",
+  "unrestricted"
+ ],
+ "PermissionPersonWithOriginsOriginsItemVariant2": [
+  "contributesUnrestricted",
+  "unrestricted"
+ ],
+ "PermissionPersonWithOriginsOriginsItemVariant3": [
+  "contributesUnrestricted",
+  "unrestricted"
+ ],
+ "PermissionPersonWithOriginsOriginsItemVariant4": [
+  "contributesUnrestricted",
+  "unrestricted"
+ ],
+ "PermissionPersonWithOriginsOriginsItemVariant5": [
+  "contributesUnrestricted",
+  "unrestricted"
+ ],
+ "PermissionPersonWithOriginsOriginsItemVariant6": [
+  "contributesUnrestricted",
+  "unrestricted"
+ ],
+ "PermissionPersonWithOriginsOriginsItemVariant7": [
+  "contributesUnrestricted",
+  "unrestricted"
+ ],
+ "PermissionWithOrigins": [
+  "directValue",
+  "indirectValue",
+  "redundantDataIds"
+ ],
+ "PersonMergeInfo": [
+  "syncConflictSourceIds"
+ ],
+ "PersonUpdateable": [
+  "latitude",
+  "longitude"
+ ],
+ "Post": [
+  "hasSeen"
+ ],
+ "PostImageMeta": [
+  "aiGenerated",
+  "annotation",
+  "annotationLink",
+  "description"
+ ],
+ "PostPermissionsAssignmentTargetsPersonSummaryQueryDataTargetsItem": [
+  "previewPersonIds"
+ ],
+ "PostPersonsBody": [
+  "latitude",
+  "longitude"
+ ],
+ "ProbeInvocation": [
+  "description",
+  "label"
+ ],
+ "ProbeLogicalExpression": [
+  "description",
+  "label"
+ ],
+ "ProbeMembershipTraversalExpression": [
+  "description",
+  "label"
+ ],
+ "ProbeMembershipTraversalExpressionData": [
+  "allGroups",
+  "groupStatusId"
+ ],
+ "ProbeRelationshipTraversalExpression": [
+  "description",
+  "label"
+ ],
+ "Profile": [
+  "memberProfileGuids"
+ ],
+ "ProfileUpdate": [
+  "memberProfileGuids"
+ ],
+ "PutConfigRequest": [
+  "churchdb_cleverreach_client_id",
+  "churchdb_cleverreach_client_secret",
+  "person_duplicate_name_matching_enabled",
+  "post_email_summary_without_account",
+  "privacy_policy_minimum_age"
+ ],
+ "RegistrationConfigFieldsItemField": [
+  "isAvailableInDuplicateMerge"
+ ],
+ "Routine": [
+  "triggerKey"
+ ],
+ "RoutineCreate": [
+  "triggerKey"
+ ],
+ "Song": [
+  "usage"
+ ]
+}

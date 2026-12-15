@@ -41,6 +41,15 @@ pub enum Error {
     /// A path parameter was empty, `.` or `..`; the request was not sent.
     #[error("invalid path (empty, `.` or `..` segment): {0}")]
     InvalidPath(String),
+    /// The server answered `404` to an operation that exists only since a newer
+    /// ChurchTools version than the one it runs. `api` is its answer.
+    #[error("needs ChurchTools {since} or newer, the server runs {server} ({api})")]
+    NotSupported {
+        /// ChurchTools version that introduced the operation.
+        since: String,
+        server: crate::client::ServerVersion,
+        api: Box<ApiError>,
+    },
 }
 
 /// Longest part of a response body shown by `Debug`; bodies may contain
@@ -80,6 +89,12 @@ impl std::fmt::Debug for Error {
                 .finish(),
             Self::InvalidToken => f.write_str("InvalidToken"),
             Self::InvalidPath(path) => f.debug_tuple("InvalidPath").field(path).finish(),
+            Self::NotSupported { since, server, api } => f
+                .debug_struct("NotSupported")
+                .field("since", since)
+                .field("server", server)
+                .field("api", api)
+                .finish(),
         }
     }
 }
@@ -88,7 +103,7 @@ impl Error {
     /// The error response of the server, if it answered with a non-2xx status.
     pub fn api(&self) -> Option<&ApiError> {
         match self {
-            Self::Api(api) => Some(api),
+            Self::Api(api) | Self::NotSupported { api, .. } => Some(api),
             _ => None,
         }
     }
@@ -96,7 +111,7 @@ impl Error {
     /// HTTP status of an error response or an unfollowed redirect.
     pub fn status(&self) -> Option<u16> {
         match self {
-            Self::Api(api) => Some(api.status),
+            Self::Api(api) | Self::NotSupported { api, .. } => Some(api.status),
             Self::Redirect { status, .. } => Some(*status),
             _ => None,
         }
@@ -105,6 +120,12 @@ impl Error {
     /// `404 Not Found`: the object does not exist or the person may not see it.
     pub fn is_not_found(&self) -> bool {
         self.status() == Some(404)
+    }
+
+    /// The operation exists only since a newer ChurchTools version than the
+    /// server runs; [`Error::is_not_found`] is true as well.
+    pub fn is_not_supported(&self) -> bool {
+        matches!(self, Self::NotSupported { .. })
     }
 
     /// `401 Unauthorized`: no token, or an expired one.

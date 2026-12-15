@@ -79,6 +79,10 @@ class FakeServer(BaseHTTPRequestHandler):
             self.send_header("Location", "/api/groups/1")
             self.send_header("Content-Length", "0")
             self.end_headers()
+        elif url.path == "/api/info":
+            self._reply(200, {"build": "32945", "version": "3.138.3", "siteName": "Test"})
+        elif url.path == "/api/events/1/cancel":
+            self._reply(404, {"message": "Not Found"})
         elif url.path == "/api/flaky":
             FakeServer.busy_calls += 1
             if FakeServer.busy_calls == 1 or method == "POST":
@@ -131,6 +135,35 @@ def test_pagination_fetches_all_pages_lazily(client: ct.Client) -> None:
     assert [r["query"]["page"] for r in FakeServer.requests] == [["1"], ["2"], ["3"]]
     assert FakeServer.requests[0]["query"]["ids[]"] == ["1", "2"]
     assert FakeServer.requests[0]["auth"] == "Login secret"
+
+
+def test_newer_operation_on_an_older_server_is_not_supported(client: ct.Client) -> None:
+    with pytest.raises(ct.NotSupported) as error:
+        client.events.cancel(1)  # exists since ChurchTools 3.139.0, the fake server runs 3.138.3
+    assert (error.value.since, error.value.server_version, error.value.status) == ("3.139.0", "3.138.3", 404)
+    assert isinstance(error.value, ct.NotFound)
+    assert str(error.value).startswith("needs ChurchTools 3.139.0 or newer, the server runs 3.138.3")
+    assert [r["path"] for r in FakeServer.requests] == ["/api/events/1/cancel", "/api/info"]
+    # An operation every supported version has keeps its plain 404, without a look at the version.
+    FakeServer.requests.clear()
+    with pytest.raises(ct.NotFound) as plain:
+        client.groups.get(404)
+    assert not isinstance(plain.value, ct.NotSupported)
+    assert [r["path"] for r in FakeServer.requests] == ["/api/groups/404"]
+
+
+def test_server_version_is_asked_once(client: ct.Client) -> None:
+    assert client.server_version() == ct.ServerVersion("3.138.3", "32945")
+    assert client.server_version().version == "3.138.3"
+    assert [r["path"] for r in FakeServer.requests] == ["/api/info"]
+
+
+def test_extra_query_passes_parameters_the_client_does_not_know(client: ct.Client) -> None:
+    client.persons.get(7, extra_query={"include[]": ["tags", "groups"], "newFlag": True})
+    assert FakeServer.requests[0]["query"] == {"include[]": ["tags", "groups"], "newFlag": ["true"]}
+    # Values of an argument are not limited to the ones known when the client was generated.
+    client.persons.list(limit=2, extra_query={"order_by": "id"}).first()
+    assert FakeServer.requests[1]["query"]["order_by"] == ["id"]
 
 
 def _wait_for_requests(n: int) -> None:

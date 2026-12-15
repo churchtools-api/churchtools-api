@@ -38,6 +38,42 @@ def test_recorded_response_decodes(path: Path) -> None:
     _parse(json.dumps(fixture["body"]).encode(), return_type(entry), envelope=entry["result"] == "data")
 
 
+NEWER_FIELDS: dict[str, list[str]] = json.loads((ROOT / "python" / "tests" / "newer_fields.json").read_text())
+
+
+def models_in(value: _t.Any) -> _t.Iterator[ct.CTModel]:
+    """All models inside a decoded response."""
+    if isinstance(value, ct.CTModel):
+        yield value
+        for name in type(value).model_fields:
+            yield from models_in(value.__dict__.get(name))  # not getattr: deprecated fields would warn
+    elif isinstance(value, dict):
+        for item in value.values():
+            yield from models_in(item)
+    elif isinstance(value, (list, tuple)):
+        for item in value:
+            yield from models_in(item)
+
+
+@pytest.mark.parametrize("path", FIXTURES, ids=[p.stem for p in FIXTURES])
+def test_recorded_response_decodes_without_newer_fields(path: Path) -> None:
+    """What a server of the oldest supported version sends: the fields that later versions added are missing."""
+    fixture = json.loads(path.read_text())
+    entry = CATALOG[fixture["operation"]]
+    if entry["result"] not in ("data", "json"):
+        pytest.skip("the spec documents no response body (see docs/testbericht.md)")
+    decoded = _parse(json.dumps(fixture["body"]).encode(), return_type(entry), envelope=entry["result"] == "data")
+    checked = 0
+    for model in models_in(decoded):
+        newer = NEWER_FIELDS.get(type(model).__name__)
+        if newer:
+            older = {k: v for k, v in model.model_dump(by_alias=True, mode="json").items() if k not in newer}
+            type(model).model_validate(older)
+            checked += 1
+    if not checked:
+        pytest.skip("no model with newer fields in this response")
+
+
 sys.path.insert(0, str(Path(__file__).parent / "live"))
 from redact import clean_text, hide_instance, redact, scrub  # noqa: E402
 
