@@ -600,8 +600,9 @@
   }
  },
  "get-donation-receipt-access-token": {
-  "outcome": "unresolved",
-  "reason": "no value for path parameter token"
+  "outcome": "ok",
+  "call": "donation_receipt_access.get('ctrs-test-unknown')",
+  "undocumented": {}
  },
  "get-donation-receipt-access-token-pdf": {
   "outcome": "unresolved",
@@ -988,34 +989,24 @@
   "undocumented": {}
  },
  "get-finance-donators-donatorCoupleId": {
-  "outcome": "unresolved",
-  "reason": "no value for path parameter donatorCoupleId"
+  "outcome": "ok",
+  "call": "finance.donators.get_receipts_for('154', accounting_period_id=1)",
+  "undocumented": {}
  },
  "get-finance-donators-donatorCoupleId-receipts-delivery-preview": {
-  "outcome": "unresolved",
-  "reason": "no value for path parameter donatorCoupleId"
+  "outcome": "ok",
+  "call": "finance.donators.receipts.get_delivery_preview('108', accounting_period_id=1, donation_receipt_letter_template_id='18', donation_receipt_attachment_template_id='22')",
+  "undocumented": {}
  },
  "get-finance-donators-donatorCoupleId-receipts-email-preview": {
-  "outcome": "unresolved",
-  "reason": "no value for path parameter donatorCoupleId"
+  "outcome": "ok",
+  "call": "finance.donators.receipts.get_email_preview('108', accounting_period_id=1, donation_receipt_letter_template_id='18', donation_receipt_attachment_template_id='22')",
+  "undocumented": {}
  },
  "get-finance-donators-receipts": {
-  "outcome": "expected-error",
-  "reason": "noch keine Zuwendungsbestätigungen für die Buchungsperiode erstellt",
+  "outcome": "ok",
   "call": "finance.donators.get_receipts(accounting_period_id=1)",
-  "status": 400,
-  "message": "HTTP 400: 'Donation receipts have not yet been created for accounting period 1'",
-  "request": {
-   "method": "GET",
-   "path": "/finance/donators/receipts",
-   "query": [
-    [
-     "accounting_period_id",
-     "1"
-    ]
-   ],
-   "body": null
-  }
+  "undocumented": {}
  },
  "get-finance-eubp-health": {
   "outcome": "ok",
@@ -1309,60 +1300,29 @@
   "undocumented": {}
  },
  "get-groups-groupId-members-automation": {
-  "outcome": "expected-error",
-  "reason": "Mitgliedschafts-Automatisierung auf der Instanz nicht freigeschaltet ('membership automation feature')",
-  "call": "groups.members.automation.get(11)",
-  "status": 404,
-  "message": "HTTP 404: 'membership automation feature [0] not found.'",
-  "request": {
-   "method": "GET",
-   "path": "/groups/11/members/automation",
-   "query": [],
-   "body": null
-  }
+  "outcome": "ok",
+  "call": "groups.members.automation.get(871)",
+  "undocumented": {}
  },
  "get-groups-groupId-members-automation-controls": {
-  "outcome": "expected-error",
-  "reason": "Mitgliedschafts-Automatisierung auf der Instanz nicht freigeschaltet ('membership automation feature')",
-  "call": "groups.members.automation.controls.list(11)",
-  "status": 404,
-  "message": "HTTP 404: 'membership automation feature [0] not found.'",
-  "request": {
-   "method": "GET",
-   "path": "/groups/11/members/automation/controls",
-   "query": [],
-   "body": null
-  }
+  "outcome": "ok",
+  "call": "groups.members.automation.controls.list(871)",
+  "undocumented": {}
  },
  "get-groups-groupId-members-automation-migration-preview": {
-  "outcome": "expected-error",
-  "reason": "Mitgliedschafts-Automatisierung auf der Instanz nicht freigeschaltet ('membership automation feature')",
-  "call": "groups.members.automation.get_migration_preview(11)",
-  "status": 404,
-  "message": "HTTP 404: 'membership automation feature [0] not found.'",
-  "request": {
-   "method": "GET",
-   "path": "/groups/11/members/automation/migration-preview",
-   "query": [],
-   "body": null
-  }
+  "outcome": "ok",
+  "call": "groups.members.automation.get_migration_preview(865)",
+  "undocumented": {}
  },
  "get-groups-groupId-members-automation-runs": {
-  "outcome": "expected-error",
-  "reason": "Mitgliedschafts-Automatisierung auf der Instanz nicht freigeschaltet ('membership automation feature')",
-  "call": "groups.members.automation.runs.list(11)",
-  "status": 404,
-  "message": "HTTP 404: 'membership automation feature [0] not found.'",
-  "request": {
-   "method": "GET",
-   "path": "/groups/11/members/automation/runs",
-   "query": [],
-   "body": null
-  }
+  "outcome": "ok",
+  "call": "groups.members.automation.runs.list(871)",
+  "undocumented": {}
  },
  "get-groups-groupId-members-automation-runs-runId": {
-  "outcome": "unresolved",
-  "reason": "GET /groups/11/members/automation/runs failed: HTTP 404: 'membership automation feature [0] not found.'"
+  "outcome": "ok",
+  "call": "groups.members.automation.runs.get(871, 4)",
+  "undocumented": {}
  },
  "get-groups-groupId-members-export": {
   "outcome": "ok",
@@ -1800,16 +1760,19 @@
   "undocumented": {}
  },
  "get-persons-id-events-id-services": {
-  "outcome": "unresolved",
-  "reason": "GET /persons/1/events returned no items"
+  "outcome": "ok",
+  "call": "persons.events.services.list(1, 1980)",
+  "undocumented": {}
  },
  "get-persons-id-events-id-services-id-exchangerequests": {
-  "outcome": "unresolved",
-  "reason": "GET /persons/1/events returned no items"
+  "outcome": "ok",
+  "call": "persons.events.services.exchange_requests.list(1, 1980, 34003)",
+  "undocumented": {}
  },
  "get-persons-id-events-id-services-id-exchangerequests-candidates": {
-  "outcome": "unresolved",
-  "reason": "GET /persons/1/events returned no items"
+  "outcome": "ok",
+  "call": "persons.events.services.exchange_requests.list_candidates(1, 1980, 34003)",
+  "undocumented": {}
  },
  "get-persons-id-exchangerequests": {
   "outcome": "ok",
@@ -2313,11 +2276,18 @@
   "outcome": "ok",
   "call": "start_page.list()",
   "undocumented": {
+   "WidgetActionDataEvent": [
+    "personId",
+    "serviceRequestId"
+   ],
    "WidgetDate": [
     "groupings"
    ],
    "WidgetDateItem": [
     "groupingKeys"
+   ],
+   "WidgetDetail": [
+    "groupings"
    ],
    "WidgetDomainObject": [
     "groupings"

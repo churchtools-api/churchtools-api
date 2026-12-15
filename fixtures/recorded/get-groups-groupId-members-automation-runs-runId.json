@@ -1,0 +1,89 @@
+{
+ "operation": "get-groups-groupId-members-automation-runs-runId",
+ "request": {
+  "method": "GET",
+  "path": "/groups/871/members/automation/runs/4",
+  "query": [],
+  "body": null
+ },
+ "body": {
+  "data": {
+   "id": 4,
+   "automationId": 4,
+   "definitionRevision": 1,
+   "definitionSnapshot": {
+    "schemaVersion": 1,
+    "scope": {
+     "includeArchivedPersons": false,
+     "includeDeceasedPersons": false
+    },
+    "rules": [
+     {
+      "id": "me",
+      "name": "ctrs-test Regel",
+      "condition": {
+       "probe": "probe-person-field",
+       "data": {
+        "fieldKey": "id",
+        "operator": "eq",
+        "value": 1
+       }
+      },
+      "whenAbsent": {
+       "operation": "keep"
+      },
+      "whenPresent": {
+       "default": {
+        "operation": "keep"
+       }
+      }
+     }
+    ],
+    "whenNoMatch": {
+     "default": {
+      "operation": "keep"
+     }
+    }
+   },
+   "mode": "preview",
+   "trigger": "manual",
+   "status": "completed",
+   "summary": {
+    "evaluated": 1,
+    "matched": 1,
+    "noMatch": 0,
+    "unknown": 0,
+    "unmanaged": 0,
+    "excluded": 0,
+    "unchanged": 1,
+    "planned": 0,
+    "applied": 0,
+    "errors": 0,
+    "lastPersonId": 1,
+    "samples": [
+     {
+      "operation": null,
+      "reason": "unchanged",
+      "before": null,
+      "after": null,
+      "personId": 1,
+      "outcome": "match",
+      "ruleId": "me"
+     }
+    ]
+   },
+   "startedDate": "2026-12-15T13:49:10Z",
+   "finishedDate": "2026-12-15T13:49:10Z",
+   "meta": {
+    "createdDate": "2026-12-15T13:49:10Z",
+    "createdPerson": {
+     "id": 1
+    },
+    "modifiedDate": "2026-12-15T13:49:10Z",
+    "modifiedPerson": {
+     "id": 1
+    }
+   }
+  }
+ }
+}

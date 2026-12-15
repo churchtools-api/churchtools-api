@@ -1,0 +1,63 @@
+{
+ "operation": "get-groups-groupId-members-automation",
+ "request": {
+  "method": "GET",
+  "path": "/groups/871/members/automation",
+  "query": [],
+  "body": null
+ },
+ "body": {
+  "data": {
+   "id": 4,
+   "targetGroupId": 871,
+   "name": "ctrs-test",
+   "description": null,
+   "status": "disabled",
+   "revision": 1,
+   "definition": {
+    "schemaVersion": 1,
+    "scope": {
+     "includeArchivedPersons": false,
+     "includeDeceasedPersons": false
+    },
+    "rules": [
+     {
+      "id": "me",
+      "name": "ctrs-test Regel",
+      "condition": {
+       "probe": "probe-person-field",
+       "data": {
+        "fieldKey": "id",
+        "operator": "eq",
+        "value": 1
+       }
+      },
+      "whenAbsent": {
+       "operation": "keep"
+      },
+      "whenPresent": {
+       "default": {
+        "operation": "keep"
+       }
+      }
+     }
+    ],
+    "whenNoMatch": {
+     "default": {
+      "operation": "keep"
+     }
+    }
+   },
+   "meta": {
+    "createdDate": "2026-12-15T13:49:10Z",
+    "createdPerson": {
+     "id": 1
+    },
+    "modifiedDate": "2026-12-15T13:49:10Z",
+    "modifiedPerson": {
+     "id": 1
+    }
+   }
+  }
+ }
+}

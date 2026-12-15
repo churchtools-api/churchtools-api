@@ -3934,11 +3934,11 @@ impl<'a> DonationReceiptAccessResource<'a> {
     ///
     /// # Example
     ///
-    /// ```no_run
+    /// ```
     /// # use churchtools_api::*;
     /// # use churchtools_api::queries::*;
     /// # fn main() -> std::result::Result<(), Box<dyn std::error::Error>> {
-    /// # let client = Client::new("https://meinegemeinde.church.tools", None)?;
+    /// # let client = churchtools_api::replay::client("get-donation-receipt-access-token");
     /// let donation_receipt_access = client.donation_receipt_access().get("abc123")?;
     /// println!("{:?}", donation_receipt_access.title);
     /// # Ok(())
@@ -9754,11 +9754,11 @@ impl<'a> FinanceDonatorsResource<'a> {
     ///
     /// # Example
     ///
-    /// ```no_run
+    /// ```
     /// # use churchtools_api::*;
     /// # use churchtools_api::queries::*;
     /// # fn main() -> std::result::Result<(), Box<dyn std::error::Error>> {
-    /// # let client = Client::new("https://meinegemeinde.church.tools", None)?;
+    /// # let client = churchtools_api::replay::client("get-finance-donators-receipts");
     /// let query = GetFinanceDonatorsReceiptsQuery {
     ///     accounting_period_id: Some(1),
     ///     ..Default::default()
@@ -9782,11 +9782,11 @@ impl<'a> FinanceDonatorsResource<'a> {
     ///
     /// # Example
     ///
-    /// ```no_run
+    /// ```
     /// # use churchtools_api::*;
     /// # use churchtools_api::queries::*;
     /// # fn main() -> std::result::Result<(), Box<dyn std::error::Error>> {
-    /// # let client = Client::new("https://meinegemeinde.church.tools", None)?;
+    /// # let client = churchtools_api::replay::client("get-finance-donators-donatorCoupleId");
     /// let query = GetFinanceDonatorsDonatorCoupleIdQuery {
     ///     accounting_period_id: Some(1),
     ///     ..Default::default()
@@ -9886,11 +9886,11 @@ impl<'a> FinanceDonatorsReceiptsResource<'a> {
     ///
     /// # Example
     ///
-    /// ```no_run
+    /// ```
     /// # use churchtools_api::*;
     /// # use churchtools_api::queries::*;
     /// # fn main() -> std::result::Result<(), Box<dyn std::error::Error>> {
-    /// # let client = Client::new("https://meinegemeinde.church.tools", None)?;
+    /// # let client = churchtools_api::replay::client("get-finance-donators-donatorCoupleId-receipts-delivery-preview");
     /// let query = GetFinanceDonatorsDonatorCoupleIdReceiptsDeliveryPreviewQuery {
     ///     accounting_period_id: Some(1),
     ///     ..Default::default()
@@ -9914,11 +9914,11 @@ impl<'a> FinanceDonatorsReceiptsResource<'a> {
     ///
     /// # Example
     ///
-    /// ```no_run
+    /// ```
     /// # use churchtools_api::*;
     /// # use churchtools_api::queries::*;
     /// # fn main() -> std::result::Result<(), Box<dyn std::error::Error>> {
-    /// # let client = Client::new("https://meinegemeinde.church.tools", None)?;
+    /// # let client = churchtools_api::replay::client("get-finance-donators-donatorCoupleId-receipts-email-preview");
     /// let query = GetFinanceDonatorsDonatorCoupleIdReceiptsEmailPreviewQuery {
     ///     accounting_period_id: Some(1),
     ///     ..Default::default()
@@ -15643,11 +15643,11 @@ impl<'a> GroupsMembersAutomationResource<'a> {
     ///
     /// # Example
     ///
-    /// ```no_run
+    /// ```
     /// # use churchtools_api::*;
     /// # use churchtools_api::queries::*;
     /// # fn main() -> std::result::Result<(), Box<dyn std::error::Error>> {
-    /// # let client = Client::new("https://meinegemeinde.church.tools", None)?;
+    /// # let client = churchtools_api::replay::client("get-groups-groupId-members-automation");
     /// let automation = client.groups().members().automation().get(42)?;
     /// println!("{:?}", automation.name);
     /// # Ok(())
@@ -15667,11 +15667,11 @@ impl<'a> GroupsMembersAutomationResource<'a> {
     ///
     /// # Example
     ///
-    /// ```no_run
+    /// ```
     /// # use churchtools_api::*;
     /// # use churchtools_api::queries::*;
     /// # fn main() -> std::result::Result<(), Box<dyn std::error::Error>> {
-    /// # let client = Client::new("https://meinegemeinde.church.tools", None)?;
+    /// # let client = churchtools_api::replay::client("get-groups-groupId-members-automation-migration-preview");
     /// let migration_preview = client.groups().members().automation().get_migration_preview(42)?;
     /// println!("{:?}", migration_preview);
     /// # Ok(())
@@ -15731,11 +15731,11 @@ impl<'a> GroupsMembersAutomationControlsResource<'a> {
     ///
     /// # Example
     ///
-    /// ```no_run
+    /// ```
     /// # use churchtools_api::*;
     /// # use churchtools_api::queries::*;
     /// # fn main() -> std::result::Result<(), Box<dyn std::error::Error>> {
-    /// # let client = Client::new("https://meinegemeinde.church.tools", None)?;
+    /// # let client = churchtools_api::replay::client("get-groups-groupId-members-automation-controls");
     /// for control in client.groups().members().automation().controls().list(42)? {
     ///     println!("{}", control.id);
     /// }
@@ -15844,11 +15844,11 @@ impl<'a> GroupsMembersAutomationRunsResource<'a> {
     ///
     /// # Example
     ///
-    /// ```no_run
+    /// ```
     /// # use churchtools_api::*;
     /// # use churchtools_api::queries::*;
     /// # fn main() -> std::result::Result<(), Box<dyn std::error::Error>> {
-    /// # let client = Client::new("https://meinegemeinde.church.tools", None)?;
+    /// # let client = churchtools_api::replay::client("get-groups-groupId-members-automation-runs-runId");
     /// let run = client.groups().members().automation().runs().get(42, 12)?;
     /// println!("{}", run.id);
     /// # Ok(())
@@ -15870,11 +15870,11 @@ impl<'a> GroupsMembersAutomationRunsResource<'a> {
     ///
     /// # Example
     ///
-    /// ```no_run
+    /// ```
     /// # use churchtools_api::*;
     /// # use churchtools_api::queries::*;
     /// # fn main() -> std::result::Result<(), Box<dyn std::error::Error>> {
-    /// # let client = Client::new("https://meinegemeinde.church.tools", None)?;
+    /// # let client = churchtools_api::replay::client("get-groups-groupId-members-automation-runs");
     /// for run in client.groups().members().automation().runs().list(42)? {
     ///     println!("{}", run.id);
     /// }

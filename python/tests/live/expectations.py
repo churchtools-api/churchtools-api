@@ -33,16 +33,6 @@ EXPECTED_ERRORS: dict[str, tuple[int, str]] = {
     # Not configured or no data on the demo
     "get-evangelischetermine-eventtypes": (500, "SoapFault: evangelische-termine.de nicht eingerichtet (500 statt 4xx)"),
     "get-externallogins-oidc-callback": (401, "Callback ohne laufenden OIDC-Login"),
-    "get-finance-donators-receipts": (400, "noch keine Zuwendungsbestätigungen für die Buchungsperiode erstellt"),
-    **{
-        op: (404, "Mitgliedschafts-Automatisierung auf der Instanz nicht freigeschaltet ('membership automation feature')")
-        for op in (
-            "get-groups-groupId-members-automation",
-            "get-groups-groupId-members-automation-controls",
-            "get-groups-groupId-members-automation-migration-preview",
-            "get-groups-groupId-members-automation-runs",
-        )
-    },
     "get-ccli-songs": (502, "CCLI ist nicht verbunden ('ccli.upstream.failed')"),
     "get-saml-login": (404, "SAML ist nicht eingerichtet"),
     "get-saml-metadata": (404, "SAML ist nicht eingerichtet"),

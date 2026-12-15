@@ -88,6 +88,8 @@ PATH_VALUES: dict[_t.Any, Rule] = {
     ("/addresses/{domainType}/{domainIdentifier}", "domainIdentifier"): first_of("/groups", "id"),
     ("/placeholders/group/{id}", "id"): first_of("/groups", "id"),
     ("/profiles/slugcheck/{slug}", "slug"): "ctrs-test-slug",
+    # An unknown token answers 200 with state "invalid"; real tokens only come with a receipt email.
+    ("/donation-receipt-access/{token}", "token"): "ctrs-test-unknown",
     ("/grouphomepages/{hash}", "hash"): lambda r, v: r.first("/grouphomepages")["apiUrl"].rsplit("/", 1)[1],
     ("/publicgroups/{groupId}/{hash}", "groupId"): lambda r, v: r.first("/grouphomepages")["domainAttributes"]["childGroupIds"][0],
     ("/publicgroups/{groupId}/{hash}", "hash"): lambda r, v: r.first("/grouphomepages")["apiUrl"].rsplit("/", 1)[1],
@@ -159,12 +161,24 @@ QUERY_VALUES: dict[_t.Any, Rule] = {
 }
 
 # Optional parameters the server nevertheless requires, by operationId (Python names).
+def receipt_templates(r: Resolver, v: Values) -> dict[str, str]:
+    """The first cover-letter and attachment templates; without them the server looks for a default that may not exist."""
+    return {
+        "donation_receipt_letter_template_id": str(r.pick(r.first("/htmltemplates", (("domain_type", "donation-receipt-letter"),)), "id")),
+        "donation_receipt_attachment_template_id": str(
+            r.pick(r.first("/htmltemplates", (("domain_type", "donation-receipt-attachment"),)), "id")
+        ),
+    }
+
+
 CALL_EXTRAS: dict[str, Rule] = {
     "get-churchquery-metadata": {"entity_to_search_for": "person"},
     "get-profiles-slugcheck-slug": {"guid": "00000000-0000-0000-0000-000000000000"},
     "get-post-reports": {"domain_type": "post"},
     "get-post-linkings": lambda r, v: {"post_ids": [r.pick(r.first("/posts"), "id")]},
     "get-finance-transactions-summary": lambda r, v: {"account_ids": [r.pick(r.first("/finance/accounts"), "id")]},
+    "get-finance-donators-donatorCoupleId-receipts-delivery-preview": receipt_templates,
+    "get-finance-donators-donatorCoupleId-receipts-email-preview": receipt_templates,
 }
 
 

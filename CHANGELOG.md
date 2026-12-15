@@ -35,6 +35,9 @@ und den Versand von Zuwendungsbestätigungen.
   `BulkInfos.status`, `BulkInfos.missing_input` und `preview_person_ids` in
   `permissions.assignment_targets.person_summary.query()`. Wer diese Modelle selbst anlegt, muss die Felder setzen.
 - `Profile.profile_type` ist ein beliebiger Text statt `campus`/`church` (neu ist `network`).
+- `RegistrationConfig.minimum_age` und `RegistrationConfigAdmin.minimum_age` sind veraltet und nicht mehr Pflicht
+  (Rust `Option<i64>` statt `i64`); das Mindestalter steht jetzt in `Config.privacy_policy_minimum_age`.
+- Rust: `BulkTagCreate.tag_id` und `BulkTagCreate.tag_name` sind `null`-fähig und damit `Option<Option<T>>`.
 
 ### Neu
 

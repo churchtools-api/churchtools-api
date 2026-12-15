@@ -1,0 +1,20 @@
+{
+ "operation": "get-finance-donators-receipts",
+ "request": {
+  "method": "GET",
+  "path": "/finance/donators/receipts",
+  "query": [
+   [
+    "accounting_period_id",
+    "1"
+   ]
+  ],
+  "body": null
+ },
+ "body": {
+  "data": {
+   "coverLetters": "https://gemeinde.example/sites/default/files/downloader/HPGITSZI63kfHYm01y3C.pdf",
+   "attachments": "https://gemeinde.example/sites/default/files/downloader/gCxgMutwmpF2uDOkeY9M.pdf"
+  }
+ }
+}

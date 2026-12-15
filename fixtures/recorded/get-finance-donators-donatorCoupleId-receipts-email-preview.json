@@ -1,0 +1,29 @@
+{
+ "operation": "get-finance-donators-donatorCoupleId-receipts-email-preview",
+ "request": {
+  "method": "GET",
+  "path": "/finance/donators/154/receipts/email-preview",
+  "query": [
+   [
+    "accounting_period_id",
+    "1"
+   ],
+   [
+    "donation_receipt_letter_template_id",
+    "18"
+   ],
+   [
+    "donation_receipt_attachment_template_id",
+    "22"
+   ]
+  ],
+  "body": null
+ },
+ "body": {
+  "data": {
+   "emailAddress": "k.arndt@example.com",
+   "recipientPersonId": 154,
+   "emailHtml": "<html><body style=\"font: 14px/1.5 Arial, sans-serif; color: #1c1f24; background: white; max-width: 704px; padding: 32px; margin: auto\"><p>Frau Karoline Arndt,</p>\n<p>wir danken Ihnen herzlich für Ihre Zuwendung an ChuToo Church im Zeitraum vom 01.01.2024 bis 31.12.2024.</p>\n<p>Die Spendenbescheinigung für das Kalenderjahr 2024 können Sie Ihrer Steuererklärung beifügen.</p>\n<p>Über diesen Link können Sie Ihre Spendenbescheinigung abrufen und herunterladen. Bitte bewahren Sie die PDF auf.</p>\n<p><a style=\"color:#2563eb;text-decoration:underline;\">Spendenbescheinigung öffnen</a></p>\n<p>Für Rückfragen stehen wir Ihnen gerne zur Verfügung.</p>\n<p>Mit freundlichen Grüßen<br />Freddy Finanziskus<br />Kassierer</p>\n<hr />\n<p>ChuToo Church<br />Bostelreihe 9<br />22083 Hamburg<br />040 12345<br /></p>\n</body></html>"
+  }
+ }
+}

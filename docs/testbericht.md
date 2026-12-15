@@ -32,15 +32,15 @@ Alle 898 Operationen, Stand des letzten Laufs (`fixtures/live-results.json`):
 
 | | ok | erwartet | keine Daten | nicht aufgerufen | gesamt |
 |---|---:|---:|---:|---:|---:|
-| GET | 353 | 15 | 16 | – | 384 |
+| GET | 366 | 10 | 8 | – | 384 |
 | POST | 74 | – | – | 163 | 237 |
 | PUT | 49 | 1 | – | 71 | 121 |
 | PATCH | 10 | – | – | 18 | 28 |
 | DELETE | 58 | – | – | 70 | 128 |
-| **gesamt** | **544** | **16** | **16** | **322** | **898** |
+| **gesamt** | **557** | **11** | **8** | **322** | **898** |
 
-pytest (3.140.0): 396 bestanden, 16 erwartete Fehler (`xfail`), 17 übersprungen, 0 fehlgeschlagen; Laufzeit etwa
-5 Minuten. Mit den Testdaten aus `seed.py` sind von den 384 GET-Endpunkten 353 erfolgreich getestet; vor `seed.py`
+pytest (3.140.0): 409 bestanden, 11 erwartete Fehler (`xfail`), 9 übersprungen, 0 fehlgeschlagen; Laufzeit etwa
+5 Minuten. Mit den Testdaten aus `seed.py` sind von den 384 GET-Endpunkten 366 erfolgreich getestet; vor `seed.py`
 waren es 298. Von den 514 schreibenden ruft die Suite 192 auf, verteilt auf 45 Szenario-Tests. In der Doku-Seite tragen alle
 Endpunkte, die nicht „ok“ sind, ein rotes Sternchen.
 
@@ -149,6 +149,11 @@ dem Lesetest an und entfernt sie danach wieder:
 - Finanzen: Skonto, Splitbuchung mit Beleg, importierter Kontoauszug (CAMT.053), euBP-Meldung
 - Sync: Das Modul wird vorübergehend eingeschaltet, dazu eine Verbindung, ein Job und eine Zuordnung
 - je einen versteckten OIDC- und SAML-Login-Anbieter
+- eine Zuwendungsbestätigung für einen Spender der ersten Buchungsperiode (dafür wird die Unterschriftsart der
+  ersten Anschreiben-Vorlage als „eingefügt“ bestätigt; das lässt sich über die API nicht zurücksetzen)
+- eine deaktivierte Mitgliedschafts-Automatisierung mit einem Vorschau-Lauf; die Funktion
+  (`feature_probe_automations`) wird dafür vorübergehend eingeschaltet
+- die angemeldete Person in einem freien Dienst eines kommenden Ereignisses, ohne Benachrichtigung
 
 Dabei aufgefallen:
 
@@ -164,8 +169,8 @@ Dabei aufgefallen:
 | Dokumentvorlagen für Gruppenmitglieder | nur als `isGlobal=true`, und nur für Leiter einer Rolle, der die Vorlage zugeordnet ist |
 | Rechte-Endpunkte | `…/auths/{authId}/persons` verlangt für Rechte mit Auswahlwerten eine `data_id` |
 
-Weiterhin ohne Daten: Zuwendungsbestätigungen (auf der Demo fehlt die konfigurierte Vorlage `HtmlTemplate 14`),
-Sync-Konflikte und -Ausführungen (brauchen einen echten Sync-Lauf), externe Beiträge, Bestätigungs-Token aus E-Mails.
+Weiterhin ohne Daten: Sync-Konflikte und -Ausführungen (brauchen einen echten Sync-Lauf), externe Beiträge,
+Token aus E-Mails (Gruppenanmeldung, PDF zum Quittungs-Link), E-Rechnungen und CCLI-Lieder.
 
 ### 4. Im Client gefunden und behoben
 
@@ -226,10 +231,13 @@ Log-Domänentypen, alle Tags eines Objekts ersetzen). Geprüft auf einer frische
 | Änderung | Ergebnis |
 |---|---|
 | `GET /dbfields/{id}/options/metadata` | Der Serverfehler aus 3.138.0 ist behoben; Felder ohne Optionstabelle ergeben 400. Der Resolver nimmt ein Feld mit `…_id`-Spalte, damit ist der Endpunkt „ok“ |
-| `GET /groups/{groupId}/members/automation…` | 404 „membership automation feature [0] not found“: Die Funktion ist auf der Demo nicht freigeschaltet; als erwarteter Fehler geführt, `…/runs/{runId}` bleibt ohne Daten |
-| `GET /donation-receipt-access/{token}…`, `GET /finance/bills/{id}/electronic-invoice`, Vorschauen der Quittungs-E-Mails | ohne Daten auf der Demo (kein Quittungs-Link, keine E-Rechnung, keine Spender mit Quittung) |
+| `GET /groups/{groupId}/members/automation…` | 404 „membership automation feature [0] not found“, solange `feature_probe_automations` aus ist. `seed.py` schaltet die Funktion ein und legt eine Automatisierung mit Vorschau-Lauf an; damit sind alle fünf Endpunkte „ok“. Die Umwandlungs-Vorschau braucht eine dynamische Gruppe mit genau einer Regel |
+| Zuwendungsbestätigungen per E-Mail | Die Vorschauen verlangen Vorlagen-IDs (sonst 404 auf eine fehlende Standardvorlage), eine bestätigte Unterschriftsart „eingefügt“ und einen Spender mit E-Mail-Adresse. Hat der Spender schon eine archivierte Bestätigung, gilt sie als handschriftlich zu unterschreiben (400) |
+| `GET /donation-receipt-access/{token}` | Ein unbekanntes Token ergibt 200 mit `state: "invalid"`; das PDF dazu bleibt ohne echtes Token ohne Daten |
+| `GET /finance/bills/{id}/electronic-invoice` | ohne Daten (keine E-Rechnung auf der Demo) |
+| `GET /finance/donators/{donatorCoupleId}/receipts` | Die ID ist eine Personen-ID oder zwei mit Bindestrich; `POST …/receipts` legt ohne `type: "ORIGINAL"` nur einen Entwurf an, der nicht gespeichert wird |
 | `GET /events/{eventId}/agenda`, `…/agenda/songs` | Auf dieser Demo haben nur vergangene Termine einen Ablauf; der Resolver sucht ein Ereignis mit Ablauf ab einem Jahr vor heute |
-| `GET /persons/{id}/events/…/services…` | Der Demo-Admin hat auf dieser Instanz keine Dienste; ohne Daten (Instanzdaten, keine API-Änderung) |
+| `GET /persons/{id}/events/…/services…` | Der Demo-Admin hat auf dieser Instanz keine Dienste; `seed.py` teilt ihn einem freien Dienst zu (`PUT /events/{id}/servicerequests/{id}` mit `informPerson: false`, Rücknahme über `DELETE /persons/{id}/servicerequests/{id}`) |
 | `POST /calendars/{calendarId}/ics-import` | erster Upload-Endpunkt mit genau einer Datei (`format: binary` statt Liste); der Generator erzeugt dafür ein Argument `file: Upload` |
 
 Neue Pflichtfelder in Antworten (z. B. `isAvailableInDuplicateMerge` bei Datenbankfeldern, `contentVersion` bei
