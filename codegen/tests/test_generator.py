@@ -171,6 +171,28 @@ def test_name_conflicts_are_reported() -> None:
     assert spec.check_names(ops) == ["a.get: GET /a (one), GET /a/ (two)"]
 
 
+@pytest.mark.parametrize(
+    ("schema", "multiple", "py_sig", "py_arg", "rs_sig", "rs_arg"),
+    [
+        ({"type": "array", "items": {"type": "string", "format": "binary"}}, True, "files: _t.Sequence[Upload]",
+         "files)", "files: &[Upload]", '"files[]", files)'),
+        ({"type": "string", "format": "binary"}, False, "file: Upload", "[file])", "file: &Upload",
+         '"file", std::slice::from_ref(file))'),
+    ],
+)
+def test_uploads_take_one_or_several_files(
+    schema: dict, multiple: bool, py_sig: str, py_arg: str, rs_sig: str, rs_arg: str
+) -> None:
+    field = "files[]" if multiple else "file"
+    body = {"content": {"multipart/form-data": {"schema": {"properties": {field: schema}}}}}
+    (op,) = op_spec({"/files/{id}": {"post": {"operationId": "upload", "requestBody": body, "responses": {}}}})
+    assert op.upload is not None and op.upload[0] == field and op.upload[2] is multiple
+    py = "\n".join(python_out.python_method(op))
+    assert py_sig in py and py_arg in py
+    rs = "\n".join(rust_out.rust_method(op)[0])
+    assert rs_sig in rs and rs_arg in rs
+
+
 def test_array_query_parameters_get_brackets() -> None:
     (op,) = op_spec(
         {

@@ -35,6 +35,26 @@ def me(r: Resolver, v: Values) -> int:
     return r.me()
 
 
+def event_with_agenda(r: Resolver, v: Values) -> int:
+    """An event with an agenda; on some demo instances only past events have one."""
+    since = (TODAY - dt.timedelta(days=365)).isoformat()
+    for event in r.data("/events", (("from", since), ("limit", "100"))):
+        try:
+            r.data(f"/events/{event['id']}/agenda")
+            return int(event["id"])
+        except Unresolved:
+            continue
+    raise Unresolved("no event with an agenda")
+
+
+def field_with_option_table(r: Resolver, v: Values) -> int:
+    """A database field backed by an option table (an `…_id` column); only these have option metadata."""
+    for field in r.data("/dbfields"):
+        if str(field.get("column") or "").endswith("_id"):
+            return int(field["id"])
+    raise Unresolved("no database field with an option table")
+
+
 def image_part(index: int) -> Rule:
     """File id or hash from the avatar URL of the current user (`.../images/<id>/<hash>`)."""
     return lambda r, v: r.data("/whoami")["imageUrl"].split("/images/")[1].split("/")[index]
@@ -71,6 +91,10 @@ PATH_VALUES: dict[_t.Any, Rule] = {
     ("/grouphomepages/{hash}", "hash"): lambda r, v: r.first("/grouphomepages")["apiUrl"].rsplit("/", 1)[1],
     ("/publicgroups/{groupId}/{hash}", "groupId"): lambda r, v: r.first("/grouphomepages")["domainAttributes"]["childGroupIds"][0],
     ("/publicgroups/{groupId}/{hash}", "hash"): lambda r, v: r.first("/grouphomepages")["apiUrl"].rsplit("/", 1)[1],
+    # Only fields with an option table (an `…_id` column) have metadata; others answer 400 since 3.140.0.
+    ("/dbfields/{fieldId}/options/metadata", "fieldId"): field_with_option_table,
+    ("/events/{eventId}/agenda", "eventId"): event_with_agenda,
+    ("/events/{eventId}/agenda/songs", "eventId"): event_with_agenda,
     ("/htmltemplates/{templateId}", "templateId"): first_of("/htmltemplates", "id", query=(("domain_type", "bulkletter"),)),
     "htmlTemplateId": first_of("/htmltemplates", "id", query=(("domain_type", "groupmember-document"),)),
     ("/persons/{personId}/merge/{duplicateId}", "personId"): lambda r, v: r.first("/persons/duplicates")["relationships"][0]["p1"]["id"],

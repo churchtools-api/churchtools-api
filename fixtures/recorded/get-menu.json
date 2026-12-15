@@ -248,7 +248,8 @@
     "created_date": "2022-02-14 11:14:16",
     "created_pid": "1",
     "modified_date": "2025-09-15 16:17:52",
-    "modified_pid": "1"
+    "modified_pid": "1",
+    "member_profile_guids": null
    },
    {
     "id": "1",
@@ -275,7 +276,8 @@
     "created_date": "2022-02-14 11:14:16",
     "created_pid": "1",
     "modified_date": "2025-09-15 16:18:12",
-    "modified_pid": "1"
+    "modified_pid": "1",
+    "member_profile_guids": null
    }
   ],
   "stationsCount": "2",

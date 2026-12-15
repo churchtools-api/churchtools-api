@@ -4,7 +4,8 @@ Getestet am 28.10.2026 gegen eine 3-Tage-Demo-Instanz (ChurchTools 3.138.0, Buil
 gegen eine frische Instanz mit ChurchTools 3.138.1 (Build 32938), jeweils dieselbe Spec wie demo.church.tools. Die
 Spec von 3.138.1 ist byte-identisch mit der von 3.138.0; der zweite Lauf hatte dieselben Ergebnisse. Am 21. und
 22.11.2026 lief die Suite gegen eine Instanz mit ChurchTools 3.138.3 (Build 32945), siehe „Änderungen in 3.138.3“,
-am 23.11.2026 gegen eine frische Instanz mit ChurchTools 3.139.0 (Build 32955), siehe „Änderungen in 3.139.0“.
+am 23.11.2026 gegen eine frische Instanz mit ChurchTools 3.139.0 (Build 32955), siehe „Änderungen in 3.139.0“,
+am 15.12.2026 gegen eine frische Instanz mit ChurchTools 3.140.0 (Build 32971), siehe „Änderungen in 3.140.0“.
 Angemeldet war
 der Demo-Admin (Person 1, Sicherheitsstufe 99999). Alle Anfragen liefen mit höchstens 4 Anfragen pro Sekunde
 (`CT_MIN_INTERVAL=0.25`).
@@ -27,20 +28,20 @@ Sie prüfen Python und Rust gegen echte Daten, ohne die Instanz erneut zu belast
 
 ## Ergebnis
 
-Alle 875 Operationen, Stand des letzten Laufs (`fixtures/live-results.json`):
+Alle 898 Operationen, Stand des letzten Laufs (`fixtures/live-results.json`):
 
 | | ok | erwartet | keine Daten | nicht aufgerufen | gesamt |
 |---|---:|---:|---:|---:|---:|
-| GET | 354 | 12 | 7 | – | 373 |
-| POST | 74 | – | – | 155 | 229 |
-| PUT | 49 | 1 | – | 69 | 119 |
-| PATCH | 10 | – | – | 17 | 27 |
-| DELETE | 58 | – | – | 69 | 127 |
-| **gesamt** | **545** | **13** | **7** | **310** | **875** |
+| GET | 353 | 15 | 16 | – | 384 |
+| POST | 74 | – | – | 163 | 237 |
+| PUT | 49 | 1 | – | 71 | 121 |
+| PATCH | 10 | – | – | 18 | 28 |
+| DELETE | 58 | – | – | 70 | 128 |
+| **gesamt** | **544** | **16** | **16** | **322** | **898** |
 
-pytest (3.139.0): 398 bestanden, 13 erwartete Fehler (`xfail`), 7 übersprungen, 0 fehlgeschlagen; Laufzeit etwa
-5 Minuten. Mit den Testdaten aus `seed.py` sind von den 373 GET-Endpunkten 354 erfolgreich getestet; vor `seed.py`
-waren es 298. Von den 502 schreibenden ruft die Suite 191 auf, verteilt auf 45 Szenario-Tests. In der Doku-Seite tragen alle
+pytest (3.140.0): 396 bestanden, 16 erwartete Fehler (`xfail`), 17 übersprungen, 0 fehlgeschlagen; Laufzeit etwa
+5 Minuten. Mit den Testdaten aus `seed.py` sind von den 384 GET-Endpunkten 353 erfolgreich getestet; vor `seed.py`
+waren es 298. Von den 514 schreibenden ruft die Suite 192 auf, verteilt auf 45 Szenario-Tests. In der Doku-Seite tragen alle
 Endpunkte, die nicht „ok“ sind, ein rotes Sternchen.
 
 - **ok:** Aufruf erfolgreich, Antwort passt zu den Modellen.
@@ -104,12 +105,13 @@ Die Tests übergeben sie. Der Client ändert daran nichts, weil die Spec das Fel
 
 ### 3. Fehler in ChurchTools 3.138.0
 
-Alle Fehler bestehen in 3.138.1 und 3.138.3 unverändert.
+Alle Fehler bestehen in 3.138.1 bis 3.140.0 unverändert, bis auf `GET /dbfields/{id}/options/metadata` (in 3.140.0
+behoben).
 
 | Endpunkt | Verhalten |
 |---|---|
 | `GET /calendars/{c}/appointments/{a}/ical` | 500 „is no valid URI“, bei jedem getesteten Termin |
-| `GET /dbfields/{id}/options/metadata` | 500, PHP-TypeError `quote_identifier(null)` in `DbFieldOptionsService` (Feld 132) |
+| `GET /dbfields/{id}/options/metadata` | 500, PHP-TypeError `quote_identifier(null)` in `DbFieldOptionsService` (Feld 132). Seit 3.140.0 behoben: Felder ohne Optionstabelle ergeben 400 „This field has no SQL option table.“; der Live-Test nimmt ein Feld mit `…_id`-Spalte. |
 | `GET /domainobjects` mit nicht existierenden IDs | 500 `InvalidArgumentException` statt 404 |
 | `POST /markdown/check` mit ungültigem `inputScope` | 500 TypeError statt 400 |
 | `GET /evangelischetermine/eventtypes` ohne Konfiguration | 500 `SoapFault` statt 4xx |
@@ -214,6 +216,25 @@ in einen Eintrag einfügt. `complete` in `conftest.py` ergänzt deshalb Felder, 
 haben, in allen Einträgen (mit `null`, wo eine Antwort `null` hat, sonst mit dem ersten Wert). Das macht den größten
 Teil des Fixture-Diffs aus (17 Dateien, rund 3.000 Zeilen, davon 1.800 in zwei Berechtigungs-Listen), dazu 6 neue
 Aufzeichnungen.
+
+## Änderungen in 3.140.0
+
+Die Spec von 3.140.0 (Build 32971) bringt 23 neue Operationen (Mitgliedschafts-Automatisierung in Gruppen,
+Zuwendungsbestätigungen per E-Mail und persönlichem Link, Bestätigung des Finanzamts, E-Rechnungen, ICS-Import,
+Log-Domänentypen, alle Tags eines Objekts ersetzen). Geprüft auf einer frischen Demo-Instanz:
+
+| Änderung | Ergebnis |
+|---|---|
+| `GET /dbfields/{id}/options/metadata` | Der Serverfehler aus 3.138.0 ist behoben; Felder ohne Optionstabelle ergeben 400. Der Resolver nimmt ein Feld mit `…_id`-Spalte, damit ist der Endpunkt „ok“ |
+| `GET /groups/{groupId}/members/automation…` | 404 „membership automation feature [0] not found“: Die Funktion ist auf der Demo nicht freigeschaltet; als erwarteter Fehler geführt, `…/runs/{runId}` bleibt ohne Daten |
+| `GET /donation-receipt-access/{token}…`, `GET /finance/bills/{id}/electronic-invoice`, Vorschauen der Quittungs-E-Mails | ohne Daten auf der Demo (kein Quittungs-Link, keine E-Rechnung, keine Spender mit Quittung) |
+| `GET /events/{eventId}/agenda`, `…/agenda/songs` | Auf dieser Demo haben nur vergangene Termine einen Ablauf; der Resolver sucht ein Ereignis mit Ablauf ab einem Jahr vor heute |
+| `GET /persons/{id}/events/…/services…` | Der Demo-Admin hat auf dieser Instanz keine Dienste; ohne Daten (Instanzdaten, keine API-Änderung) |
+| `POST /calendars/{calendarId}/ics-import` | erster Upload-Endpunkt mit genau einer Datei (`format: binary` statt Liste); der Generator erzeugt dafür ein Argument `file: Upload` |
+
+Neue Pflichtfelder in Antworten (z. B. `isAvailableInDuplicateMerge` bei Datenbankfeldern, `contentVersion` bei
+HTML-Vorlagen, `quantity` bei Buchungskonflikten) bestätigt der Lauf; `complete` hat sie in die vorhandenen
+Aufzeichnungen übernommen.
 
 ## Bewusst nicht getestet
 

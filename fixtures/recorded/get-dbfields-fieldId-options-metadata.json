@@ -1,0 +1,48 @@
+{
+ "operation": "get-dbfields-fieldId-options-metadata",
+ "request": {
+  "method": "GET",
+  "path": "/dbfields/57/options/metadata",
+  "query": [],
+  "body": null
+ },
+ "body": {
+  "data": [
+   {
+    "name": "id",
+    "nameTranslated": "ID",
+    "type": "int",
+    "length": 11,
+    "isAutoIncrement": true,
+    "isNullable": false
+   },
+   {
+    "name": "name",
+    "nameTranslated": "Name",
+    "type": "varchar",
+    "length": 50,
+    "isAutoIncrement": false,
+    "isNullable": false
+   },
+   {
+    "name": "shorty",
+    "nameTranslated": "shorty",
+    "type": "varchar",
+    "length": 10,
+    "isAutoIncrement": false,
+    "isNullable": false
+   },
+   {
+    "name": "sortKey",
+    "nameTranslated": "sortKey",
+    "type": "int",
+    "length": 11,
+    "isAutoIncrement": false,
+    "isNullable": false
+   }
+  ],
+  "meta": {
+   "count": 4
+  }
+ }
+}

@@ -195,6 +195,9 @@
   "isCurrentUserAuthorizedPerson": true,
   "openstreetmaps_enabled": true,
   "datasecurityPrivacyDeclarationWikiLink": "https://gemeinde.example/wiki/0/Datenschutzerklärung",
-  "imprintWikiLink": "https://gemeinde.example/wiki/0/Impressum"
+  "imprintWikiLink": "https://gemeinde.example/wiki/0/Impressum",
+  "feature_advent_search": true,
+  "privacy_policy_minimum_age": 16,
+  "person_duplicate_name_matching_enabled": true
  }
 }

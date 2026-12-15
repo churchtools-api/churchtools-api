@@ -112,7 +112,8 @@
     "dynamicGroupRuleSet": null,
     "dynamicGroupStatus": null,
     "dynamicGroupUpdateStarted": null,
-    "dynamicGroupUpdateFinished": null
+    "dynamicGroupUpdateFinished": null,
+    "defaultPostSummaryWithoutAccount": null
    },
    "roles": [
     {

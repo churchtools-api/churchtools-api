@@ -223,7 +223,7 @@ def param_rows(op: g.Op) -> list[str]:
         elif p.kind == "field":
             rs_name = f'"{p.wire}"'
         elif p.kind == "upload":
-            rs_name = "files"
+            rs_name = "files" if op.upload[2] else "file"
         elif p.kind == "form":
             rs_name = g.rust_ident(g.snake(p.wire))
         else:
@@ -233,13 +233,13 @@ def param_rows(op: g.Op) -> list[str]:
         elif p.kind == "path":
             rs_t = "impl Display"
         elif p.kind == "upload":
-            rs_t = "&[Upload]"
+            rs_t = "&[Upload]" if op.upload[2] else "&Upload"
         else:
             rs_t = g.rust_type(p.type).replace("crate::", "")
         rows.append(
             "<tr>"
             f"<td><code>{both(esc(p.py), esc(rs_name))}</code></td>"
-            f'<td class="type"><code>{both("Sequence[Upload]" if p.kind == "upload" else py_type_html(p.type), esc(rs_t) if p.kind != "field" else rs_type_html(p.type))}</code></td>'
+            f'<td class="type"><code>{both(("Sequence[Upload]" if op.upload[2] else "Upload") if p.kind == "upload" else py_type_html(p.type), esc(rs_t) if p.kind != "field" else rs_type_html(p.type))}</code></td>'
             f"<td>{where}</td>"
             f'<td>{"ja" if p.required else ""}</td>'
             f"<td>{inline(first_sentence(p.doc)) if p.doc else ''}</td>"

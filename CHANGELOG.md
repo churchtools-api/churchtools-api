@@ -13,6 +13,53 @@ Jede Version hat denselben Aufbau, `codegen/changelog.py` prüft ihn:
 - Danach nur die Abschnitte, die etwas enthalten, in dieser Reihenfolge: `### Inkompatibel` (jeweils mit dem, was
   beim Umstieg zu ändern ist), `### Neu`, `### Geändert`, `### Korrigiert`.
 
+## [Unreleased]
+
+ChurchTools 3.140.0 (Build 32971) · 898 Operationen · 1188 Modelle
+
+Update auf ChurchTools 3.140.0 mit 23 neuen Endpunkten, unter anderem für Mitgliedschafts-Automatisierungen in Gruppen
+und den Versand von Zuwendungsbestätigungen.
+
+### Inkompatibel
+
+- Die Bulk-Jobs `create-follow-up` und `send-member-email` entfallen (`bulk_jobs.enqueue()`, `bulk_jobs.infos()`),
+  ebenso ihre Modelle `BulkFollowUpActionCreate` und `BulkMemberEmailActionCreate`.
+- Die Probes `probe-person-avatar` und `probe-person-email` entfallen (`Probe.key`, `ProbeInvocation.probe`).
+- `Config.feature_eubp`, `Config.feature_finance_donators_datatable` und `Config.feature_person_probe_filter`
+  entfallen (ebenso in `GetConfigResponse`).
+- Rust: `finance.clients.update()` nimmt `ClientCreate` statt `ClientUpdate`; die Spec nutzt für Anlegen und Ändern
+  dasselbe Schema, `ClientUpdate` entfällt. Typangabe umbenennen; in Python ändert sich nichts.
+- Neue Pflichtfelder in Antworten: `is_available_in_duplicate_merge` bei Datenbankfeldern (`DbField`,
+  `GroupMemberFieldPersonDbField`, `RegistrationConfigFieldsItemField`), `HtmlTemplate.content_version`,
+  `DonationReceipt.email_approved`, `Donator.donation_receipt_email_approved`, `BookingConflict.quantity`,
+  `BulkInfos.status`, `BulkInfos.missing_input` und `preview_person_ids` in
+  `permissions.assignment_targets.person_summary.query()`. Wer diese Modelle selbst anlegt, muss die Felder setzen.
+- `Profile.profile_type` ist ein beliebiger Text statt `campus`/`church` (neu ist `network`).
+
+### Neu
+
+- 23 Endpunkte: Mitgliedschafts-Automatisierung in Gruppen (`groups.members.automation.get()`,
+  `groups.members.automation.create()`, `groups.members.automation.patch()`,
+  `groups.members.automation.get_migration_preview()`, `groups.members.automation.controls.list()`,
+  `groups.members.automation.controls.update()`, `groups.members.automation.runs.list()`,
+  `groups.members.automation.runs.get()`, `groups.members.automation.runs.create()`), Zuwendungsbestätigungen
+  (`finance.donators.receipts.send()`, `finance.donators.receipts.delivery()`,
+  `finance.donators.receipts.get_delivery_preview()`, `finance.donators.receipts.get_email_preview()`,
+  `finance.clients.confirm_tax_office()`, `finance.clients.revoke_tax_office()`, `donation_receipt_access.get()`,
+  `donation_receipt_access.authorize()`, `donation_receipt_access.get_pdf()`), E-Rechnungen
+  (`finance.bills.get_electronic_invoice()`, `finance.bills.electronic_invoice.inspect()`), `calendars.ics_import()`,
+  `logs.list_domain_types()` und `tags.replace_for_object()`.
+- Optionale Argumente und Felder, z. B. `receipt_filter` bei `finance.donators.list()`, `domain_type` und
+  `order_by` bei `logs.list()`, `group_id` bei `permissions.get_locked()`, `cleanup` bei
+  `permissions.list_assignment_targets()`, `content_version` bei `html_templates.patch()`.
+- `DbFieldOption.is_deletable` und `DbFieldOption.is_name_editable` (seit ChurchTools 3.139.1).
+- Uploads mit genau einer Datei (`calendars.ics_import()`) nehmen ein `Upload` statt einer Liste.
+
+### Geändert
+
+- `finance.eubp.submissions.send()` gibt die `EubpSubmission` zurück statt nichts.
+- `API_VERSION`/`API_BUILD` sind `3.140.0`/`32971`.
+
 ## [0.3.0] – 2026-11-23
 
 ChurchTools 3.139.0 (Build 32955) · 875 Operationen · 1143 Modelle

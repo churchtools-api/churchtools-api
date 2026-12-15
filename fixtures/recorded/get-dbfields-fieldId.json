@@ -45,7 +45,8 @@
     "notConfigurable": "isNotConfigurable"
    },
    "nullable": false,
-   "notConfigurable": true
+   "notConfigurable": true,
+   "isAvailableInDuplicateMerge": false
   }
  }
 }

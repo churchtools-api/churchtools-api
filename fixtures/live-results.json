@@ -571,17 +571,9 @@
   "undocumented": {}
  },
  "get-dbfields-fieldId-options-metadata": {
-  "outcome": "expected-error",
-  "reason": "PHP-TypeError in DbFieldOptionsService (quote_identifier(null)) bei Feld 132",
-  "call": "db_fields.options.list_metadata(132)",
-  "status": 500,
-  "message": "HTTP 500: 'A server error occurred' (?: quote_identifier(): Argument #1 ($identifier) must be of type string, null given, called in /opt/churchtools_application/versions/churchtools-3.138.1/system/src/Domain/DoctrineDBField/DbFieldOptionsService.php on line 99)",
-  "request": {
-   "method": "GET",
-   "path": "/dbfields/132/options/metadata",
-   "query": [],
-   "body": null
-  }
+  "outcome": "ok",
+  "call": "db_fields.options.list_metadata(57)",
+  "undocumented": {}
  },
  "get-dbfieldtypes": {
   "outcome": "ok",
@@ -606,6 +598,14 @@
     "title"
    ]
   }
+ },
+ "get-donation-receipt-access-token": {
+  "outcome": "unresolved",
+  "reason": "no value for path parameter token"
+ },
+ "get-donation-receipt-access-token-pdf": {
+  "outcome": "unresolved",
+  "reason": "no value for path parameter token"
  },
  "get-dynamicgroups": {
   "outcome": "ok",
@@ -682,12 +682,12 @@
  },
  "get-events-id-agenda": {
   "outcome": "ok",
-  "call": "events.agenda.get(1816)",
+  "call": "events.agenda.get(1924)",
   "undocumented": {}
  },
  "get-events-id-agenda-songs": {
   "outcome": "ok",
-  "call": "events.agenda.list_songs(1816)",
+  "call": "events.agenda.list_songs(1924)",
   "undocumented": {}
  },
  "get-events-id-possiblepersonsforservice": {
@@ -943,6 +943,10 @@
   "call": "finance.bills.get(10)",
   "undocumented": {}
  },
+ "get-finance-bills-id-electronic-invoice": {
+  "outcome": "unresolved",
+  "reason": "no value for path parameter id"
+ },
  "get-finance-cashdiscounts": {
   "outcome": "ok",
   "call": "finance.cash_discounts.list()",
@@ -984,6 +988,14 @@
   "undocumented": {}
  },
  "get-finance-donators-donatorCoupleId": {
+  "outcome": "unresolved",
+  "reason": "no value for path parameter donatorCoupleId"
+ },
+ "get-finance-donators-donatorCoupleId-receipts-delivery-preview": {
+  "outcome": "unresolved",
+  "reason": "no value for path parameter donatorCoupleId"
+ },
+ "get-finance-donators-donatorCoupleId-receipts-email-preview": {
   "outcome": "unresolved",
   "reason": "no value for path parameter donatorCoupleId"
  },
@@ -1296,6 +1308,62 @@
   "call": "groups.list_member_preview(11)",
   "undocumented": {}
  },
+ "get-groups-groupId-members-automation": {
+  "outcome": "expected-error",
+  "reason": "Mitgliedschafts-Automatisierung auf der Instanz nicht freigeschaltet ('membership automation feature')",
+  "call": "groups.members.automation.get(11)",
+  "status": 404,
+  "message": "HTTP 404: 'membership automation feature [0] not found.'",
+  "request": {
+   "method": "GET",
+   "path": "/groups/11/members/automation",
+   "query": [],
+   "body": null
+  }
+ },
+ "get-groups-groupId-members-automation-controls": {
+  "outcome": "expected-error",
+  "reason": "Mitgliedschafts-Automatisierung auf der Instanz nicht freigeschaltet ('membership automation feature')",
+  "call": "groups.members.automation.controls.list(11)",
+  "status": 404,
+  "message": "HTTP 404: 'membership automation feature [0] not found.'",
+  "request": {
+   "method": "GET",
+   "path": "/groups/11/members/automation/controls",
+   "query": [],
+   "body": null
+  }
+ },
+ "get-groups-groupId-members-automation-migration-preview": {
+  "outcome": "expected-error",
+  "reason": "Mitgliedschafts-Automatisierung auf der Instanz nicht freigeschaltet ('membership automation feature')",
+  "call": "groups.members.automation.get_migration_preview(11)",
+  "status": 404,
+  "message": "HTTP 404: 'membership automation feature [0] not found.'",
+  "request": {
+   "method": "GET",
+   "path": "/groups/11/members/automation/migration-preview",
+   "query": [],
+   "body": null
+  }
+ },
+ "get-groups-groupId-members-automation-runs": {
+  "outcome": "expected-error",
+  "reason": "Mitgliedschafts-Automatisierung auf der Instanz nicht freigeschaltet ('membership automation feature')",
+  "call": "groups.members.automation.runs.list(11)",
+  "status": 404,
+  "message": "HTTP 404: 'membership automation feature [0] not found.'",
+  "request": {
+   "method": "GET",
+   "path": "/groups/11/members/automation/runs",
+   "query": [],
+   "body": null
+  }
+ },
+ "get-groups-groupId-members-automation-runs-runId": {
+  "outcome": "unresolved",
+  "reason": "GET /groups/11/members/automation/runs failed: HTTP 404: 'membership automation feature [0] not found.'"
+ },
  "get-groups-groupId-members-export": {
   "outcome": "ok",
   "call": "groups.members.get_export(11)",
@@ -1513,6 +1581,11 @@
   "call": "logs.list()",
   "undocumented": {}
  },
+ "get-logs-domain-types": {
+  "outcome": "ok",
+  "call": "logs.list_domain_types()",
+  "undocumented": {}
+ },
  "get-logs-id": {
   "outcome": "ok",
   "call": "logs.get(505591)",
@@ -1534,6 +1607,9 @@
   "undocumented": {
    "GetMenuResponseHelpSecondaryItem": [
     "key"
+   ],
+   "GetMenuResponseStationsItem": [
+    "member_profile_guids"
    ]
   }
  },
@@ -1724,85 +1800,16 @@
   "undocumented": {}
  },
  "get-persons-id-events-id-services": {
-  "outcome": "ok",
-  "call": "persons.events.services.list(1, 1986)",
-  "undocumented": {}
+  "outcome": "unresolved",
+  "reason": "GET /persons/1/events returned no items"
  },
  "get-persons-id-events-id-services-id-exchangerequests": {
-  "outcome": "ok",
-  "call": "persons.events.services.exchange_requests.list(1, 1986, 33875)",
-  "undocumented": {}
+  "outcome": "unresolved",
+  "reason": "GET /persons/1/events returned no items"
  },
  "get-persons-id-events-id-services-id-exchangerequests-candidates": {
-  "outcome": "ok",
-  "call": "persons.events.services.exchange_requests.list_candidates(1, 1986, 33875)",
-  "undocumented": {
-   "ServiceExchangePerson": [
-    "addressAddition",
-    "baptisedBy",
-    "birthName",
-    "birthday",
-    "birthplace",
-    "campusId",
-    "canChat",
-    "castHelper",
-    "city",
-    "cmsUserId",
-    "country",
-    "createdPid",
-    "customFields",
-    "dateOfBaptism",
-    "dateOfBelonging",
-    "dateOfEntry",
-    "dateOfResign",
-    "departmentIds",
-    "email",
-    "emails",
-    "familyImageKey",
-    "familyImageUrl",
-    "familyStatusId",
-    "fax",
-    "firstContact",
-    "firstLogin",
-    "growPathId",
-    "imageKey",
-    "isActive",
-    "isSystemUser",
-    "job",
-    "kids",
-    "lastLogin",
-    "latitude",
-    "latitudeLoose",
-    "loginString",
-    "longitude",
-    "longitudeLoose",
-    "mobile",
-    "modifiedPid",
-    "nationalityId",
-    "nickname",
-    "optigemId",
-    "parents",
-    "password",
-    "phonePrivate",
-    "phoneWork",
-    "placeOfBaptism",
-    "privacyPolicyAgreementDate",
-    "privacyPolicyAgreementTypeId",
-    "privacyPolicyAgreementWhoId",
-    "receivingEmail",
-    "referredBy",
-    "referredTo",
-    "sexId",
-    "sortNameDynamicProperty",
-    "spouse",
-    "statusId",
-    "street",
-    "title",
-    "visibility",
-    "weddingDate",
-    "zip"
-   ]
-  }
+  "outcome": "unresolved",
+  "reason": "GET /persons/1/events returned no items"
  },
  "get-persons-id-exchangerequests": {
   "outcome": "ok",
@@ -2306,18 +2313,11 @@
   "outcome": "ok",
   "call": "start_page.list()",
   "undocumented": {
-   "WidgetActionDataEvent": [
-    "personId",
-    "serviceRequestId"
-   ],
    "WidgetDate": [
     "groupings"
    ],
    "WidgetDateItem": [
     "groupingKeys"
-   ],
-   "WidgetDetail": [
-    "groupings"
    ],
    "WidgetDomainObject": [
     "groupings"
