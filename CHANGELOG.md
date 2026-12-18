@@ -15,7 +15,7 @@ Jede Version hat denselben Aufbau, `codegen/changelog.py` prüft ihn:
 
 ## [Unreleased]
 
-ChurchTools 3.140.0 (Build 32971) · 898 Operationen · 1196 Modelle
+ChurchTools 3.140.1 (Build 32974) · 898 Operationen · 1196 Modelle
 
 Der Client berücksichtigt ältere ChurchTools-Versionen (ab 3.138.1) und kommt mit Ergänzungen neuerer zurecht.
 
@@ -40,8 +40,10 @@ Der Client berücksichtigt ältere ChurchTools-Versionen (ab 3.138.1) und kommt 
 
 - `client.server_version()` nennt Version und Build des Servers (`GET /info`, einmal abgefragt).
 - `NotSupported` (ein `NotFound`; Rust: `Error::NotSupported`, `Error::is_not_supported()`): Ein Endpunkt, den es
-  erst seit einer neueren ChurchTools-Version gibt, antwortet auf einem älteren Server mit `404` (bei einer neuen Methode auf einem bekannten Pfad mit `405`); der Fehler nennt
-  die nötige und die vorhandene Version.
+  erst seit einer neueren ChurchTools-Version gibt, antwortet auf einem älteren Server mit `404` (bei einer neuen
+  Methode auf einem bekannten Pfad mit `405`); der Fehler nennt die nötige und die vorhandene Version.
+- ChurchTools 3.140.1: `Donator.has_expense_donation` (ob eine Spende einen Verzicht auf Aufwendungsersatz
+  enthält) und `ProbeMembershipTraversalExpressionData.group_ids` (Mitgliedschaft in einer von mehreren Gruppen).
 - `extra_query` bei allen Methoden (Rust: Feld `extra` der Query-Structs) übergibt Query-Parameter, die der Client
   nicht kennt, etwa aus einer neueren ChurchTools-Version.
 - Argumente mit fester Werteliste nehmen in Python neben den bekannten Werten jeden `str` oder `int` an, wie es

@@ -2769,6 +2769,7 @@
    "hasDonationReceipt": "bool / bool",
    "hasDonationReceiptEmail": "opt[bool] / Option<bool>",
    "hasDonatorData": "DonatorHasDonatorData / DonatorHasDonatorData",
+   "hasExpenseDonation": "opt[bool] / Option<bool>",
    "isDonationReceiptOutdated": "bool / bool",
    "lastDonationAmount": "int / i64",
    "lastDonationDate": "_dt.datetime / chrono::DateTime<chrono::Utc>",
@@ -7288,6 +7289,7 @@
   "ProbeMembershipTraversalExpressionData": {
    "allGroups": "opt[bool] / Option<bool>",
    "groupId": "opt[int] / Option<i64>",
+   "groupIds": "opt[list[int]] / Option<Vec<i64>>",
    "groupMemberStatus": "opt[str] / Option<String>",
    "groupStatusId": "opt[int] / Option<i64>",
    "groupTypeId": "opt[int] / Option<i64>",
