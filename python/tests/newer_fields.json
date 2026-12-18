@@ -78,7 +78,8 @@
   "donationReceiptRecipientEmail",
   "donationReceiptRetrievedDate",
   "donationReceiptSentDate",
-  "hasDonationReceiptEmail"
+  "hasDonationReceiptEmail",
+  "hasExpenseDonation"
  ],
  "EmailPreview": [
   "dispatchNoticeRecipientCount",
@@ -219,6 +220,7 @@
  ],
  "ProbeMembershipTraversalExpressionData": [
   "allGroups",
+  "groupIds",
   "groupStatusId"
  ],
  "ProbeRelationshipTraversalExpression": [
