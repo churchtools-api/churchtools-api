@@ -116,5 +116,9 @@ def breaks(stored: dict, new: dict) -> list[str]:
                 out.append(f"{name}.{field} is gone")
             elif fields[field] != was:
                 out.append(f"{name}.{field} was {was!r}, is {fields[field]!r}")
+        for field, now in fields.items():
+            # Code that builds the model (request bodies) has to pass a new required field.
+            if field not in old_fields and not now.startswith(("opt[", "_t.Any")):
+                out.append(f"{name}.{field} is new and required")
     return out
 

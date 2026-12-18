@@ -139,7 +139,7 @@ mod _core {
 
         /// Sends a request; returns the raw body or raises an `ApiError`. `since` is the
         /// ChurchTools version that introduced the operation, if it is newer than the
-        /// oldest supported one: a 404 from an older server then raises `NotSupported`.
+        /// oldest supported one: a 404 or 405 from an older server then raises `NotSupported`.
         #[pyo3(signature = (method, path, query, body=None, since=None))]
         fn request<'py>(
             &self,

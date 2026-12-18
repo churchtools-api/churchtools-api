@@ -90,6 +90,18 @@ def test_newer_operations_and_parameters_say_since_when() -> None:
     assert params["old"].deprecated and not params["old"].required
 
 
+def test_a_dropped_query_parameter_names_the_version_that_dropped_it() -> None:
+    v1, v2, v3 = api(OLD, query=("old",)), api(OLD, query=("old",)), api(OLD)
+    v2["paths"]["/persons/{id}"]["get"]["parameters"][1]["description"] = "Newest doc."
+    schemas = spec.Schemas(v3["components"]["schemas"])
+    ops = spec.collect_ops(v3, schemas)
+    history = [compat.read_version("1.0", copy.deepcopy(v1)), compat.read_version("2.0", copy.deepcopy(v2))]
+    assert not compat.apply(schemas, ops, "3.0", history)
+    old = [p for p in ops[0].params if p.name == "old"]
+    assert len(old) == 1 and old[0].deprecated
+    assert old[0].doc == "Newest doc.\nRemoved in ChurchTools 3.0; only older servers read it."
+
+
 def test_a_missing_operation_needs_a_decision() -> None:
     events = {"/events": {"get": {"operationId": "get-events", "responses": response({"type": "array", "items": STR})}}}
     assert generate(api(OLD, events), api(OLD))[2] == ["GET /events (get-events) existed up to ChurchTools 1.0 and is gone"]
@@ -126,6 +138,8 @@ def test_surface_accepts_additions_and_reports_breaks() -> None:
     assert surface.breaks(published, {"operations": {}, "models": published["models"]}) == [
         "persons.get() (get-persons-id) is gone"
     ]
+    required = obj(("id", "name", "guid"), id={"type": "integer"}, name=STR, fax=STR, guid=STR)
+    assert surface.breaks(published, described(required)) == ["Person.guid is new and required"]
 
 
 def test_surface_keeps_published_method_names() -> None:

@@ -459,9 +459,10 @@ impl Client {
 
     /// Used by the generated methods of operations that exist since ChurchTools
     /// `since`; `missing_in` is the newest version known not to have them. A `404`
-    /// from a server that runs `missing_in` or older becomes
+    /// (unknown path) or `405` (new method on a known path, as ChurchTools answers
+    /// it) from a server that runs `missing_in` or older becomes
     /// [`Error::NotSupported`]; for a version in between nothing is known, so the
-    /// `404` stays what it is. Unless the server is already known to be newer, the
+    /// `404` or `405` stays what it is. Unless the server is already known to be newer, the
     /// version is asked for anew, because a server can have been updated since the
     /// last look. Every other error is returned as is.
     #[doc(hidden)]
@@ -472,7 +473,7 @@ impl Client {
             return err;
         }
         match err {
-            Error::Api(api) if api.status == 404 => match self.fetch_server_version() {
+            Error::Api(api) if matches!(api.status, 404 | 405) => match self.fetch_server_version() {
                 Ok(server) if lacks(&server) => Error::NotSupported { since: since.to_owned(), server, api },
                 _ => Error::Api(api),
             },
@@ -1105,6 +1106,20 @@ mod tests {
         assert!(!cancel().is_not_supported());
         let paths = ["POST /api/events/1/cancel", "GET /api/info"];
         assert_eq!(*seen.lock().unwrap(), [paths[0], paths[1], paths[0], paths[1], paths[0]]);
+    }
+
+    #[test]
+    fn a_405_from_an_older_server_becomes_not_supported() {
+        // A new method on a path the older server already knows: ChurchTools answers 405.
+        let not_allowed = reply("405 Method Not Allowed", "", r#"{"message":"Method not allowed. Must be one of: GET"}"#);
+        let info = reply("200 OK", "", r#"{"version":"3.138.3","build":32945}"#);
+        let (url, _) = serve(vec![not_allowed, info]);
+        let client = Client::new(&url, None).unwrap();
+        let err = client
+            .request(Method::Patch, "/events/1", &[], None)
+            .map_err(|e| client.explain(e, "3.139.0", "3.138.3"))
+            .unwrap_err();
+        assert!(err.is_not_supported() && err.is_not_found(), "{err:?}");
     }
 
     #[test]

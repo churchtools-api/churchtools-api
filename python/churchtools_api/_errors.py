@@ -113,7 +113,7 @@ class NotFound(ApiError):
 
 
 class NotSupported(NotFound):
-    """404 for an operation that exists only since a newer ChurchTools version than the server runs."""
+    """404 or 405 for an operation that exists only since a newer ChurchTools version than the server runs."""
 
     def __init__(
         self, status: int, body: bytes, since: str, server_version: str, server_build: _t.Optional[str] = None

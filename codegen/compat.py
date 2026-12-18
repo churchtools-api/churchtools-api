@@ -216,19 +216,22 @@ def apply(schemas: Schemas, ops: list[Op], current: str, history: list[Version])
             if since != first_version:
                 p.since = since
                 p.doc = note(p.doc, f"Since ChurchTools {since}.")
-        for (ps, _), (_, later) in zip(params, params[1:], strict=False):
+        # Like dropped fields: the newest version that still has the parameter decides its type, doc and removal.
+        dropped_params: dict[tuple[str, str], tuple[Param, str]] = {}
+        for (ps, _), (later_ps, later) in zip(params, params[1:], strict=False):
             for key, p in ps.items():
-                if key not in known and p.location == "query":
-                    known.add(key)
-                    op.params.append(
-                        Param(
-                            name=p.name,
-                            location="query",
-                            type=portable(p.type, schemas),
-                            required=False,
-                            doc=note(p.doc, f"Removed in ChurchTools {later}; only older servers read it."),
-                            example=p.example,
-                            deprecated=True,
-                        )
-                    )
+                if key not in known and key not in later_ps and p.location == "query":
+                    dropped_params[key] = (p, later)
+        for p, removed in dropped_params.values():
+            op.params.append(
+                Param(
+                    name=p.name,
+                    location="query",
+                    type=portable(p.type, schemas),
+                    required=False,
+                    doc=note(p.doc, f"Removed in ChurchTools {removed}; only older servers read it."),
+                    example=p.example,
+                    deprecated=True,
+                )
+            )
     return problems

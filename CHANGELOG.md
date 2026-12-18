@@ -7,7 +7,13 @@ reine Fehlerkorrekturen die Patch-Version. Wie Versionen und ChurchTools-Version
 
 Jede Version hat denselben Aufbau, `codegen/changelog.py` prüft ihn:
 
-- Überschrift `## [Version] – JJJJ-MM-TT` (vor der Veröffentlichung `## [Unreleased]
+- Überschrift `## [Version] – JJJJ-MM-TT` (vor der Veröffentlichung `## [Unreleased]`).
+- Erste Zeile: `ChurchTools <Version> (Build <Nummer>) · <n> Operationen · <n> Modelle`.
+- Ein Satz, was die Version ausmacht.
+- Danach nur die Abschnitte, die etwas enthalten, in dieser Reihenfolge: `### Inkompatibel` (jeweils mit dem, was
+  beim Umstieg zu ändern ist), `### Neu`, `### Geändert`, `### Korrigiert`.
+
+## [Unreleased]
 
 ChurchTools 3.140.0 (Build 32971) · 898 Operationen · 1196 Modelle
 
@@ -34,7 +40,7 @@ Der Client berücksichtigt ältere ChurchTools-Versionen (ab 3.138.1) und kommt 
 
 - `client.server_version()` nennt Version und Build des Servers (`GET /info`, einmal abgefragt).
 - `NotSupported` (ein `NotFound`; Rust: `Error::NotSupported`, `Error::is_not_supported()`): Ein Endpunkt, den es
-  erst seit einer neueren ChurchTools-Version gibt, antwortet auf einem älteren Server mit `404`; der Fehler nennt
+  erst seit einer neueren ChurchTools-Version gibt, antwortet auf einem älteren Server mit `404` (bei einer neuen Methode auf einem bekannten Pfad mit `405`); der Fehler nennt
   die nötige und die vorhandene Version.
 - `extra_query` bei allen Methoden (Rust: Feld `extra` der Query-Structs) übergibt Query-Parameter, die der Client
   nicht kennt, etwa aus einer neueren ChurchTools-Version.

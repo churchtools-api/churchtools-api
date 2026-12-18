@@ -1043,7 +1043,7 @@ ERRORS = [
     ("401", "Unauthorized", "Kein oder ein abgelaufenes Token. Prüfe `CT_TOKEN`."),
     ("403", "Forbidden", "Angemeldet, aber ohne Berechtigung. Die Rechte der Token-Person reichen nicht."),
     ("404", "NotFound", "Das Objekt gibt es nicht, oder die Person darf es nicht sehen."),
-    ("404", "NotSupported", "Den Endpunkt gibt es erst seit einer neueren ChurchTools-Version, als der Server hat (`since`, `server_version`). Ist auch ein `NotFound`."),
+    ("404/405", "NotSupported", "Den Endpunkt gibt es erst seit einer neueren ChurchTools-Version, als der Server hat (`since`, `server_version`). Ist auch ein `NotFound`."),
     ("409", "Conflict", "Konflikt mit vorhandenen Daten, z. B. eine mögliche Dublette."),
     ("422", "UnprocessableEntity", "Die Daten sind formal falsch. Details stehen in `errors`."),
     ("5xx", "ServerError", "Fehler auf dem Server. Später erneut versuchen."),

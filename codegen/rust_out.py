@@ -459,7 +459,7 @@ def rust_method(op: Op) -> tuple[list[str], list[str]]:
     else:
         body = "None"
     method = f"Method::{op.method.capitalize()}"
-    # An older server answers 404 for an operation it does not have yet; `explain` turns that into NotSupported.
+    # An older server answers 404 (or 405 for a new method on a known path) for an operation it does not have yet; `explain` turns that into NotSupported.
     explain = f'.map_err(|e| self.client.explain(e, "{op.since}", "{op.missing_in}"))' if op.since else ""
     if op.upload is not None:
         form_expr = "form.to_query()" if form_struct else "Query::new()"

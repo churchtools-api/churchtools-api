@@ -41,7 +41,7 @@ pub enum Error {
     /// A path parameter was empty, `.` or `..`; the request was not sent.
     #[error("invalid path (empty, `.` or `..` segment): {0}")]
     InvalidPath(String),
-    /// The server answered `404` to an operation that exists only since a newer
+    /// The server answered `404` or `405` to an operation that exists only since a newer
     /// ChurchTools version than the one it runs. `api` is its answer.
     #[error("needs ChurchTools {since} or newer, the server runs {server} ({api})")]
     NotSupported {
@@ -119,7 +119,7 @@ impl Error {
 
     /// `404 Not Found`: the object does not exist or the person may not see it.
     pub fn is_not_found(&self) -> bool {
-        self.status() == Some(404)
+        self.status() == Some(404) || self.is_not_supported()
     }
 
     /// The operation exists only since a newer ChurchTools version than the

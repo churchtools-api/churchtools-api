@@ -300,7 +300,7 @@ def python_method(op: Op) -> list[str]:
     out.append(py_docstring("\n".join(doc_lines), "        ").rstrip("\n"))
     out += warn_lines
     q = "_query([" + ", ".join(query_items) + "], extra_query)"
-    # An older server answers 404 for an operation it does not have yet; `since` turns that into NotSupported.
+    # An older server answers 404 (or 405 for a new method on a known path) for an operation it does not have yet; `since` turns that into NotSupported.
     since = f", since=({op.since!r}, {op.missing_in!r})" if op.since else ""
     upload_kw = ""
     if upload_expr:
