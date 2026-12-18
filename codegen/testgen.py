@@ -2,6 +2,8 @@
 
 * `python/tests/live/operations.json`: catalog of all operations with the
   information the live tests need to call them through the generated Python API.
+* `python/tests/newer_fields.json`: per model the fields that only newer
+  ChurchTools versions send; the replay test also decodes every recording without them.
 * `core/tests/recorded.rs`: one offline test per operation that decodes the
   response recorded by the live tests (`fixtures/recorded/<operationId>.json`)
   into the generated Rust type.
@@ -113,8 +115,12 @@ def rust_recorded_tests(ops: list[g.Op], header: str) -> str:
     return "\n".join(lines)
 
 
-def write(spec: dict, ops: list[g.Op], header: str) -> None:
+def write(spec: dict, schemas: g.Schemas, ops: list[g.Op], header: str) -> None:
     live = g.ROOT / "python" / "tests" / "live"
     live.mkdir(parents=True, exist_ok=True)
+    newer = {name: sorted(f.json_name for f in model.fields if f.since) for name, model in sorted(schemas.models.items())}
+    (g.ROOT / "python" / "tests" / "newer_fields.json").write_text(
+        json.dumps({name: fields for name, fields in newer.items() if fields}, indent=1) + "\n"
+    )
     (live / "operations.json").write_text(json.dumps(catalog(spec, ops), indent=1, ensure_ascii=False) + "\n")
     (g.ROOT / "core" / "tests" / "recorded.rs").write_text(rust_recorded_tests(ops, header))

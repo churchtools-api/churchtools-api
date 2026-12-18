@@ -7,6 +7,7 @@ import re
 from dataclasses import dataclass
 from pathlib import Path
 
+from compat import MODEL_ALIASES
 from naming import (
     pascal,
     rust_ident,
@@ -228,6 +229,9 @@ def write_rust_models(schemas: Schemas, header: str, out: Path) -> None:
         lines.append("    #[serde(flatten)]")
         lines.append("    pub extra: serde_json::Map<String, serde_json::Value>,")
         lines.append("}\n")
+    for old, new in sorted(MODEL_ALIASES.items()):
+        if old not in schemas.models:
+            lines.append(f'#[deprecated = "renamed to `{new}`"]\npub type {old} = {new};\n')
     out.write_text("\n".join(lines))
 
 
@@ -356,7 +360,7 @@ def rust_method(op: Op) -> tuple[list[str], list[str]]:
         struct_lines.append(f"/// Query parameters for `{op.method.upper()} {op.path}`.")
         struct_lines.append("#[derive(Debug, Clone, Default)]")
         struct_lines.append(f"pub struct {query_struct} {{")
-        qtaken: set[str] = set()
+        qtaken: set[str] = {"extra"}
         idents = []
         for p in query_params:
             ident = unique(rust_ident(p.name), qtaken)
@@ -365,12 +369,15 @@ def rust_method(op: Op) -> tuple[list[str], list[str]]:
             if p.deprecated:
                 struct_lines.append(f"    #[deprecated = {json.dumps(deprecation_hint(p.doc) or 'deprecated in the ChurchTools API')}]")
             struct_lines.append(f"    pub {ident}: Option<{rust_param_type(p.type)}>,")
+        struct_lines.append("    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.")
+        struct_lines.append("    pub extra: Query,")
         struct_lines.append("}\n")
         struct_lines.append(f"impl {query_struct} {{")
         struct_lines.append("    pub(crate) fn to_query(&self) -> Query {")
         struct_lines.append("        let mut q = Query::new();")
         for ident, p in idents:
             struct_lines.append(f'        self.{ident}.push_query("{p.name}", &mut q);')
+        struct_lines.append("        q.extend(self.extra.iter().cloned());")
         struct_lines.append("        q")
         struct_lines.append("    }")
         struct_lines.append("}\n")
@@ -452,12 +459,14 @@ def rust_method(op: Op) -> tuple[list[str], list[str]]:
     else:
         body = "None"
     method = f"Method::{op.method.capitalize()}"
+    # An older server answers 404 (or 405 for a new method on a known path) for an operation it does not have yet; `explain` turns that into NotSupported.
+    explain = f'.map_err(|e| self.client.explain(e, "{op.since}", "{op.missing_in}"))' if op.since else ""
     if op.upload is not None:
         form_expr = "form.to_query()" if form_struct else "Query::new()"
         lines.append(f"        let form: Query = {form_expr};")
         files = "files" if op.upload[2] else "std::slice::from_ref(file)"
         lines.append(
-            f'        let bytes = self.client.request_multipart({method}, &path, &query, &form, "{op.upload[0]}", {files})?;'
+            f'        let bytes = self.client.request_multipart({method}, &path, &query, &form, "{op.upload[0]}", {files}){explain}?;'
         )
         if op.result == "data":
             lines.append("        crate::decode_data(&bytes)")
@@ -470,7 +479,7 @@ def rust_method(op: Op) -> tuple[list[str], list[str]]:
         lines.append("    }\n")
         return lines, struct_lines
     if op.paginated:
-        lines.append("        self.client.collect_pages(&path, query)")
+        lines.append(f"        self.client.collect_pages(&path, query){explain}")
         lines.append("    }\n")
         item = rust_type(op.result_type.inner[0], prefix="models::")
         iter_args = [a for a in args if not a.startswith("body:")]
@@ -483,14 +492,15 @@ def rust_method(op: Op) -> tuple[list[str], list[str]]:
             lines.append(f"    #[deprecated = {json.dumps(deprecation_message(op))}]")
         lines.append(f"    pub fn {op.name}_iter({', '.join(iter_args)}) -> Items<{item}> {{")
         lines.append(f"        let path = {path};")
-        lines.append(f"        self.client.items(&path, {'query.to_query()' if query_struct else 'Query::new()'})")
+        since = f'.since("{op.since}", "{op.missing_in}")' if op.since else ""
+        lines.append(f"        self.client.items(&path, {'query.to_query()' if query_struct else 'Query::new()'}){since}")
     elif op.result == "data":
-        lines.append(f"        self.client.request_data({method}, &path, &query, {body})")
+        lines.append(f"        self.client.request_data({method}, &path, &query, {body}){explain}")
     elif op.result == "json":
-        lines.append(f"        self.client.request_json({method}, &path, &query, {body})")
+        lines.append(f"        self.client.request_json({method}, &path, &query, {body}){explain}")
     elif op.result == "bytes":
-        lines.append(f"        self.client.request({method}, &path, &query, {body})")
+        lines.append(f"        self.client.request({method}, &path, &query, {body}){explain}")
     else:
-        lines.append(f"        self.client.request({method}, &path, &query, {body}).map(|_| ())")
+        lines.append(f"        self.client.request({method}, &path, &query, {body}){explain}.map(|_| ())")
     lines.append("    }\n")
     return lines, struct_lines

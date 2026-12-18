@@ -453,7 +453,8 @@ Beim Ändern macht es einen Unterschied, ob ein Feld fehlt oder leer ist:
   `Option<Option<T>>`; `Some(None)` schickt `null`.
 
 Felder, die der Client nicht kennt (z. B. eigene DB-Felder), übergibst du in Python mit `extra_body`, in Rust
-über das Feld `extra`.
+über das Feld `extra`. Für Query-Parameter, die der Client nicht kennt, gibt es entsprechend `extra_query` und das
+Feld `extra` der Query-Structs.
 """,
             python="""\
 # nur die Stadt ändern, alles andere bleibt
@@ -577,9 +578,18 @@ Der Client ist aus der API-Beschreibung einer bestimmten ChurchTools-Version erz
 `API_VERSION` (z. B. `3.138.1`). Gegen andere Versionen funktioniert er, soweit die API gleich ist:
 
 - **Neue Felder** einer neueren Version gehen nicht verloren: Sie landen in `model_extra` bzw. `extra`.
-- **Neue Werte** in Feldern mit fester Auswahl führen nicht zu Fehlern, Antworten erlauben jeden `str`.
-- **Fehlende Endpunkte** einer älteren Version antworten mit `404`.
+- **Neue Werte** in Feldern mit fester Auswahl führen nicht zu Fehlern: Antworten und Argumente erlauben neben den
+  bekannten Werten jeden `str`.
+- **Neue Argumente** einer neueren Version lassen sich mit `extra_query` und `extra_body` übergeben (in Rust über
+  `extra`), neue Endpunkte mit `client.request(...)`.
+- **Was eine ältere Version noch nicht hat**, ist in der Referenz mit „Since ChurchTools …“ gekennzeichnet. Solche
+  Felder sind optional und bei einem älteren Server leer. Ein solcher Endpunkt löst dort `NotSupported` aus (ein
+  `NotFound`, in Rust `Error::NotSupported`) und nennt die nötige und die vorhandene Version.
+- **Was eine neuere Version gestrichen hat**, bleibt als veraltet markiert erhalten, solange es ältere Server
+  verwenden.
 - **Geänderte Pflichtfelder** können ein `DecodeError` auslösen. Dann hilft eine neuere Version des Clients.
+
+`client.server_version()` nennt Version und Build des Servers.
 
 Die eigene Version (`__version__`, in Rust die Crate-Version) folgt SemVer. Was sich ändert, steht im
 `CHANGELOG.md`. Neue ChurchTools-Versionen bringen meist eine neue Minor-Version.
@@ -1033,6 +1043,7 @@ ERRORS = [
     ("401", "Unauthorized", "Kein oder ein abgelaufenes Token. Prüfe `CT_TOKEN`."),
     ("403", "Forbidden", "Angemeldet, aber ohne Berechtigung. Die Rechte der Token-Person reichen nicht."),
     ("404", "NotFound", "Das Objekt gibt es nicht, oder die Person darf es nicht sehen."),
+    ("404/405", "NotSupported", "Den Endpunkt gibt es erst seit einer neueren ChurchTools-Version, als der Server hat (`since`, `server_version`). Ist auch ein `NotFound`."),
     ("409", "Conflict", "Konflikt mit vorhandenen Daten, z. B. eine mögliche Dublette."),
     ("422", "UnprocessableEntity", "Die Daten sind formal falsch. Details stehen in `errors`."),
     ("5xx", "ServerError", "Fehler auf dem Server. Später erneut versuchen."),

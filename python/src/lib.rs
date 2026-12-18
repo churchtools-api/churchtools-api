@@ -12,6 +12,9 @@ mod _core {
     use pyo3::prelude::*;
     use pyo3::types::PyBytes;
 
+    /// The ChurchTools version that introduced an operation and the newest version known not to have it.
+    type Since = (String, String);
+
     /// Converts a core error into the matching exception from `churchtools_api._errors`.
     fn to_py_err(py: Python<'_>, err: Error) -> PyErr {
         let result = (|| -> PyResult<PyErr> {
@@ -34,6 +37,10 @@ mod _core {
                 // A connect timeout is both; it counts as ConnectError (the host is unreachable).
                 Error::Transport(e) if e.is_connect() => errors.call_method1("ConnectError", (err.to_string(),))?,
                 Error::Transport(e) if e.is_timeout() => errors.call_method1("Timeout", (err.to_string(),))?,
+                Error::NotSupported { since, server, api } => errors.call_method1(
+                    "NotSupported",
+                    (api.status, PyBytes::new(py, &api.body), since.clone(), server.version.clone(), server.build.clone()),
+                )?,
                 Error::ResponseTooLarge { limit } => {
                     errors.call_method1("ResponseTooLarge", (err.to_string(), *limit))?
                 }
@@ -44,6 +51,15 @@ mod _core {
             Ok(PyErr::from_value(exc))
         })();
         result.unwrap_or_else(|e| e)
+    }
+
+    /// `Client::explain` for operations that are newer than the oldest supported ChurchTools version.
+    /// `since` is the version that introduced the operation and the newest version known not to have it.
+    fn explain(client: &churchtools_api::Client, err: Error, since: Option<&Since>) -> Error {
+        match since {
+            Some((since, missing_in)) => client.explain(err, since, missing_in),
+            None => err,
+        }
     }
 
     fn parse_method(method: &str) -> PyResult<Method> {
@@ -116,8 +132,15 @@ mod _core {
             self.inner.api_url()
         }
 
-        /// Sends a request; returns the raw body or raises an `ApiError`.
-        #[pyo3(signature = (method, path, query, body=None))]
+        /// Version and build of ChurchTools on the server (`GET /info`, asked once).
+        fn server_version(&self, py: Python<'_>) -> PyResult<(String, Option<String>)> {
+            py.detach(|| self.inner.server_version()).map(|v| (v.version, v.build)).map_err(|e| to_py_err(py, e))
+        }
+
+        /// Sends a request; returns the raw body or raises an `ApiError`. `since` is the
+        /// ChurchTools version that introduced the operation, if it is newer than the
+        /// oldest supported one: a 404 or 405 from an older server then raises `NotSupported`.
+        #[pyo3(signature = (method, path, query, body=None, since=None))]
         fn request<'py>(
             &self,
             py: Python<'py>,
@@ -125,11 +148,15 @@ mod _core {
             path: &str,
             query: Vec<(String, String)>,
             body: Option<&str>,
+            since: Option<Since>,
         ) -> PyResult<Bound<'py, PyBytes>> {
             let method = parse_method(method)?;
             // The body is JSON from `json.dumps`; it is sent without parsing it again.
-            let result =
-                py.detach(|| self.inner.request_json_bytes(method, path, &query, body.map(str::as_bytes)));
+            let result = py.detach(|| {
+                self.inner
+                    .request_json_bytes(method, path, &query, body.map(str::as_bytes))
+                    .map_err(|e| explain(&self.inner, e, since.as_ref()))
+            });
             match result {
                 Ok(bytes) => Ok(PyBytes::new(py, &bytes)),
                 Err(e) => Err(to_py_err(py, e)),
@@ -138,6 +165,7 @@ mod _core {
 
         /// Sends a multipart upload; `files` are `(filename, content, content_type)`.
         #[allow(clippy::too_many_arguments)]
+        #[pyo3(signature = (method, path, query, form, file_field, files, since=None))]
         fn request_multipart<'py>(
             &self,
             py: Python<'py>,
@@ -147,6 +175,7 @@ mod _core {
             form: Vec<(String, String)>,
             file_field: &str,
             files: Vec<(String, Bound<'py, PyBytes>, String)>,
+            since: Option<Since>,
         ) -> PyResult<Bound<'py, PyBytes>> {
             let method = parse_method(method)?;
             // One copy out of the Python object (needed to release the GIL), none per retry.
@@ -154,8 +183,11 @@ mod _core {
                 .into_iter()
                 .map(|(name, content, content_type)| Upload::new(name, content.as_bytes(), content_type))
                 .collect();
-            let result =
-                py.detach(|| self.inner.request_multipart(method, path, &query, &form, file_field, &files));
+            let result = py.detach(|| {
+                self.inner
+                    .request_multipart(method, path, &query, &form, file_field, &files)
+                    .map_err(|e| explain(&self.inner, e, since.as_ref()))
+            });
             match result {
                 Ok(bytes) => Ok(PyBytes::new(py, &bytes)),
                 Err(e) => Err(to_py_err(py, e)),
@@ -165,10 +197,12 @@ mod _core {
         /// Iterates over the raw bodies of all pages of a paginated GET endpoint.
         /// With `prefetch`, the next page is requested in a background thread
         /// (from the second page on) while Python works on the current one.
-        #[pyo3(signature = (path, query, prefetch=true))]
-        fn pages(&self, path: &str, query: Vec<(String, String)>, prefetch: bool) -> Pages {
+        #[pyo3(signature = (path, query, prefetch=true, since=None))]
+        fn pages(&self, path: &str, query: Vec<(String, String)>, prefetch: bool, since: Option<Since>) -> Pages {
             Pages {
                 inner: self.inner.pages(path, query).prefetch(prefetch),
+                client: self.inner.clone(),
+                since,
             }
         }
     }
@@ -176,6 +210,8 @@ mod _core {
     #[pyclass(module = "churchtools_api._core")]
     struct Pages {
         inner: churchtools_api::Pages,
+        client: churchtools_api::Client,
+        since: Option<Since>,
     }
 
     #[pymethods]
@@ -185,8 +221,8 @@ mod _core {
         }
 
         fn __next__<'py>(&mut self, py: Python<'py>) -> PyResult<Option<Bound<'py, PyBytes>>> {
-            let inner = &mut self.inner;
-            match py.detach(|| inner.next()) {
+            let (inner, client, since) = (&mut self.inner, &self.client, self.since.as_ref());
+            match py.detach(|| inner.next().map(|page| page.map_err(|e| explain(client, e, since)))) {
                 None => Ok(None),
                 Some(Ok(bytes)) => Ok(Some(PyBytes::new(py, &bytes))),
                 Some(Err(e)) => Err(to_py_err(py, e)),

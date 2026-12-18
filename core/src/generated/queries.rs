@@ -13,12 +13,15 @@ use crate::query::ToQuery;
 pub struct GetAddressesSearchQuery {
     /// Search term to look up addresses by (e.g. street, city, person name).
     pub query: Option<String>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl GetAddressesSearchQuery {
     pub(crate) fn to_query(&self) -> Query {
         let mut q = Query::new();
         self.query.push_query("query", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -29,12 +32,15 @@ pub struct DeleteAgendatemplatesAgendaIdQuery {
     /// Deprecated. Accepted but ignored. Both `false` and `true` execute deletion; this parameter does not provide a dry run.
     #[deprecated = "deprecated in the ChurchTools API"]
     pub dry_run: Option<bool>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl DeleteAgendatemplatesAgendaIdQuery {
     pub(crate) fn to_query(&self) -> Query {
         let mut q = Query::new();
         self.dry_run.push_query("dryRun", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -45,12 +51,15 @@ pub struct PostAgendatemplatesAgendaIdExportQuery {
     /// Target presenter format. The generated archive is returned through a download URL in the JSON response.
     /// Allowed values: `PRO_PRESENTER_6`, `PRO_PRESENTER_7`, `SONG_BEAMER`.
     pub format: Option<String>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl PostAgendatemplatesAgendaIdExportQuery {
     pub(crate) fn to_query(&self) -> Query {
         let mut q = Query::new();
         self.format.push_query("format", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -65,6 +74,8 @@ pub struct PostAgendatemplatesAgendaIdItemsQuery {
     /// Deprecated. Accepted and validated as an integer, but not applied by the item service. Use `before_id` or `after_id` to position an item.
     #[deprecated = "Use `before_id` or `after_id` to position an item."]
     pub sort_key: Option<i64>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl PostAgendatemplatesAgendaIdItemsQuery {
@@ -73,6 +84,7 @@ impl PostAgendatemplatesAgendaIdItemsQuery {
         self.before_id.push_query("before_id", &mut q);
         self.after_id.push_query("after_id", &mut q);
         self.sort_key.push_query("sortKey", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -84,6 +96,8 @@ pub struct PatchAgendatemplatesAgendaIdItemsItemIdQuery {
     pub before_id: Option<i64>,
     /// Place the item after this existing item in the same agenda. Use at most one of `before_id` and `after_id`. These are item IDs, not zero-based positions.
     pub after_id: Option<i64>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl PatchAgendatemplatesAgendaIdItemsItemIdQuery {
@@ -91,6 +105,7 @@ impl PatchAgendatemplatesAgendaIdItemsItemIdQuery {
         let mut q = Query::new();
         self.before_id.push_query("before_id", &mut q);
         self.after_id.push_query("after_id", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -105,6 +120,8 @@ pub struct PutAgendatemplatesAgendaIdItemsItemIdQuery {
     /// Deprecated. Accepted and validated as an integer, but not applied by the item service. Use `before_id` or `after_id` to position an item.
     #[deprecated = "Use `before_id` or `after_id` to position an item."]
     pub sort_key: Option<i64>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl PutAgendatemplatesAgendaIdItemsItemIdQuery {
@@ -113,6 +130,7 @@ impl PutAgendatemplatesAgendaIdItemsItemIdQuery {
         self.before_id.push_query("before_id", &mut q);
         self.after_id.push_query("after_id", &mut q);
         self.sort_key.push_query("sortKey", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -123,12 +141,15 @@ pub struct GetBookingsIdQuery {
     /// Optional enrichments. conflicts adds overlapping bookings; involvedPersonsDomainObjects adds person references to the booking base.
     /// Allowed values: `conflicts`, `involvedPersonsDomainObjects`.
     pub include: Option<Vec<String>>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl GetBookingsIdQuery {
     pub(crate) fn to_query(&self) -> Query {
         let mut q = Query::new();
         self.include.push_query("include[]", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -152,6 +173,8 @@ pub struct GetBookingsQuery {
     pub from: Option<chrono::NaiveDate>,
     /// Last included local date, on or after `from`.
     pub to: Option<chrono::NaiveDate>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl GetBookingsQuery {
@@ -164,6 +187,7 @@ impl GetBookingsQuery {
         self.status_ids.push_query("status_ids[]", &mut q);
         self.from.push_query("from", &mut q);
         self.to.push_query("to", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -173,12 +197,15 @@ impl GetBookingsQuery {
 pub struct GetCalendarsCalendarIdMeetingrequestpersonsQuery {
     /// Include persons already invited to this appointment
     pub appointment_id: Option<i64>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl GetCalendarsCalendarIdMeetingrequestpersonsQuery {
     pub(crate) fn to_query(&self) -> Query {
         let mut q = Query::new();
         self.appointment_id.push_query("appointmentId", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -189,12 +216,15 @@ pub struct GetCalendarsCalendarIdAppointmentsAppointmentIdQuery {
     /// Additional series data: event, group, bookings and titleSuffix enrich calculatedDates; tags enriches additionalInfos.
     /// Allowed values: `bookings`, `event`, `group`, `meetingRequests`, `tags`, `titleSuffix`.
     pub include: Option<Vec<String>>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl GetCalendarsCalendarIdAppointmentsAppointmentIdQuery {
     pub(crate) fn to_query(&self) -> Query {
         let mut q = Query::new();
         self.include.push_query("include[]", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -205,12 +235,15 @@ pub struct GetCalendarsAppointmentsAppointmentIdStartDateQuery {
     /// Additional data for this occurrence. Meeting requests belong to the whole appointment/series.
     /// Allowed values: `bookings`, `event`, `group`, `meetingRequests`, `tags`, `titleSuffix`.
     pub include: Option<Vec<String>>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl GetCalendarsAppointmentsAppointmentIdStartDateQuery {
     pub(crate) fn to_query(&self) -> Query {
         let mut q = Query::new();
         self.include.push_query("include[]", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -221,12 +254,15 @@ pub struct GetCalendarsCalendarIdAppointmentsAppointmentIdStartDateQuery {
     /// Additional data for this occurrence. Meeting requests belong to the whole appointment/series.
     /// Allowed values: `bookings`, `event`, `group`, `meetingRequests`, `tags`, `titleSuffix`.
     pub include: Option<Vec<String>>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl GetCalendarsCalendarIdAppointmentsAppointmentIdStartDateQuery {
     pub(crate) fn to_query(&self) -> Query {
         let mut q = Query::new();
         self.include.push_query("include[]", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -245,6 +281,8 @@ pub struct GetCalendarsAppointmentsQuery {
     /// Additional data requested for each calculated occurrence.
     /// Allowed values: `bookings`, `event`, `group`, `meetingRequests`, `tags`, `titleSuffix`.
     pub include: Option<Vec<String>>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl GetCalendarsAppointmentsQuery {
@@ -255,6 +293,7 @@ impl GetCalendarsAppointmentsQuery {
         self.to.push_query("to", &mut q);
         self.query.push_query("query", &mut q);
         self.include.push_query("include[]", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -271,6 +310,8 @@ pub struct GetCalendarsCalendarIdAppointmentsQuery {
     /// Additional data requested for each calculated occurrence.
     /// Allowed values: `bookings`, `event`, `group`, `meetingRequests`, `tags`, `titleSuffix`.
     pub include: Option<Vec<String>>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl GetCalendarsCalendarIdAppointmentsQuery {
@@ -280,6 +321,7 @@ impl GetCalendarsCalendarIdAppointmentsQuery {
         self.to.push_query("to", &mut q);
         self.query.push_query("query", &mut q);
         self.include.push_query("include[]", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -289,12 +331,15 @@ impl GetCalendarsCalendarIdAppointmentsQuery {
 pub struct GetCalendarsCalendarIdMeetingrequestCandidatesQuery {
     /// Include persons already invited to this appointment
     pub appointment_id: Option<i64>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl GetCalendarsCalendarIdMeetingrequestCandidatesQuery {
     pub(crate) fn to_query(&self) -> Query {
         let mut q = Query::new();
         self.appointment_id.push_query("appointmentId", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -306,6 +351,8 @@ pub struct GetCcliSongsQuery {
     pub query: Option<String>,
     /// Results per page.
     pub limit: Option<i64>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl GetCcliSongsQuery {
@@ -313,6 +360,7 @@ impl GetCcliSongsQuery {
         let mut q = Query::new();
         self.query.push_query("query", &mut q);
         self.limit.push_query("limit", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -322,12 +370,15 @@ impl GetCcliSongsQuery {
 pub struct DeleteChatGuidQuery {
     /// Synchronization token for central chat service callbacks.
     pub nonce: Option<String>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl DeleteChatGuidQuery {
     pub(crate) fn to_query(&self) -> Query {
         let mut q = Query::new();
         self.nonce.push_query("nonce", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -337,12 +388,15 @@ impl DeleteChatGuidQuery {
 pub struct GetChatQuery {
     /// Synchronization token for central chat service callbacks.
     pub nonce: Option<String>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl GetChatQuery {
     pub(crate) fn to_query(&self) -> Query {
         let mut q = Query::new();
         self.nonce.push_query("nonce", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -352,12 +406,15 @@ impl GetChatQuery {
 pub struct PostCheckinPersonsQuery {
     /// Omits the otherwise mandatory privacy policy agreement fields. Only effective when `privacy_policy_fields_mandatory_api` is disabled in the ChurchTools configuration. Clients must verify that configuration before using this parameter and must not use it as a fallback for missing agreement information.
     pub without_privacy_policy_agreement: Option<bool>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl PostCheckinPersonsQuery {
     pub(crate) fn to_query(&self) -> Query {
         let mut q = Query::new();
         self.without_privacy_policy_agreement.push_query("without_privacy_policy_agreement", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -369,6 +426,8 @@ pub struct GetChurchqueryMetadataQuery {
     pub entity_to_search_for: Option<String>,
     /// Excludes db-field intern codes from metadata field lists (e.g. `multiselect`).
     pub exclude_field_types: Option<Vec<String>>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl GetChurchqueryMetadataQuery {
@@ -376,6 +435,7 @@ impl GetChurchqueryMetadataQuery {
         let mut q = Query::new();
         self.entity_to_search_for.push_query("entity_to_search_for", &mut q);
         self.exclude_field_types.push_query("exclude_field_types[]", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -385,12 +445,15 @@ impl GetChurchqueryMetadataQuery {
 pub struct PostChurchqueryDebugExportQuery {
     /// type of export
     pub r#type: Option<String>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl PostChurchqueryDebugExportQuery {
     pub(crate) fn to_query(&self) -> Query {
         let mut q = Query::new();
         self.r#type.push_query("type", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -400,12 +463,15 @@ impl PostChurchqueryDebugExportQuery {
 pub struct GetConfigQuery {
     /// If `true` the response will contain the extended config.
     pub extended: Option<bool>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl GetConfigQuery {
     pub(crate) fn to_query(&self) -> Query {
         let mut q = Query::new();
         self.extended.push_query("extended", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -415,12 +481,15 @@ impl GetConfigQuery {
 pub struct DeleteContactlabelsIdQuery {
     /// If set to true, the deletion is simulated but nothing will be deleted.
     pub dry_run: Option<bool>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl DeleteContactlabelsIdQuery {
     pub(crate) fn to_query(&self) -> Query {
         let mut q = Query::new();
         self.dry_run.push_query("dry_run", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -434,6 +503,8 @@ pub struct GetDbfieldsQuery {
     /// Expand selection choices for each field.
     /// Allowed values: `options`.
     pub include: Option<Vec<String>>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl GetDbfieldsQuery {
@@ -441,6 +512,7 @@ impl GetDbfieldsQuery {
         let mut q = Query::new();
         self.categories.push_query("categories[]", &mut q);
         self.include.push_query("include[]", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -450,12 +522,15 @@ impl GetDbfieldsQuery {
 pub struct DeleteDbfieldsFieldIdOptionsOptionIdQuery {
     /// If true, the deletion is only simulated and the option is not deleted. The response describes whether the option can be deleted.
     pub dry_run: Option<bool>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl DeleteDbfieldsFieldIdOptionsOptionIdQuery {
     pub(crate) fn to_query(&self) -> Query {
         let mut q = Query::new();
         self.dry_run.push_query("dryRun", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -468,6 +543,8 @@ pub struct GetDomainobjectsQuery {
     pub domain_types: Option<Vec<String>>,
     /// For `person`, `group`, `song`, `event`, `group_membership`, and `appointment`, use a numeric database ID encoded as a string. `group_membership` uses the membership row ID, and `wiki_page` uses the page GUID. For `appointment_occurrence`, use `-`, for example `23-2026-09-14`.
     pub domain_identifiers: Option<Vec<String>>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl GetDomainobjectsQuery {
@@ -475,6 +552,7 @@ impl GetDomainobjectsQuery {
         let mut q = Query::new();
         self.domain_types.push_query("domain_types[]", &mut q);
         self.domain_identifiers.push_query("domain_identifiers[]", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -484,12 +562,15 @@ impl GetDomainobjectsQuery {
 pub struct GetDonationReceiptAccessTokenPdfQuery {
     /// Use an attachment disposition instead of the inline browser viewer.
     pub download: Option<bool>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl GetDonationReceiptAccessTokenPdfQuery {
     pub(crate) fn to_query(&self) -> Query {
         let mut q = Query::new();
         self.download.push_query("download", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -499,12 +580,15 @@ impl GetDonationReceiptAccessTokenPdfQuery {
 pub struct PostEventsIcalQuery {
     /// ID of person
     pub person_id: Option<i64>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl PostEventsIcalQuery {
     pub(crate) fn to_query(&self) -> Query {
         let mut q = Query::new();
         self.person_id.push_query("personId", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -516,6 +600,8 @@ pub struct DeleteEventsIdQuery {
     pub dry_run: Option<bool>,
     /// Request event-deletion notifications before the deletion check, including during `dryRun`.
     pub send_mail: Option<bool>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl DeleteEventsIdQuery {
@@ -523,6 +609,7 @@ impl DeleteEventsIdQuery {
         let mut q = Query::new();
         self.dry_run.push_query("dryRun", &mut q);
         self.send_mail.push_query("sendMail", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -532,12 +619,15 @@ impl DeleteEventsIdQuery {
 pub struct GetEventsIcalQuery {
     /// ID of person
     pub person_id: Option<i64>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl GetEventsIcalQuery {
     pub(crate) fn to_query(&self) -> Query {
         let mut q = Query::new();
         self.person_id.push_query("personId", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -558,6 +648,8 @@ pub struct GetEventsQuery {
     pub canceled: Option<bool>,
     /// Comma-separated Fractal includes. event_services includes visible assignments; eventServices is its legacy spelling. The response key follows the selected spelling. Other Fractal syntax is accepted, so this is not a closed enum.
     pub include: Option<String>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl GetEventsQuery {
@@ -569,6 +661,7 @@ impl GetEventsQuery {
         self.limit.push_query("limit", &mut q);
         self.canceled.push_query("canceled", &mut q);
         self.include.push_query("include", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -579,12 +672,15 @@ pub struct PostEventsIdAgendaExportQuery {
     /// Target presenter format. The generated archive is returned through a download URL in the JSON response.
     /// Allowed values: `PRO_PRESENTER_6`, `PRO_PRESENTER_7`, `SONG_BEAMER`.
     pub format: Option<String>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl PostEventsIdAgendaExportQuery {
     pub(crate) fn to_query(&self) -> Query {
         let mut q = Query::new();
         self.format.push_query("format", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -594,12 +690,15 @@ impl PostEventsIdAgendaExportQuery {
 pub struct PostEventsIdAgendaIntegrateQuery {
     /// Source event ID. Its agenda is shared with the target event in the path; the two event IDs must differ.
     pub event_id: Option<i64>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl PostEventsIdAgendaIntegrateQuery {
     pub(crate) fn to_query(&self) -> Query {
         let mut q = Query::new();
         self.event_id.push_query("event_id", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -611,6 +710,8 @@ pub struct PutEventsIdAgendaQuery {
     pub template_id: Option<i64>,
     /// Event whose agenda should be copied. Must differ from the target event ID. Replaces target items with copies and supplies fallback metadata values. Mutually exclusive with `template_id` and the items body field.
     pub event_id: Option<i64>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl PutEventsIdAgendaQuery {
@@ -618,6 +719,7 @@ impl PutEventsIdAgendaQuery {
         let mut q = Query::new();
         self.template_id.push_query("template_id", &mut q);
         self.event_id.push_query("event_id", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -632,6 +734,8 @@ pub struct PostEventsIdAgendaItemsQuery {
     /// Deprecated. Accepted and validated as an integer, but not applied by the item service. Use `before_id` or `after_id` to position an item.
     #[deprecated = "Use `before_id` or `after_id` to position an item."]
     pub sort_key: Option<i64>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl PostEventsIdAgendaItemsQuery {
@@ -640,6 +744,7 @@ impl PostEventsIdAgendaItemsQuery {
         self.before_id.push_query("before_id", &mut q);
         self.after_id.push_query("after_id", &mut q);
         self.sort_key.push_query("sortKey", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -651,6 +756,8 @@ pub struct PatchEventsEventIdAgendaItemsItemIdQuery {
     pub before_id: Option<i64>,
     /// Place the item after this existing item in the same agenda. Use at most one of `before_id` and `after_id`. These are item IDs, not zero-based positions.
     pub after_id: Option<i64>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl PatchEventsEventIdAgendaItemsItemIdQuery {
@@ -658,6 +765,7 @@ impl PatchEventsEventIdAgendaItemsItemIdQuery {
         let mut q = Query::new();
         self.before_id.push_query("before_id", &mut q);
         self.after_id.push_query("after_id", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -672,6 +780,8 @@ pub struct PutEventsIdAgendaItemsIdQuery {
     /// Deprecated. Accepted and validated as an integer, but not applied by the item service. Use `before_id` or `after_id` to position an item.
     #[deprecated = "Use `before_id` or `after_id` to position an item."]
     pub sort_key: Option<i64>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl PutEventsIdAgendaItemsIdQuery {
@@ -680,6 +790,7 @@ impl PutEventsIdAgendaItemsIdQuery {
         self.before_id.push_query("before_id", &mut q);
         self.after_id.push_query("after_id", &mut q);
         self.sort_key.push_query("sortKey", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -690,12 +801,15 @@ pub struct PostEventsFactsExportQuery {
     /// Download format.
     /// Allowed values: `csv`, `xlsx`.
     pub format: Option<String>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl PostEventsFactsExportQuery {
     pub(crate) fn to_query(&self) -> Query {
         let mut q = Query::new();
         self.format.push_query("format", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -713,6 +827,8 @@ pub struct GetEventsFactsQuery {
     pub fact_id: Option<Vec<i64>>,
     /// Number of results per page.
     pub limit: Option<i64>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl GetEventsFactsQuery {
@@ -723,6 +839,7 @@ impl GetEventsFactsQuery {
         self.event_id.push_query("event_id[]", &mut q);
         self.fact_id.push_query("fact_id[]", &mut q);
         self.limit.push_query("limit", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -736,6 +853,8 @@ pub struct GetExternalloginsOidcCallbackQuery {
     pub code: Option<String>,
     /// OIDC authorization error returned instead of a code.
     pub error: Option<String>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl GetExternalloginsOidcCallbackQuery {
@@ -744,6 +863,7 @@ impl GetExternalloginsOidcCallbackQuery {
         self.state.push_query("state", &mut q);
         self.code.push_query("code", &mut q);
         self.error.push_query("error", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -757,6 +877,8 @@ pub struct GetExternalloginsIdOidcCallbackQuery {
     pub code: Option<String>,
     /// OIDC authorization error returned instead of a code.
     pub error: Option<String>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl GetExternalloginsIdOidcCallbackQuery {
@@ -765,6 +887,7 @@ impl GetExternalloginsIdOidcCallbackQuery {
         self.state.push_query("state", &mut q);
         self.code.push_query("code", &mut q);
         self.error.push_query("error", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -774,12 +897,15 @@ impl GetExternalloginsIdOidcCallbackQuery {
 pub struct GetExternalloginsIdOidcStartQuery {
     /// Absolute same-origin URL within the ChurchTools base path to open after login. Invalid, external or relative targets are ignored and fall back to the installation root.
     pub redirect: Option<String>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl GetExternalloginsIdOidcStartQuery {
     pub(crate) fn to_query(&self) -> Query {
         let mut q = Query::new();
         self.redirect.push_query("redirect", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -797,6 +923,8 @@ pub struct PostExternalloginsExternalLoginIdSamlSlsQuery {
     pub sig_alg: Option<String>,
     /// Base64-encoded redirect-binding signature.
     pub signature: Option<String>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl PostExternalloginsExternalLoginIdSamlSlsQuery {
@@ -807,6 +935,7 @@ impl PostExternalloginsExternalLoginIdSamlSlsQuery {
         self.relay_state.push_query("RelayState", &mut q);
         self.sig_alg.push_query("SigAlg", &mut q);
         self.signature.push_query("Signature", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -824,6 +953,8 @@ pub struct DeleteExternalloginsExternalLoginIdSamlSlsQuery {
     pub sig_alg: Option<String>,
     /// Base64-encoded redirect-binding signature.
     pub signature: Option<String>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl DeleteExternalloginsExternalLoginIdSamlSlsQuery {
@@ -834,6 +965,7 @@ impl DeleteExternalloginsExternalLoginIdSamlSlsQuery {
         self.relay_state.push_query("RelayState", &mut q);
         self.sig_alg.push_query("SigAlg", &mut q);
         self.signature.push_query("Signature", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -843,12 +975,15 @@ impl DeleteExternalloginsExternalLoginIdSamlSlsQuery {
 pub struct GetExternalloginsExternalLoginIdSamlLoginQuery {
     /// Absolute same-origin destination after successful login.
     pub redirect: Option<String>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl GetExternalloginsExternalLoginIdSamlLoginQuery {
     pub(crate) fn to_query(&self) -> Query {
         let mut q = Query::new();
         self.redirect.push_query("redirect", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -866,6 +1001,8 @@ pub struct GetExternalloginsExternalLoginIdSamlSlsQuery {
     pub sig_alg: Option<String>,
     /// Base64-encoded redirect-binding signature.
     pub signature: Option<String>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl GetExternalloginsExternalLoginIdSamlSlsQuery {
@@ -876,6 +1013,7 @@ impl GetExternalloginsExternalLoginIdSamlSlsQuery {
         self.relay_state.push_query("RelayState", &mut q);
         self.sig_alg.push_query("SigAlg", &mut q);
         self.signature.push_query("Signature", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -893,6 +1031,8 @@ pub struct PatchExternalloginsExternalLoginIdSamlSlsQuery {
     pub sig_alg: Option<String>,
     /// Base64-encoded redirect-binding signature.
     pub signature: Option<String>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl PatchExternalloginsExternalLoginIdSamlSlsQuery {
@@ -903,6 +1043,7 @@ impl PatchExternalloginsExternalLoginIdSamlSlsQuery {
         self.relay_state.push_query("RelayState", &mut q);
         self.sig_alg.push_query("SigAlg", &mut q);
         self.signature.push_query("Signature", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -920,6 +1061,8 @@ pub struct PutExternalloginsExternalLoginIdSamlSlsQuery {
     pub sig_alg: Option<String>,
     /// Base64-encoded redirect-binding signature.
     pub signature: Option<String>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl PutExternalloginsExternalLoginIdSamlSlsQuery {
@@ -930,6 +1073,7 @@ impl PutExternalloginsExternalLoginIdSamlSlsQuery {
         self.relay_state.push_query("RelayState", &mut q);
         self.sig_alg.push_query("SigAlg", &mut q);
         self.signature.push_query("Signature", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -952,6 +1096,8 @@ pub struct GetExternalpostsQuery {
     pub include: Option<Vec<String>>,
     /// Number of results per page.
     pub limit: Option<i64>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl GetExternalpostsQuery {
@@ -964,6 +1110,7 @@ impl GetExternalpostsQuery {
         self.external_instance_guid.push_query("external_instance_guid[]", &mut q);
         self.include.push_query("include[]", &mut q);
         self.limit.push_query("limit", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -973,12 +1120,15 @@ impl GetExternalpostsQuery {
 pub struct DeleteFactsIdQuery {
     /// Inspect deletion references without deleting. Returns `409` with the deletion report, including deletable=`true` when deletion would be allowed.
     pub dry_run: Option<bool>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl DeleteFactsIdQuery {
     pub(crate) fn to_query(&self) -> Query {
         let mut q = Query::new();
         self.dry_run.push_query("dry_run", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -1009,12 +1159,15 @@ impl PostFilesDomainTypeDomainIdentifierForm {
 pub struct GetFinanceMasterdataQuery {
     /// Visible accounting period whose finance definitions are requested.
     pub accounting_period_id: Option<i64>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl GetFinanceMasterdataQuery {
     pub(crate) fn to_query(&self) -> Query {
         let mut q = Query::new();
         self.accounting_period_id.push_query("accounting_period_id", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -1024,12 +1177,15 @@ impl GetFinanceMasterdataQuery {
 pub struct DeleteFinanceAccountclassesIdQuery {
     /// If set to true, the deletion is simulated but nothing will be deleted.
     pub dry_run: Option<bool>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl DeleteFinanceAccountclassesIdQuery {
     pub(crate) fn to_query(&self) -> Query {
         let mut q = Query::new();
         self.dry_run.push_query("dry_run", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -1039,12 +1195,15 @@ impl DeleteFinanceAccountclassesIdQuery {
 pub struct DeleteFinanceAccountgroupsIdQuery {
     /// If set to true, the deletion is simulated but nothing will be deleted.
     pub dry_run: Option<bool>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl DeleteFinanceAccountgroupsIdQuery {
     pub(crate) fn to_query(&self) -> Query {
         let mut q = Query::new();
         self.dry_run.push_query("dry_run", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -1054,12 +1213,15 @@ impl DeleteFinanceAccountgroupsIdQuery {
 pub struct DeleteFinanceAccounttypesIdQuery {
     /// If set to true, the deletion is simulated but nothing will be deleted.
     pub dry_run: Option<bool>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl DeleteFinanceAccounttypesIdQuery {
     pub(crate) fn to_query(&self) -> Query {
         let mut q = Query::new();
         self.dry_run.push_query("dry_run", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -1069,12 +1231,15 @@ impl DeleteFinanceAccounttypesIdQuery {
 pub struct DeleteFinanceAccountingperiodsIdQuery {
     /// If set to true, the deletion is simulated but nothing will be deleted.
     pub dry_run: Option<bool>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl DeleteFinanceAccountingperiodsIdQuery {
     pub(crate) fn to_query(&self) -> Query {
         let mut q = Query::new();
         self.dry_run.push_query("dry_run", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -1090,6 +1255,8 @@ pub struct GetFinanceAccountingperiodsIdBillsQuery {
     /// Direction used when order_by is supplied.
     /// Allowed values: `ASC`, `DESC`.
     pub order_direction: Option<String>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl GetFinanceAccountingperiodsIdBillsQuery {
@@ -1098,6 +1265,7 @@ impl GetFinanceAccountingperiodsIdBillsQuery {
         self.limit.push_query("limit", &mut q);
         self.order_by.push_query("order_by", &mut q);
         self.order_direction.push_query("order_direction", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -1115,6 +1283,8 @@ pub struct GetFinanceAccountingperiodsIdAccountsIdMovementsQuery {
     /// Additional suggestion details.
     /// Allowed values: `bills`.
     pub include: Option<Vec<String>>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl GetFinanceAccountingperiodsIdAccountsIdMovementsQuery {
@@ -1124,6 +1294,7 @@ impl GetFinanceAccountingperiodsIdAccountsIdMovementsQuery {
         self.state.push_query("state", &mut q);
         self.query.push_query("query", &mut q);
         self.include.push_query("include[]", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -1141,6 +1312,8 @@ pub struct GetFinanceAccountingperiodsIdAccountsIdStatementsIdMovementsQuery {
     /// Additional suggestion details.
     /// Allowed values: `bills`.
     pub include: Option<Vec<String>>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl GetFinanceAccountingperiodsIdAccountsIdStatementsIdMovementsQuery {
@@ -1150,6 +1323,7 @@ impl GetFinanceAccountingperiodsIdAccountsIdStatementsIdMovementsQuery {
         self.state.push_query("state", &mut q);
         self.query.push_query("query", &mut q);
         self.include.push_query("include[]", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -1159,12 +1333,15 @@ impl GetFinanceAccountingperiodsIdAccountsIdStatementsIdMovementsQuery {
 pub struct DeleteFinanceAccountsIdQuery {
     /// If set to true, the deletion is simulated but nothing will be deleted.
     pub dry_run: Option<bool>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl DeleteFinanceAccountsIdQuery {
     pub(crate) fn to_query(&self) -> Query {
         let mut q = Query::new();
         self.dry_run.push_query("dry_run", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -1174,12 +1351,15 @@ impl DeleteFinanceAccountsIdQuery {
 pub struct GetFinanceAccountsCsvQuery {
     /// Accounting period to export.
     pub accounting_period_id: Option<i64>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl GetFinanceAccountsCsvQuery {
     pub(crate) fn to_query(&self) -> Query {
         let mut q = Query::new();
         self.accounting_period_id.push_query("accounting_period_id", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -1196,6 +1376,8 @@ pub struct GetFinanceAccountsExportQuery {
     /// Allowed values: `csv`, `xlsx`.
     #[deprecated = "deprecated in the ChurchTools API"]
     pub r#type: Option<String>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl GetFinanceAccountsExportQuery {
@@ -1204,6 +1386,7 @@ impl GetFinanceAccountsExportQuery {
         self.accounting_period_id.push_query("accounting_period_id", &mut q);
         self.format.push_query("format", &mut q);
         self.r#type.push_query("type", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -1215,6 +1398,8 @@ pub struct GetFinanceAccountsQuery {
     pub accounting_period_id: Option<serde_json::Value>,
     /// Calculate current balances and budgets from the previous period. If omitted or `false`, these calculations are skipped; returned zero or null values do not indicate calculated balances. Stored account budgets and other master-data fields are still returned.
     pub calculate_balance: Option<bool>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl GetFinanceAccountsQuery {
@@ -1222,6 +1407,7 @@ impl GetFinanceAccountsQuery {
         let mut q = Query::new();
         self.accounting_period_id.push_query("accounting_period_id", &mut q);
         self.calculate_balance.push_query("calculate_balance", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -1231,12 +1417,15 @@ impl GetFinanceAccountsQuery {
 pub struct DeleteFinanceBillsIdQuery {
     /// If set to true, the deletion is simulated but nothing will be deleted.
     pub dry_run: Option<bool>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl DeleteFinanceBillsIdQuery {
     pub(crate) fn to_query(&self) -> Query {
         let mut q = Query::new();
         self.dry_run.push_query("dry_run", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -1246,12 +1435,15 @@ impl DeleteFinanceBillsIdQuery {
 pub struct DeleteFinanceCashdiscountsIdQuery {
     /// If set to true, the deletion is simulated but nothing will be deleted.
     pub dry_run: Option<bool>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl DeleteFinanceCashdiscountsIdQuery {
     pub(crate) fn to_query(&self) -> Query {
         let mut q = Query::new();
         self.dry_run.push_query("dry_run", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -1261,12 +1453,15 @@ impl DeleteFinanceCashdiscountsIdQuery {
 pub struct GetFinanceCashdiscountsQuery {
     /// Only return entries linked to accounts in this accounting period. Omit to return all periods.
     pub accounting_period_id: Option<i64>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl GetFinanceCashdiscountsQuery {
     pub(crate) fn to_query(&self) -> Query {
         let mut q = Query::new();
         self.accounting_period_id.push_query("accounting_period_id", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -1276,12 +1471,15 @@ impl GetFinanceCashdiscountsQuery {
 pub struct DeleteFinanceClientsIdQuery {
     /// If set to true, the deletion is simulated but nothing will be deleted.
     pub dry_run: Option<bool>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl DeleteFinanceClientsIdQuery {
     pub(crate) fn to_query(&self) -> Query {
         let mut q = Query::new();
         self.dry_run.push_query("dry_run", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -1291,12 +1489,15 @@ impl DeleteFinanceClientsIdQuery {
 pub struct DeleteFinanceCostcentersIdQuery {
     /// If set to true, the deletion is simulated but nothing will be deleted.
     pub dry_run: Option<bool>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl DeleteFinanceCostcentersIdQuery {
     pub(crate) fn to_query(&self) -> Query {
         let mut q = Query::new();
         self.dry_run.push_query("dry_run", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -1313,6 +1514,8 @@ pub struct GetFinanceCostcentersExportQuery {
     /// Allowed values: `csv`, `xlsx`.
     #[deprecated = "deprecated in the ChurchTools API"]
     pub r#type: Option<String>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl GetFinanceCostcentersExportQuery {
@@ -1321,6 +1524,7 @@ impl GetFinanceCostcentersExportQuery {
         self.accounting_period_id.push_query("accounting_period_id", &mut q);
         self.format.push_query("format", &mut q);
         self.r#type.push_query("type", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -1330,12 +1534,15 @@ impl GetFinanceCostcentersExportQuery {
 pub struct GetFinanceCostcentersQuery {
     /// Restrict results to this accounting period. The period must also be visible to the caller.
     pub accounting_period_id: Option<i64>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl GetFinanceCostcentersQuery {
     pub(crate) fn to_query(&self) -> Query {
         let mut q = Query::new();
         self.accounting_period_id.push_query("accounting_period_id", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -1345,12 +1552,15 @@ impl GetFinanceCostcentersQuery {
 pub struct DeleteFinanceDonatorsDonatorCoupleIdQuery {
     /// Accounting period for these donation receipts.
     pub accounting_period_id: Option<i64>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl DeleteFinanceDonatorsDonatorCoupleIdQuery {
     pub(crate) fn to_query(&self) -> Query {
         let mut q = Query::new();
         self.accounting_period_id.push_query("accounting_period_id", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -1360,12 +1570,15 @@ impl DeleteFinanceDonatorsDonatorCoupleIdQuery {
 pub struct DeleteFinanceDonatorsReceiptsQuery {
     /// Accounting period for these donation receipts.
     pub accounting_period_id: Option<i64>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl DeleteFinanceDonatorsReceiptsQuery {
     pub(crate) fn to_query(&self) -> Query {
         let mut q = Query::new();
         self.accounting_period_id.push_query("accounting_period_id", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -1381,6 +1594,8 @@ pub struct GetFinanceDonatorsReceiptsQuery {
     /// Insert blank pages for duplex printing: all, only cover letters, only attachments, or none. In onefile mode donation_attachment alone has no effect.
     /// Allowed values: `all`, `donation_attachment`, `donation_cover_letter`, `none`.
     pub cleardoublepage: Option<String>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl GetFinanceDonatorsReceiptsQuery {
@@ -1389,6 +1604,7 @@ impl GetFinanceDonatorsReceiptsQuery {
         self.accounting_period_id.push_query("accounting_period_id", &mut q);
         self.mode.push_query("mode", &mut q);
         self.cleardoublepage.push_query("cleardoublepage", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -1401,6 +1617,8 @@ pub struct GetFinanceDonatorsDonatorCoupleIdQuery {
     /// Watermark for returned files. Does not select the stored receipt type.
     /// Allowed values: `DRAFT`, `DUPLICATE`, `ORIGINAL`.
     pub r#type: Option<String>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl GetFinanceDonatorsDonatorCoupleIdQuery {
@@ -1408,6 +1626,7 @@ impl GetFinanceDonatorsDonatorCoupleIdQuery {
         let mut q = Query::new();
         self.accounting_period_id.push_query("accounting_period_id", &mut q);
         self.r#type.push_query("type", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -1420,6 +1639,7 @@ pub struct GetFinanceDonatorsQuery {
     /// Return only households missing at least one required name/address field.
     pub only_incomplete: Option<bool>,
     /// Filter households by missing address information or receipt delivery state. Sent includes retrieved email receipts.
+    /// Since ChurchTools 3.140.0.
     /// Allowed values: `all`, `created`, `missing`, `paper`, `pending`, `sent`.
     pub receipt_filter: Option<String>,
     /// Sort by primary last name, donation count, latest donation date or net sum.
@@ -1432,6 +1652,8 @@ pub struct GetFinanceDonatorsQuery {
     pub query: Option<String>,
     /// Maximum households per page. No upper bound is enforced.
     pub limit: Option<i64>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl GetFinanceDonatorsQuery {
@@ -1444,6 +1666,7 @@ impl GetFinanceDonatorsQuery {
         self.order_direction.push_query("order_direction", &mut q);
         self.query.push_query("query", &mut q);
         self.limit.push_query("limit", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -1457,6 +1680,8 @@ pub struct GetFinanceDonatorsDonatorCoupleIdReceiptsDeliveryPreviewQuery {
     pub donation_receipt_letter_template_id: Option<String>,
     /// Attachment template for a donor without an archived original.
     pub donation_receipt_attachment_template_id: Option<String>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl GetFinanceDonatorsDonatorCoupleIdReceiptsDeliveryPreviewQuery {
@@ -1465,6 +1690,7 @@ impl GetFinanceDonatorsDonatorCoupleIdReceiptsDeliveryPreviewQuery {
         self.accounting_period_id.push_query("accounting_period_id", &mut q);
         self.donation_receipt_letter_template_id.push_query("donation_receipt_letter_template_id", &mut q);
         self.donation_receipt_attachment_template_id.push_query("donation_receipt_attachment_template_id", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -1478,6 +1704,8 @@ pub struct GetFinanceDonatorsDonatorCoupleIdReceiptsEmailPreviewQuery {
     pub donation_receipt_letter_template_id: Option<String>,
     /// Attachment template for a donor without an archived original.
     pub donation_receipt_attachment_template_id: Option<String>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl GetFinanceDonatorsDonatorCoupleIdReceiptsEmailPreviewQuery {
@@ -1486,6 +1714,7 @@ impl GetFinanceDonatorsDonatorCoupleIdReceiptsEmailPreviewQuery {
         self.accounting_period_id.push_query("accounting_period_id", &mut q);
         self.donation_receipt_letter_template_id.push_query("donation_receipt_letter_template_id", &mut q);
         self.donation_receipt_attachment_template_id.push_query("donation_receipt_attachment_template_id", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -1495,12 +1724,15 @@ impl GetFinanceDonatorsDonatorCoupleIdReceiptsEmailPreviewQuery {
 pub struct GetFinanceEubpSubmissionsQuery {
     /// Filter by client ID
     pub client_id: Option<i64>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl GetFinanceEubpSubmissionsQuery {
     pub(crate) fn to_query(&self) -> Query {
         let mut q = Query::new();
         self.client_id.push_query("client_id", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -1510,12 +1742,15 @@ impl GetFinanceEubpSubmissionsQuery {
 pub struct GetFinanceEubpSubmissionsIdAccountsQuery {
     /// Optional finance client ID to return accounts only for this client.
     pub client_id: Option<i64>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl GetFinanceEubpSubmissionsIdAccountsQuery {
     pub(crate) fn to_query(&self) -> Query {
         let mut q = Query::new();
         self.client_id.push_query("client_id", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -1525,12 +1760,15 @@ impl GetFinanceEubpSubmissionsIdAccountsQuery {
 pub struct PostFinanceSplittransactionsQuery {
     /// Skip the normal donation-account/donor constraint. Must be a query parameter. Joint-donor consistency checks still apply in the child service.
     pub ignore_donation_constraint: Option<bool>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl PostFinanceSplittransactionsQuery {
     pub(crate) fn to_query(&self) -> Query {
         let mut q = Query::new();
         self.ignore_donation_constraint.push_query("ignoreDonationConstraint", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -1543,6 +1781,8 @@ pub struct DeleteFinanceSplittransactionsIdQuery {
     /// Include additional information
     /// Allowed values: `bills`.
     pub include: Option<Vec<String>>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl DeleteFinanceSplittransactionsIdQuery {
@@ -1550,6 +1790,7 @@ impl DeleteFinanceSplittransactionsIdQuery {
         let mut q = Query::new();
         self.dry_run.push_query("dry_run", &mut q);
         self.include.push_query("include[]", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -1560,12 +1801,15 @@ pub struct GetFinanceSplittransactionsIdQuery {
     /// Include additional information
     /// Allowed values: `bills`.
     pub include: Option<Vec<String>>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl GetFinanceSplittransactionsIdQuery {
     pub(crate) fn to_query(&self) -> Query {
         let mut q = Query::new();
         self.include.push_query("include[]", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -1578,6 +1822,8 @@ pub struct PutFinanceSplittransactionsIdQuery {
     /// Include additional information
     /// Allowed values: `bills`.
     pub include: Option<Vec<String>>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl PutFinanceSplittransactionsIdQuery {
@@ -1585,6 +1831,7 @@ impl PutFinanceSplittransactionsIdQuery {
         let mut q = Query::new();
         self.ignore_donation_constraint.push_query("ignoreDonationConstraint", &mut q);
         self.include.push_query("include[]", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -1594,12 +1841,15 @@ impl PutFinanceSplittransactionsIdQuery {
 pub struct DeleteFinanceTaxratesIdQuery {
     /// If set to true, the deletion is simulated but nothing will be deleted.
     pub dry_run: Option<bool>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl DeleteFinanceTaxratesIdQuery {
     pub(crate) fn to_query(&self) -> Query {
         let mut q = Query::new();
         self.dry_run.push_query("dry_run", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -1609,12 +1859,15 @@ impl DeleteFinanceTaxratesIdQuery {
 pub struct GetFinanceTaxratesQuery {
     /// Only return entries linked to accounts in this accounting period. Omit to return all periods.
     pub accounting_period_id: Option<i64>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl GetFinanceTaxratesQuery {
     pub(crate) fn to_query(&self) -> Query {
         let mut q = Query::new();
         self.accounting_period_id.push_query("accounting_period_id", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -1624,12 +1877,15 @@ impl GetFinanceTaxratesQuery {
 pub struct DeleteFinanceTaxtypesIdQuery {
     /// If set to true, the deletion is simulated but nothing will be deleted.
     pub dry_run: Option<bool>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl DeleteFinanceTaxtypesIdQuery {
     pub(crate) fn to_query(&self) -> Query {
         let mut q = Query::new();
         self.dry_run.push_query("dry_run", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -1639,12 +1895,15 @@ impl DeleteFinanceTaxtypesIdQuery {
 pub struct PostFinanceTemplatesIdQuery {
     /// Existing accounting period visible to the caller.
     pub accounting_period_id: Option<i64>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl PostFinanceTemplatesIdQuery {
     pub(crate) fn to_query(&self) -> Query {
         let mut q = Query::new();
         self.accounting_period_id.push_query("accounting_period_id", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -1654,12 +1913,15 @@ impl PostFinanceTemplatesIdQuery {
 pub struct GetFinanceTemplatesExportQuery {
     /// Existing accounting period visible to the caller.
     pub accounting_period_id: Option<i64>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl GetFinanceTemplatesExportQuery {
     pub(crate) fn to_query(&self) -> Query {
         let mut q = Query::new();
         self.accounting_period_id.push_query("accounting_period_id", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -1669,12 +1931,15 @@ impl GetFinanceTemplatesExportQuery {
 pub struct DeleteFinanceTransactionpurposesIdQuery {
     /// If set to true, the deletion is simulated but nothing will be deleted.
     pub dry_run: Option<bool>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl DeleteFinanceTransactionpurposesIdQuery {
     pub(crate) fn to_query(&self) -> Query {
         let mut q = Query::new();
         self.dry_run.push_query("dry_run", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -1684,12 +1949,15 @@ impl DeleteFinanceTransactionpurposesIdQuery {
 pub struct PostFinanceTransactionsBulkcreateQuery {
     /// Skip the donor/account constraint. For creation this must be a query parameter; a body-only value does not disable the constraint. Spouse consistency remains enforced.
     pub ignore_donation_constraint: Option<bool>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl PostFinanceTransactionsBulkcreateQuery {
     pub(crate) fn to_query(&self) -> Query {
         let mut q = Query::new();
         self.ignore_donation_constraint.push_query("ignoreDonationConstraint", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -1699,12 +1967,15 @@ impl PostFinanceTransactionsBulkcreateQuery {
 pub struct PostFinanceTransactionsQuery {
     /// Skip the donor/account constraint. For creation this must be a query parameter; a body-only value does not disable the constraint. Spouse consistency remains enforced.
     pub ignore_donation_constraint: Option<bool>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl PostFinanceTransactionsQuery {
     pub(crate) fn to_query(&self) -> Query {
         let mut q = Query::new();
         self.ignore_donation_constraint.push_query("ignoreDonationConstraint", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -1717,6 +1988,8 @@ pub struct DeleteFinanceTransactionsIdQuery {
     /// Include additional information
     /// Allowed values: `bills`.
     pub include: Option<Vec<String>>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl DeleteFinanceTransactionsIdQuery {
@@ -1724,6 +1997,7 @@ impl DeleteFinanceTransactionsIdQuery {
         let mut q = Query::new();
         self.dry_run.push_query("dry_run", &mut q);
         self.include.push_query("include[]", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -1734,12 +2008,15 @@ pub struct GetFinanceTransactionsIdQuery {
     /// Include additional information
     /// Allowed values: `bills`.
     pub include: Option<Vec<String>>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl GetFinanceTransactionsIdQuery {
     pub(crate) fn to_query(&self) -> Query {
         let mut q = Query::new();
         self.include.push_query("include[]", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -1784,6 +2061,8 @@ pub struct GetFinanceTransactionsCsvQuery {
     /// Column layout: default is the human-readable CT export; sage100 uses separate debit/credit account and cost-center numbers plus tax fields. An empty string selects default.
     /// Allowed values: ``, `default`, `sage100`.
     pub target: Option<String>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl GetFinanceTransactionsCsvQuery {
@@ -1806,6 +2085,7 @@ impl GetFinanceTransactionsCsvQuery {
         self.query.push_query("query", &mut q);
         self.is_waiver_of_reimbursement_of_expenses.push_query("is_waiver_of_reimbursement_of_expenses", &mut q);
         self.target.push_query("target", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -1847,6 +2127,8 @@ pub struct GetFinanceTransactionsDatevexportQuery {
     pub query: Option<String>,
     /// Filter by whether reimbursement of expenses was waived as a donation.
     pub is_waiver_of_reimbursement_of_expenses: Option<bool>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl GetFinanceTransactionsDatevexportQuery {
@@ -1868,6 +2150,7 @@ impl GetFinanceTransactionsDatevexportQuery {
         self.order_direction.push_query("order_direction", &mut q);
         self.query.push_query("query", &mut q);
         self.is_waiver_of_reimbursement_of_expenses.push_query("is_waiver_of_reimbursement_of_expenses", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -1879,6 +2162,8 @@ pub struct GetFinanceTransactionsDocumentnumberavailableQuery {
     pub accounting_period_id: Option<i64>,
     /// Document number to check for availability.
     pub document_number: Option<String>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl GetFinanceTransactionsDocumentnumberavailableQuery {
@@ -1886,6 +2171,7 @@ impl GetFinanceTransactionsDocumentnumberavailableQuery {
         let mut q = Query::new();
         self.accounting_period_id.push_query("accounting_period_id", &mut q);
         self.document_number.push_query("document_number", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -1937,6 +2223,8 @@ pub struct GetFinanceTransactionsExportQuery {
     /// Allowed values: `csv`, `xlsx`.
     #[deprecated = "Use format for new integrations."]
     pub r#type: Option<String>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl GetFinanceTransactionsExportQuery {
@@ -1961,6 +2249,7 @@ impl GetFinanceTransactionsExportQuery {
         self.target.push_query("target", &mut q);
         self.format.push_query("format", &mut q);
         self.r#type.push_query("type", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -1970,12 +2259,15 @@ impl GetFinanceTransactionsExportQuery {
 pub struct GetFinanceTransactionsIdsQuery {
     /// Optional ID of an accounting period. When provided, only the transaction IDs of that period are returned as a flat array.
     pub accounting_period_id: Option<i64>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl GetFinanceTransactionsIdsQuery {
     pub(crate) fn to_query(&self) -> Query {
         let mut q = Query::new();
         self.accounting_period_id.push_query("accounting_period_id", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -1985,12 +2277,15 @@ impl GetFinanceTransactionsIdsQuery {
 pub struct GetFinanceTransactionsNextdocumentnumberQuery {
     /// ID of accounting period to get master data for
     pub accounting_period_id: Option<i64>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl GetFinanceTransactionsNextdocumentnumberQuery {
     pub(crate) fn to_query(&self) -> Query {
         let mut q = Query::new();
         self.accounting_period_id.push_query("accounting_period_id", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -2031,6 +2326,8 @@ pub struct GetFinanceTransactionsSummaryQuery {
     /// Explicit calculation mode, also saved as the current user’s preference. credit-debit uses selected account_ids; costcenter-sum uses cost-center selection; donation-sum uses donor selection.
     /// Allowed values: `costcenter-sum`, `credit-debit`, `donation-sum`.
     pub calculation_type: Option<String>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl GetFinanceTransactionsSummaryQuery {
@@ -2051,6 +2348,7 @@ impl GetFinanceTransactionsSummaryQuery {
         self.query.push_query("query", &mut q);
         self.is_waiver_of_reimbursement_of_expenses.push_query("is_waiver_of_reimbursement_of_expenses", &mut q);
         self.calculation_type.push_query("calculation_type", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -2101,6 +2399,8 @@ pub struct GetFinanceTransactionsQuery {
     pub query: Option<String>,
     /// Filter by whether reimbursement of expenses was waived as a donation.
     pub is_waiver_of_reimbursement_of_expenses: Option<bool>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl GetFinanceTransactionsQuery {
@@ -2126,6 +2426,7 @@ impl GetFinanceTransactionsQuery {
         self.include.push_query("include[]", &mut q);
         self.query.push_query("query", &mut q);
         self.is_waiver_of_reimbursement_of_expenses.push_query("is_waiver_of_reimbursement_of_expenses", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -2136,12 +2437,15 @@ pub struct PutFinanceTransactionsIdQuery {
     /// Include additional information
     /// Allowed values: `bills`.
     pub include: Option<Vec<String>>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl PutFinanceTransactionsIdQuery {
     pub(crate) fn to_query(&self) -> Query {
         let mut q = Query::new();
         self.include.push_query("include[]", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -2154,6 +2458,8 @@ pub struct GetFollowupsQuery {
     pub filter: Option<Vec<String>>,
     /// Maximum results in this page.
     pub limit: Option<i64>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl GetFollowupsQuery {
@@ -2161,6 +2467,7 @@ impl GetFollowupsQuery {
         let mut q = Query::new();
         self.filter.push_query("filter[]", &mut q);
         self.limit.push_query("limit", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -2170,12 +2477,15 @@ impl GetFollowupsQuery {
 pub struct PostFollowupsFollowUpIdNotesQuery {
     /// Additionally link the same note to the subject person.
     pub also_apply_to_person: Option<bool>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl PostFollowupsFollowUpIdNotesQuery {
     pub(crate) fn to_query(&self) -> Query {
         let mut q = Query::new();
         self.also_apply_to_person.push_query("also_apply_to_person", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -2185,12 +2495,15 @@ impl PostFollowupsFollowUpIdNotesQuery {
 pub struct DeleteGroupAgegroupsAgeGroupIdQuery {
     /// Required; true returns a 409 deletion report without deleting, false performs deletion.
     pub dry_run: Option<bool>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl DeleteGroupAgegroupsAgeGroupIdQuery {
     pub(crate) fn to_query(&self) -> Query {
         let mut q = Query::new();
         self.dry_run.push_query("dryRun", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -2200,12 +2513,15 @@ impl DeleteGroupAgegroupsAgeGroupIdQuery {
 pub struct DeleteGroupGroupcategoriesGroupCategoryIdQuery {
     /// Required; true returns a 409 deletion report without deleting, false performs deletion.
     pub dry_run: Option<bool>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl DeleteGroupGroupcategoriesGroupCategoryIdQuery {
     pub(crate) fn to_query(&self) -> Query {
         let mut q = Query::new();
         self.dry_run.push_query("dryRun", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -2215,12 +2531,15 @@ impl DeleteGroupGroupcategoriesGroupCategoryIdQuery {
 pub struct DeleteGroupGrouptypesGroupTypeIdQuery {
     /// Inspect deletion dependencies without deleting; returns a 409 deletion report.
     pub dry_run: Option<bool>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl DeleteGroupGrouptypesGroupTypeIdQuery {
     pub(crate) fn to_query(&self) -> Query {
         let mut q = Query::new();
         self.dry_run.push_query("dryRun", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -2230,12 +2549,15 @@ impl DeleteGroupGrouptypesGroupTypeIdQuery {
 pub struct DeleteGroupMeetingtemplatesMeetingTemplateIdQuery {
     /// Required; true returns a 409 deletion report without deleting, false performs deletion.
     pub dry_run: Option<bool>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl DeleteGroupMeetingtemplatesMeetingTemplateIdQuery {
     pub(crate) fn to_query(&self) -> Query {
         let mut q = Query::new();
         self.dry_run.push_query("dryRun", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -2245,12 +2567,15 @@ impl DeleteGroupMeetingtemplatesMeetingTemplateIdQuery {
 pub struct DeleteGroupRolesRoleIdQuery {
     /// Inspect deletion dependencies without deleting; returns a 409 deletion report.
     pub dry_run: Option<bool>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl DeleteGroupRolesRoleIdQuery {
     pub(crate) fn to_query(&self) -> Query {
         let mut q = Query::new();
         self.dry_run.push_query("dryRun", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -2263,6 +2588,8 @@ pub struct GetGroupRolesQuery {
     /// Choose full role definitions (standard) or compact display references (domainObject).
     /// Allowed values: `domainObject`, `standard`.
     pub response_format: Option<String>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl GetGroupRolesQuery {
@@ -2270,6 +2597,7 @@ impl GetGroupRolesQuery {
         let mut q = Query::new();
         self.group_type_id.push_query("group_type_id", &mut q);
         self.response_format.push_query("responseFormat", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -2279,12 +2607,15 @@ impl GetGroupRolesQuery {
 pub struct DeleteGroupTargetgroupsTargetGroupIdQuery {
     /// Required; true returns a 409 deletion report without deleting, false performs deletion.
     pub dry_run: Option<bool>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl DeleteGroupTargetgroupsTargetGroupIdQuery {
     pub(crate) fn to_query(&self) -> Query {
         let mut q = Query::new();
         self.dry_run.push_query("dryRun", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -2294,12 +2625,15 @@ impl DeleteGroupTargetgroupsTargetGroupIdQuery {
 pub struct GetGrouphomepagesHashQuery {
     /// Optional hierarchy-depth override. 0 gives no descendants, positive values limit levels, negative values currently act as unbounded. Omitted uses the stored depth.
     pub depth: Option<i64>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl GetGrouphomepagesHashQuery {
     pub(crate) fn to_query(&self) -> Query {
         let mut q = Query::new();
         self.depth.push_query("depth", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -2309,12 +2643,15 @@ impl GetGrouphomepagesHashQuery {
 pub struct DeleteGroupsGroupIdQuery {
     /// If set to true, the deletion is simulated but nothing will be deleted.
     pub dry_run: Option<bool>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl DeleteGroupsGroupIdQuery {
     pub(crate) fn to_query(&self) -> Query {
         let mut q = Query::new();
         self.dry_run.push_query("dry_run", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -2330,6 +2667,8 @@ pub struct PostGroupsIdDuplicateQuery {
     pub copy_permissions: Option<bool>,
     /// Copy membership routines and prepare their potential runs for the new group.
     pub copy_routines: Option<bool>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl PostGroupsIdDuplicateQuery {
@@ -2339,6 +2678,7 @@ impl PostGroupsIdDuplicateQuery {
         self.copy_members.push_query("copyMembers", &mut q);
         self.copy_permissions.push_query("copyPermissions", &mut q);
         self.copy_routines.push_query("copyRoutines", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -2353,6 +2693,8 @@ pub struct PostGroupsExportQuery {
     /// Allowed values: `csv`, `xlsx`.
     #[deprecated = "Use `format`"]
     pub r#type: Option<String>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl PostGroupsExportQuery {
@@ -2360,6 +2702,7 @@ impl PostGroupsExportQuery {
         let mut q = Query::new();
         self.format.push_query("format", &mut q);
         self.r#type.push_query("type", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -2370,12 +2713,15 @@ pub struct GetGroupsGroupIdQuery {
     /// Include additional information (currently, 'roles' are included by default but this behaviour is now deprecated)
     /// Allowed values: `averageMemberAge`, `hasPermissions`, `memberStatistics`, `places`, `publicPostsStatistic`, `roles`, `signupConditions`, `tags`.
     pub include: Option<Vec<String>>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl GetGroupsGroupIdQuery {
     pub(crate) fn to_query(&self) -> Query {
         let mut q = Query::new();
         self.include.push_query("include[]", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -2388,6 +2734,8 @@ pub struct GetGroupsGroupedQuery {
     pub group_by: Option<String>,
     /// Number of results per page.
     pub limit: Option<i64>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl GetGroupsGroupedQuery {
@@ -2395,6 +2743,7 @@ impl GetGroupsGroupedQuery {
         let mut q = Query::new();
         self.group_by.push_query("group_by", &mut q);
         self.limit.push_query("limit", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -2452,6 +2801,8 @@ pub struct GetGroupsQuery {
     /// Include additional information (currently, 'roles' are included by default but this behaviour is now deprecated)
     /// Allowed values: `averageMemberAge`, `hasPermissions`, `memberStatistics`, `places`, `publicPostsStatistic`, `roles`, `signupConditions`, `tags`.
     pub include: Option<Vec<String>>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl GetGroupsQuery {
@@ -2481,6 +2832,7 @@ impl GetGroupsQuery {
         self.order_fields.push_query("order_fields[]", &mut q);
         self.order_directions.push_query("order_directions[]", &mut q);
         self.include.push_query("include[]", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -2501,6 +2853,8 @@ pub struct GetGroupsAbsencesQuery {
     /// Deprecated. Legacy alias for to.
     #[deprecated = "deprecated in the ChurchTools API"]
     pub to_date: Option<serde_json::Value>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl GetGroupsAbsencesQuery {
@@ -2511,6 +2865,7 @@ impl GetGroupsAbsencesQuery {
         self.order_direction.push_query("order_direction", &mut q);
         self.from_date.push_query("from_date", &mut q);
         self.to_date.push_query("to_date", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -2556,6 +2911,8 @@ pub struct GetGroupsGroupIdChildrenQuery {
     /// Group visibility
     /// Allowed values: `hidden`, `intern`, `public`, `restricted`.
     pub visibility: Option<String>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl GetGroupsGroupIdChildrenQuery {
@@ -2580,6 +2937,7 @@ impl GetGroupsGroupIdChildrenQuery {
         self.has_active_chat.push_query("has_active_chat", &mut q);
         self.query.push_query("query", &mut q);
         self.visibility.push_query("visibility", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -2625,6 +2983,8 @@ pub struct GetGroupsHierarchiesQuery {
     /// Group visibility
     /// Allowed values: `hidden`, `intern`, `public`, `restricted`.
     pub visibility: Option<String>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl GetGroupsHierarchiesQuery {
@@ -2649,6 +3009,7 @@ impl GetGroupsHierarchiesQuery {
         self.has_active_chat.push_query("has_active_chat", &mut q);
         self.query.push_query("query", &mut q);
         self.visibility.push_query("visibility", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -2698,6 +3059,8 @@ pub struct GetGroupsIdsQuery {
     /// Group visibility
     /// Allowed values: `hidden`, `intern`, `public`, `restricted`.
     pub visibility: Option<String>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl GetGroupsIdsQuery {
@@ -2724,6 +3087,7 @@ impl GetGroupsIdsQuery {
         self.has_active_chat.push_query("has_active_chat", &mut q);
         self.query.push_query("query", &mut q);
         self.visibility.push_query("visibility", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -2750,6 +3114,8 @@ pub struct GetGroupsGroupIdMemberidsQuery {
     pub member_start_date_after: Option<serde_json::Value>,
     /// Filter by a membership start date strictly before this value. Memberships without a start date do not match. Use YYYY-MM-DD; UTC timestamps are also accepted for compatibility.
     pub member_start_date_before: Option<serde_json::Value>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl GetGroupsGroupIdMemberidsQuery {
@@ -2764,6 +3130,7 @@ impl GetGroupsGroupIdMemberidsQuery {
         self.comment.push_query("comment", &mut q);
         self.member_start_date_after.push_query("member_start_date_after", &mut q);
         self.member_start_date_before.push_query("member_start_date_before", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -2773,12 +3140,15 @@ impl GetGroupsGroupIdMemberidsQuery {
 pub struct GetGroupsGroupIdMemberpreviewQuery {
     /// Maximum number of active, visible members returned for each role.
     pub members_per_role: Option<i64>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl GetGroupsGroupIdMemberpreviewQuery {
     pub(crate) fn to_query(&self) -> Query {
         let mut q = Query::new();
         self.members_per_role.push_query("members_per_role", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -2790,6 +3160,8 @@ pub struct GetGroupsMembersQuery {
     pub ids: Option<Vec<i64>>,
     /// If true, return also deleted group members
     pub with_deleted: Option<bool>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl GetGroupsMembersQuery {
@@ -2797,6 +3169,7 @@ impl GetGroupsMembersQuery {
         let mut q = Query::new();
         self.ids.push_query("ids[]", &mut q);
         self.with_deleted.push_query("with_deleted", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -2815,6 +3188,8 @@ pub struct GetGroupsGroupIdPostsQuery {
     /// Optional comments and reactions. Linkings are already included by default.
     /// Allowed values: `comments`, `hasSeen`, `linkings`, `reactions`.
     pub include: Option<Vec<String>>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl GetGroupsGroupIdPostsQuery {
@@ -2825,6 +3200,7 @@ impl GetGroupsGroupIdPostsQuery {
         self.after.push_query("after", &mut q);
         self.limit.push_query("limit", &mut q);
         self.include.push_query("include[]", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -2834,12 +3210,15 @@ impl GetGroupsGroupIdPostsQuery {
 pub struct PostGroupsGroupIdNotificationQuery {
     /// Preview the recipient count without sending. Only available before the group has been marked as notified.
     pub dry_run: Option<bool>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl PostGroupsGroupIdNotificationQuery {
     pub(crate) fn to_query(&self) -> Query {
         let mut q = Query::new();
         self.dry_run.push_query("dry_run", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -2851,6 +3230,8 @@ pub struct PatchGroupsIdQuery {
     pub skip_my_posts_reducing_visibility: Option<bool>,
     /// When changing the group status to finished with this flag it can be decided if all routines should be deactivated
     pub deactivate_routines_on_status_finished: Option<bool>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl PatchGroupsIdQuery {
@@ -2858,6 +3239,7 @@ impl PatchGroupsIdQuery {
         let mut q = Query::new();
         self.skip_my_posts_reducing_visibility.push_query("skip_my_posts_reducing_visibility", &mut q);
         self.deactivate_routines_on_status_finished.push_query("deactivate_routines_on_status_finished", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -2870,6 +3252,8 @@ pub struct GetGroupsGroupIdFollowupsQuery {
     pub filter: Option<Vec<String>>,
     /// Maximum results in this page.
     pub limit: Option<i64>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl GetGroupsGroupIdFollowupsQuery {
@@ -2877,6 +3261,7 @@ impl GetGroupsGroupIdFollowupsQuery {
         let mut q = Query::new();
         self.filter.push_query("filter[]", &mut q);
         self.limit.push_query("limit", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -2901,6 +3286,8 @@ pub struct GetGroupsGroupIdMeetingsExportQuery {
     /// Accepted for compatibility; the current date-range export remains ordered oldest first.
     /// Allowed values: `backward`, `forward`.
     pub direction: Option<String>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl GetGroupsGroupIdMeetingsExportQuery {
@@ -2913,6 +3300,7 @@ impl GetGroupsGroupIdMeetingsExportQuery {
         self.from.push_query("from", &mut q);
         self.to.push_query("to", &mut q);
         self.direction.push_query("direction", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -2936,6 +3324,8 @@ pub struct GetGroupsIdMeetingsQuery {
     /// Include additional information
     /// Allowed values: `attendances`.
     pub include: Option<Vec<String>>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl GetGroupsIdMeetingsQuery {
@@ -2948,6 +3338,7 @@ impl GetGroupsIdMeetingsQuery {
         self.direction.push_query("direction", &mut q);
         self.limit.push_query("limit", &mut q);
         self.include.push_query("include[]", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -2962,6 +3353,8 @@ pub struct PostGroupsIdMembersExportQuery {
     /// Allowed values: `csv`, `xlsx`.
     #[deprecated = "Use `format`"]
     pub r#type: Option<String>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl PostGroupsIdMembersExportQuery {
@@ -2969,6 +3362,7 @@ impl PostGroupsIdMembersExportQuery {
         let mut q = Query::new();
         self.format.push_query("format", &mut q);
         self.r#type.push_query("type", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -2983,6 +3377,8 @@ pub struct GetGroupsGroupIdMembersExportQuery {
     /// Allowed values: `csv`, `xlsx`.
     #[deprecated = "Use `format`"]
     pub r#type: Option<String>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl GetGroupsGroupIdMembersExportQuery {
@@ -2990,6 +3386,7 @@ impl GetGroupsGroupIdMembersExportQuery {
         let mut q = Query::new();
         self.format.push_query("format", &mut q);
         self.r#type.push_query("type", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -3028,6 +3425,8 @@ pub struct GetGroupsIdMembersQuery {
     /// Additional member-list data. newsletter and tags add properties to each member; aggregations adds meta.aggregations.fields with numeric group member field aggregates over all filtered members, across all pages.
     /// Allowed values: `aggregations`, `newsletter`, `tags`.
     pub include: Option<Vec<String>>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl GetGroupsIdMembersQuery {
@@ -3047,6 +3446,7 @@ impl GetGroupsIdMembersQuery {
         self.order_directions.push_query("orderDirections[]", &mut q);
         self.person_fields.push_query("personFields[]", &mut q);
         self.include.push_query("include[]", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -3074,6 +3474,8 @@ pub struct GetGroupsGroupIdMembersHistoryQuery {
     pub offset_id: Option<i64>,
     /// Maximum entries in this batch.
     pub limit: Option<i64>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl GetGroupsGroupIdMembersHistoryQuery {
@@ -3088,6 +3490,7 @@ impl GetGroupsGroupIdMembersHistoryQuery {
         self.has_field_changed.push_query("has_field_changed", &mut q);
         self.offset_id.push_query("offset_id", &mut q);
         self.limit.push_query("limit", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -3101,6 +3504,8 @@ pub struct GetGroupsGroupIdMembersStatisticsQuery {
     pub person_fields: Option<Vec<String>>,
     /// IDs of custom membership field definitions belonging to this group.
     pub group_member_fields: Option<Vec<i64>>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl GetGroupsGroupIdMembersStatisticsQuery {
@@ -3109,6 +3514,7 @@ impl GetGroupsGroupIdMembersStatisticsQuery {
         self.group_type_role_ids.push_query("group_type_role_ids[]", &mut q);
         self.person_fields.push_query("personFields[]", &mut q);
         self.group_member_fields.push_query("groupMemberFields[]", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -3118,12 +3524,15 @@ impl GetGroupsGroupIdMembersStatisticsQuery {
 pub struct GetGroupsGroupIdMembersAutomationControlsQuery {
     /// Number of results per page.
     pub limit: Option<i64>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl GetGroupsGroupIdMembersAutomationControlsQuery {
     pub(crate) fn to_query(&self) -> Query {
         let mut q = Query::new();
         self.limit.push_query("limit", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -3133,12 +3542,15 @@ impl GetGroupsGroupIdMembersAutomationControlsQuery {
 pub struct GetGroupsGroupIdMembersAutomationRunsQuery {
     /// Number of results per page.
     pub limit: Option<i64>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl GetGroupsGroupIdMembersAutomationRunsQuery {
     pub(crate) fn to_query(&self) -> Query {
         let mut q = Query::new();
         self.limit.push_query("limit", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -3151,6 +3563,8 @@ pub struct GetGroupsGroupIdMembersPersonIdFollowupsQuery {
     pub filter: Option<Vec<String>>,
     /// Maximum results in this page.
     pub limit: Option<i64>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl GetGroupsGroupIdMembersPersonIdFollowupsQuery {
@@ -3158,6 +3572,7 @@ impl GetGroupsGroupIdMembersPersonIdFollowupsQuery {
         let mut q = Query::new();
         self.filter.push_query("filter[]", &mut q);
         self.limit.push_query("limit", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -3167,12 +3582,15 @@ impl GetGroupsGroupIdMembersPersonIdFollowupsQuery {
 pub struct PostGroupsGroupIdNewsletterIntegrationsProviderListIdResendOptinsQuery {
     /// Resend only the pending opt-in for this person.
     pub person_id: Option<i64>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl PostGroupsGroupIdNewsletterIntegrationsProviderListIdResendOptinsQuery {
     pub(crate) fn to_query(&self) -> Query {
         let mut q = Query::new();
         self.person_id.push_query("person_id", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -3218,6 +3636,8 @@ pub struct GetGroupsGroupIdParentsQuery {
     /// Group visibility
     /// Allowed values: `hidden`, `intern`, `public`, `restricted`.
     pub visibility: Option<String>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl GetGroupsGroupIdParentsQuery {
@@ -3242,6 +3662,7 @@ impl GetGroupsGroupIdParentsQuery {
         self.has_active_chat.push_query("has_active_chat", &mut q);
         self.query.push_query("query", &mut q);
         self.visibility.push_query("visibility", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -3251,12 +3672,15 @@ impl GetGroupsGroupIdParentsQuery {
 pub struct GetGroupsIdWikiCategoriesPagesQuery {
     /// Maximum amount of pages returned per wiki category.
     pub limit: Option<i64>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl GetGroupsIdWikiCategoriesPagesQuery {
     pub(crate) fn to_query(&self) -> Query {
         let mut q = Query::new();
         self.limit.push_query("limit", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -3282,6 +3706,8 @@ pub struct GetHistoryQuery {
     pub origin: Option<String>,
     /// Number of results per page.
     pub limit: Option<i64>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl GetHistoryQuery {
@@ -3296,6 +3722,7 @@ impl GetHistoryQuery {
         self.actor_id.push_query("actor_id", &mut q);
         self.origin.push_query("origin", &mut q);
         self.limit.push_query("limit", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -3305,12 +3732,15 @@ impl GetHistoryQuery {
 pub struct DeleteHtmltemplatesTemplateIdQuery {
     /// True: only return a 409 dependency report. False: perform deletion if no blocker exists. No default is provided by the validator.
     pub dry_run: Option<bool>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl DeleteHtmltemplatesTemplateIdQuery {
     pub(crate) fn to_query(&self) -> Query {
         let mut q = Query::new();
         self.dry_run.push_query("dryRun", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -3327,6 +3757,8 @@ pub struct GetHtmltemplatesQuery {
     pub r#type: Option<String>,
     /// Filter by the current owner, regardless of private/global visibility.
     pub only_own: Option<bool>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl GetHtmltemplatesQuery {
@@ -3335,6 +3767,7 @@ impl GetHtmltemplatesQuery {
         self.domain_type.push_query("domain_type", &mut q);
         self.r#type.push_query("type", &mut q);
         self.only_own.push_query("onlyOwn", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -3357,6 +3790,8 @@ pub struct GetImagesFileIdHashQuery {
     pub fm: Option<String>,
     /// Comma-separated preset names: `group-homepage`, `group-detail`, `group-list`, `group-tile`, `group-minitile`, `person-detail` and `avatar`. Explicit parameters take precedence over preset values.
     pub p: Option<String>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl GetImagesFileIdHashQuery {
@@ -3369,6 +3804,7 @@ impl GetImagesFileIdHashQuery {
         self.fit.push_query("fit", &mut q);
         self.fm.push_query("fm", &mut q);
         self.p.push_query("p", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -3378,12 +3814,15 @@ impl GetImagesFileIdHashQuery {
 pub struct GetJoblogQuery {
     /// Exact job identifier supplied by the job workflow, including any suffix.
     pub guid: Option<String>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl GetJoblogQuery {
     pub(crate) fn to_query(&self) -> Query {
         let mut q = Query::new();
         self.guid.push_query("guid", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -3408,6 +3847,8 @@ pub struct GetJobsQuery {
     pub modified_start_date: Option<chrono::NaiveDate>,
     /// Inclusive upper date bound.
     pub modified_end_date: Option<chrono::NaiveDate>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl GetJobsQuery {
@@ -3421,6 +3862,7 @@ impl GetJobsQuery {
         self.created_end_date.push_query("created_end_date", &mut q);
         self.modified_start_date.push_query("modified_start_date", &mut q);
         self.modified_end_date.push_query("modified_end_date", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -3430,12 +3872,15 @@ impl GetJobsQuery {
 pub struct GetLanguagesQuery {
     /// Set to true if only active languages should be returned
     pub only_active: Option<bool>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl GetLanguagesQuery {
     pub(crate) fn to_query(&self) -> Query {
         let mut q = Query::new();
         self.only_active.push_query("only_active", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -3444,11 +3889,14 @@ impl GetLanguagesQuery {
 #[derive(Debug, Clone, Default)]
 pub struct GetLogsQuery {
     /// Filter by an exact technical domain type, such as `group` or `groupimage`.
+    /// Since ChurchTools 3.140.0.
     pub domain_type: Option<String>,
     /// Sort log messages by date.
+    /// Since ChurchTools 3.140.0.
     /// Allowed values: `date`.
     pub order_by: Option<String>,
     /// Sort direction. Only applies when `order_by` is set.
+    /// Since ChurchTools 3.140.0.
     /// Allowed values: `ASC`, `DESC`.
     pub order_direction: Option<String>,
     /// Filter by text
@@ -3463,6 +3911,8 @@ pub struct GetLogsQuery {
     pub person_id: Option<i64>,
     /// Number of results per page.
     pub limit: Option<i64>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl GetLogsQuery {
@@ -3477,6 +3927,7 @@ impl GetLogsQuery {
         self.after.push_query("after", &mut q);
         self.person_id.push_query("person_id", &mut q);
         self.limit.push_query("limit", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -3487,12 +3938,16 @@ pub struct GetLogsStatisticsLoginQuery {
     /// Sort by login count (`frequent`) or last login date (`last`). Defaults to `frequent`.
     pub order_by: Option<String>,
     /// Sort direction for the selected ordering.
+    /// Since ChurchTools 3.140.0.
     /// Allowed values: `ASC`, `DESC`.
     pub order_direction: Option<String>,
     /// Match a substring of the first name, last name or full name.
+    /// Since ChurchTools 3.140.0.
     pub query: Option<String>,
     /// Number of results per page.
     pub limit: Option<i64>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl GetLogsStatisticsLoginQuery {
@@ -3502,6 +3957,7 @@ impl GetLogsStatisticsLoginQuery {
         self.order_direction.push_query("order_direction", &mut q);
         self.query.push_query("query", &mut q);
         self.limit.push_query("limit", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -3512,12 +3968,15 @@ pub struct GetPermissionsDefinitionsQuery {
     /// Permission scope to return
     /// Allowed values: `all`, `global`, `internal`.
     pub scope: Option<String>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl GetPermissionsDefinitionsQuery {
     pub(crate) fn to_query(&self) -> Query {
         let mut q = Query::new();
         self.scope.push_query("scope", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -3526,13 +3985,17 @@ impl GetPermissionsDefinitionsQuery {
 #[derive(Debug, Clone, Default)]
 pub struct GetPermissionsLockedQuery {
     /// Restrict the result and authorization check to group-post permissions.
+    /// Since ChurchTools 3.140.0.
     pub group_id: Option<i64>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl GetPermissionsLockedQuery {
     pub(crate) fn to_query(&self) -> Query {
         let mut q = Query::new();
         self.group_id.push_query("groupId", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -3541,18 +4004,23 @@ impl GetPermissionsLockedQuery {
 #[derive(Debug, Clone, Default)]
 pub struct GetPermissionsAssignmentTargetsQuery {
     /// Return only targets with redundant direct global permissions, using the existing cleanup calculation. unreasoned counts only redundant assignments without a reason; all also includes assignments with a reason. Without this parameter, targets are not cleanup-filtered, but the cleanup statistic and cleanupPermissionCount ordering count only assignments without a reason. Filtering and ordering precede global pagination.
+    /// Since ChurchTools 3.140.0.
     /// Allowed values: `all`, `unreasoned`.
     pub cleanup: Option<String>,
     /// Include per-target permission statistics
+    /// Since ChurchTools 3.139.0.
     /// Allowed values: `statistics`.
     pub include: Option<Vec<String>>,
     /// Restrict to targets with effective global grants
+    /// Since ChurchTools 3.139.0.
     /// Allowed values: `all`, `authorized`.
     pub authorization: Option<String>,
     /// Sort before pagination; multiple fields are applied in order with catalog ordering as tie-breaker. permissionCount counts effective grants, not direct plus indirect grants. name sorts persons by last name then first name and statuses by translated name. groupName sorts by group name; roleName by translated role name.
+    /// Since ChurchTools 3.139.0.
     /// Allowed values: `cleanupPermissionCount`, `directPermissionCount`, `groupName`, `indirectPermissionCount`, `name`, `permissionCount`, `roleName`.
     pub order_fields: Option<Vec<String>>,
     /// Direction for each order field; missing directions use ASC
+    /// Since ChurchTools 3.139.0.
     /// Allowed values: `ASC`, `DESC`.
     pub order_directions: Option<Vec<String>>,
     /// Search status, role, group-type, group, or person names. With statistics, authorization filtering or ordering, also matches translated names and group-type plurals. All words must match; percent and underscore characters are literal.
@@ -3564,6 +4032,8 @@ pub struct GetPermissionsAssignmentTargetsQuery {
     pub group_id: Option<i64>,
     /// Maximum number of targets per page across all categories
     pub limit: Option<i64>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl GetPermissionsAssignmentTargetsQuery {
@@ -3578,6 +4048,7 @@ impl GetPermissionsAssignmentTargetsQuery {
         self.domain_types.push_query("domainTypes[]", &mut q);
         self.group_id.push_query("groupId", &mut q);
         self.limit.push_query("limit", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -3587,12 +4058,15 @@ impl GetPermissionsAssignmentTargetsQuery {
 pub struct GetPermissionsPermissionDomainTypeQuery {
     /// Optional owner ID for direct domains; required in practice for group and group_type combined views. Prefer the explicit /{domainId} route for these views.
     pub domain_id: Option<i64>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl GetPermissionsPermissionDomainTypeQuery {
     pub(crate) fn to_query(&self) -> Query {
         let mut q = Query::new();
         self.domain_id.push_query("domainId", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -3602,12 +4076,15 @@ impl GetPermissionsPermissionDomainTypeQuery {
 pub struct GetPermissionsGlobalAuthsAuthIdAssignmentSummaryQuery {
     /// Required for a permission with selectable values, and forbidden for a boolean permission. Supply a configured selection ID, or -1 for genuinely unrestricted access to all current and future values. This differs from the internal permission endpoint, where -1 expands into separate configured selections.
     pub data_id: Option<i64>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl GetPermissionsGlobalAuthsAuthIdAssignmentSummaryQuery {
     pub(crate) fn to_query(&self) -> Query {
         let mut q = Query::new();
         self.data_id.push_query("data_id", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -3624,6 +4101,8 @@ pub struct GetPermissionsGlobalAuthsAuthIdPersonsQuery {
     /// Add origins for each person on the page. This also enables pagination with defaults page=1 and limit=50.
     /// Allowed values: `origins`.
     pub include: Option<String>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl GetPermissionsGlobalAuthsAuthIdPersonsQuery {
@@ -3633,6 +4112,7 @@ impl GetPermissionsGlobalAuthsAuthIdPersonsQuery {
         self.page.push_query("page", &mut q);
         self.limit.push_query("limit", &mut q);
         self.include.push_query("include", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -3642,12 +4122,15 @@ impl GetPermissionsGlobalAuthsAuthIdPersonsQuery {
 pub struct GetPermissionsInternalGroupsGroupIdAuthsAuthIdPersonsQuery {
     /// For group-internal permissions with selection values, this parameter is required: a configured ID selects one value and -1 expands into all current configured IDs, in ascending order. It does not select only unrestricted grants as in the global endpoint. Omit it for boolean permissions.
     pub data_id: Option<i64>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl GetPermissionsInternalGroupsGroupIdAuthsAuthIdPersonsQuery {
     pub(crate) fn to_query(&self) -> Query {
         let mut q = Query::new();
         self.data_id.push_query("data_id", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -3657,12 +4140,15 @@ impl GetPermissionsInternalGroupsGroupIdAuthsAuthIdPersonsQuery {
 pub struct GetPermissionsOriginsInternalPersonsPersonIdQuery {
     /// Target group IDs to inspect. Omission includes all targets; an empty array returns no groups. Duplicate IDs are collapsed and unknown IDs are omitted.
     pub group_ids: Option<Vec<i64>>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl GetPermissionsOriginsInternalPersonsPersonIdQuery {
     pub(crate) fn to_query(&self) -> Query {
         let mut q = Query::new();
         self.group_ids.push_query("group_ids[]", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -3672,12 +4158,15 @@ impl GetPermissionsOriginsInternalPersonsPersonIdQuery {
 pub struct DeletePersonCommentviewersIdQuery {
     /// If set to true, the deletion is simulated but nothing will be deleted.
     pub dry_run: Option<bool>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl DeletePersonCommentviewersIdQuery {
     pub(crate) fn to_query(&self) -> Query {
         let mut q = Query::new();
         self.dry_run.push_query("dry_run", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -3687,12 +4176,15 @@ impl DeletePersonCommentviewersIdQuery {
 pub struct DeletePersonGrowpathsIdQuery {
     /// Simulate deletion. Returns 409 with a deletion report even when deletion would be allowed. The spelling is dryRun, not the dry_run used by several other master-data endpoints.
     pub dry_run: Option<bool>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl DeletePersonGrowpathsIdQuery {
     pub(crate) fn to_query(&self) -> Query {
         let mut q = Query::new();
         self.dry_run.push_query("dryRun", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -3702,12 +4194,15 @@ impl DeletePersonGrowpathsIdQuery {
 pub struct DeletePersonRelationshiptypesIdQuery {
     /// Preview blockers and relationships that would be deleted. Always returns the deletion report with `409` and does not delete data.
     pub dry_run: Option<bool>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl DeletePersonRelationshiptypesIdQuery {
     pub(crate) fn to_query(&self) -> Query {
         let mut q = Query::new();
         self.dry_run.push_query("dryRun", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -3717,12 +4212,15 @@ impl DeletePersonRelationshiptypesIdQuery {
 pub struct DeletePersonSexesIdQuery {
     /// If set to true, the deletion is simulated but nothing will be deleted.
     pub dry_run: Option<bool>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl DeletePersonSexesIdQuery {
     pub(crate) fn to_query(&self) -> Query {
         let mut q = Query::new();
         self.dry_run.push_query("dry_run", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -3734,6 +4232,8 @@ pub struct PostPersonsQuery {
     pub force: Option<bool>,
     /// Omits the otherwise mandatory privacy policy agreement fields. Only effective when `privacy_policy_fields_mandatory_api` is disabled in the ChurchTools configuration. Clients must verify that configuration before using this parameter and must not use it as a fallback for missing agreement information.
     pub without_privacy_policy_agreement: Option<bool>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl PostPersonsQuery {
@@ -3741,6 +4241,7 @@ impl PostPersonsQuery {
         let mut q = Query::new();
         self.force.push_query("force", &mut q);
         self.without_privacy_policy_agreement.push_query("without_privacy_policy_agreement", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -3752,6 +4253,8 @@ pub struct PostPersonsFilterQuery {
     pub page: Option<i64>,
     /// Number of matching persons returned per page.
     pub limit: Option<i64>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl PostPersonsFilterQuery {
@@ -3759,6 +4262,7 @@ impl PostPersonsFilterQuery {
         let mut q = Query::new();
         self.page.push_query("page", &mut q);
         self.limit.push_query("limit", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -3799,6 +4303,8 @@ pub struct GetPersonsQuery {
     /// Include additional information
     /// Allowed values: `tags`.
     pub include: Option<Vec<String>>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl GetPersonsQuery {
@@ -3820,6 +4326,7 @@ impl GetPersonsQuery {
         self.email_exact.push_query("email-exact", &mut q);
         self.limit.push_query("limit", &mut q);
         self.include.push_query("include[]", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -3844,6 +4351,8 @@ pub struct GetPersonsBirthdaysQuery {
     pub my_groups: Option<bool>,
     /// Restrict results to statuses in both this filter and the birthday list configuration.
     pub status_ids: Option<Vec<i64>>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl GetPersonsBirthdaysQuery {
@@ -3857,6 +4366,7 @@ impl GetPersonsBirthdaysQuery {
         self.group_ids.push_query("group_ids[]", &mut q);
         self.my_groups.push_query("my_groups", &mut q);
         self.status_ids.push_query("status_ids[]", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -3865,12 +4375,15 @@ impl GetPersonsBirthdaysQuery {
 #[derive(Debug, Clone, Default)]
 pub struct GetPersonsDuplicatesQuery {
     pub reset_cache: Option<bool>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl GetPersonsDuplicatesQuery {
     pub(crate) fn to_query(&self) -> Query {
         let mut q = Query::new();
         self.reset_cache.push_query("reset_cache", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -3886,6 +4399,8 @@ pub struct GetPersonsIdGroupsQuery {
     pub show_to_delete_memberships: Option<bool>,
     /// If set groups were the user has the group member status 'requested' or 'waiting' are shown.
     pub show_requested_or_waiting_memberships: Option<bool>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl GetPersonsIdGroupsQuery {
@@ -3895,6 +4410,7 @@ impl GetPersonsIdGroupsQuery {
         self.show_inactive_groups.push_query("show_inactive_groups", &mut q);
         self.show_to_delete_memberships.push_query("show_to_delete_memberships", &mut q);
         self.show_requested_or_waiting_memberships.push_query("show_requested_or_waiting_memberships", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -3913,6 +4429,8 @@ pub struct GetPersonsPersonIdPostsQuery {
     pub last_post_indentifier: Option<String>,
     /// If set, only posts created after this date are returned. The date must be in RFC3339 format (Zulu-Date).
     pub after: Option<chrono::DateTime<chrono::Utc>>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl GetPersonsPersonIdPostsQuery {
@@ -3923,6 +4441,7 @@ impl GetPersonsPersonIdPostsQuery {
         self.before.push_query("before", &mut q);
         self.last_post_indentifier.push_query("last_post_indentifier", &mut q);
         self.after.push_query("after", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -3932,12 +4451,15 @@ impl GetPersonsPersonIdPostsQuery {
 pub struct DeletePersonsPersonIdAbsencesIdQuery {
     /// Perform the lookup without removing the absence.
     pub dry_run: Option<bool>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl DeletePersonsPersonIdAbsencesIdQuery {
     pub(crate) fn to_query(&self) -> Query {
         let mut q = Query::new();
         self.dry_run.push_query("dry_run", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -3952,6 +4474,8 @@ pub struct GetPersonsPersonIdAbsencesQuery {
     /// Order by absence start.
     /// Allowed values: `ASC`, `DESC`.
     pub order_direction: Option<String>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl GetPersonsPersonIdAbsencesQuery {
@@ -3960,6 +4484,7 @@ impl GetPersonsPersonIdAbsencesQuery {
         self.from.push_query("from", &mut q);
         self.to.push_query("to", &mut q);
         self.order_direction.push_query("order_direction", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -3969,12 +4494,15 @@ impl GetPersonsPersonIdAbsencesQuery {
 pub struct GetPersonsIdEventsQuery {
     /// Lower bound, strictly after midnight on this date. Defaults to today.
     pub from: Option<chrono::NaiveDate>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl GetPersonsIdEventsQuery {
     pub(crate) fn to_query(&self) -> Query {
         let mut q = Query::new();
         self.from.push_query("from", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -3984,12 +4512,15 @@ impl GetPersonsIdEventsQuery {
 pub struct DeletePersonsIdEventsIdServicesIdExchangerequestsIdQuery {
     /// Permanently remove the request instead of changing its status to `CANCELLED`.
     pub hard_delete: Option<bool>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl DeletePersonsIdEventsIdServicesIdExchangerequestsIdQuery {
     pub(crate) fn to_query(&self) -> Query {
         let mut q = Query::new();
         self.hard_delete.push_query("hardDelete", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -3999,12 +4530,15 @@ impl DeletePersonsIdEventsIdServicesIdExchangerequestsIdQuery {
 pub struct GetPersonsIdEventsIdServicesIdExchangerequestsQuery {
     /// `false` selects exchanges initiated from this assignment; `true` selects exchanges targeting it.
     pub incoming: Option<bool>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl GetPersonsIdEventsIdServicesIdExchangerequestsQuery {
     pub(crate) fn to_query(&self) -> Query {
         let mut q = Query::new();
         self.incoming.push_query("incoming", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -4014,12 +4548,15 @@ impl GetPersonsIdEventsIdServicesIdExchangerequestsQuery {
 pub struct GetPersonsIdExchangerequestsQuery {
     /// `false` selects exchanges received by the person; `true` selects exchanges initiated by the person.
     pub person_is_requester: Option<bool>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl GetPersonsIdExchangerequestsQuery {
     pub(crate) fn to_query(&self) -> Query {
         let mut q = Query::new();
         self.person_is_requester.push_query("personIsRequester", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -4032,6 +4569,8 @@ pub struct GetPersonsPersonIdFollowupsQuery {
     pub filter: Option<Vec<String>>,
     /// Maximum results in this page.
     pub limit: Option<i64>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl GetPersonsPersonIdFollowupsQuery {
@@ -4039,6 +4578,7 @@ impl GetPersonsPersonIdFollowupsQuery {
         let mut q = Query::new();
         self.filter.push_query("filter[]", &mut q);
         self.limit.push_query("limit", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -4048,12 +4588,15 @@ impl GetPersonsPersonIdFollowupsQuery {
 pub struct DeletePersonsIdServicerequestsIdQuery {
     /// Optional decline comment.
     pub comment: Option<String>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl DeletePersonsIdServicerequestsIdQuery {
     pub(crate) fn to_query(&self) -> Query {
         let mut q = Query::new();
         self.comment.push_query("comment", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -4066,6 +4609,8 @@ pub struct GetPersonsIdServicerequestsQuery {
     /// Deprecated. Legacy alias for only_future.
     #[deprecated = "deprecated in the ChurchTools API"]
     pub get_all_in_future: Option<bool>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl GetPersonsIdServicerequestsQuery {
@@ -4073,6 +4618,7 @@ impl GetPersonsIdServicerequestsQuery {
         let mut q = Query::new();
         self.only_future.push_query("only_future", &mut q);
         self.get_all_in_future.push_query("getAllInFuture", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -4084,6 +4630,8 @@ pub struct GetPollfornewsQuery {
     pub domain_types: Option<Vec<String>>,
     /// The date when you last called the API.
     pub since: Option<chrono::DateTime<chrono::Utc>>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl GetPollfornewsQuery {
@@ -4091,6 +4639,7 @@ impl GetPollfornewsQuery {
         let mut q = Query::new();
         self.domain_types.push_query("domain_types[]", &mut q);
         self.since.push_query("since", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -4100,12 +4649,15 @@ impl GetPollfornewsQuery {
 pub struct GetPostLinkingsQuery {
     /// Filters for which posts the linkings should be loaded.
     pub post_ids: Option<Vec<i64>>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl GetPostLinkingsQuery {
     pub(crate) fn to_query(&self) -> Query {
         let mut q = Query::new();
         self.post_ids.push_query("post_ids[]", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -4142,6 +4694,8 @@ pub struct GetPostSearchQuery {
     pub include: Option<Vec<String>>,
     /// If set to true, only posts of groups the user is member of are returned. If not set, posts of all groups are returned.
     pub only_my_groups: Option<bool>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl GetPostSearchQuery {
@@ -4159,6 +4713,7 @@ impl GetPostSearchQuery {
         self.group_ids.push_query("group_ids[]", &mut q);
         self.include.push_query("include[]", &mut q);
         self.only_my_groups.push_query("only_my_groups", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -4171,6 +4726,8 @@ pub struct GetPostReportsQuery {
     pub domain_id: Option<i64>,
     /// Allowed values: `accepted`, `declined`, `pending`, `pending-again`.
     pub status: Option<String>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl GetPostReportsQuery {
@@ -4179,6 +4736,7 @@ impl GetPostReportsQuery {
         self.domain_type.push_query("domain_type", &mut q);
         self.domain_id.push_query("domain_id", &mut q);
         self.status.push_query("status", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -4188,12 +4746,15 @@ impl GetPostReportsQuery {
 pub struct DeletePostsPostIdQuery {
     /// If set to true, the post will not be deleted but the response will contain the result of the deletion.
     pub dry_run: Option<bool>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl DeletePostsPostIdQuery {
     pub(crate) fn to_query(&self) -> Query {
         let mut q = Query::new();
         self.dry_run.push_query("dryRun", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -4204,12 +4765,15 @@ pub struct GetPostsPostIdQuery {
     /// If set, the response will include the specified data.
     /// Allowed values: `comments`, `hasSeen`, `reactions`.
     pub include: Option<Vec<String>>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl GetPostsPostIdQuery {
     pub(crate) fn to_query(&self) -> Query {
         let mut q = Query::new();
         self.include.push_query("include[]", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -4245,6 +4809,8 @@ pub struct GetPostsQuery {
     pub limit: Option<i64>,
     /// If set to true, only posts of groups the user is member of are returned. If not set, posts of all groups are returned.
     pub only_my_groups: Option<bool>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl GetPostsQuery {
@@ -4262,6 +4828,7 @@ impl GetPostsQuery {
         self.include.push_query("include[]", &mut q);
         self.limit.push_query("limit", &mut q);
         self.only_my_groups.push_query("only_my_groups", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -4271,12 +4838,15 @@ impl GetPostsQuery {
 pub struct GetProfilesSlugcheckSlugQuery {
     /// GUID of the profile currently being edited. If this profile already uses the slug, the slug is considered available.
     pub guid: Option<String>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl GetProfilesSlugcheckSlugQuery {
     pub(crate) fn to_query(&self) -> Query {
         let mut q = Query::new();
         self.guid.push_query("guid", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -4286,12 +4856,15 @@ impl GetProfilesSlugcheckSlugQuery {
 pub struct GetPublicgroupsIdQuery {
     /// Optional group-homepage hash.
     pub hash: Option<String>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl GetPublicgroupsIdQuery {
     pub(crate) fn to_query(&self) -> Query {
         let mut q = Query::new();
         self.hash.push_query("hash", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -4303,6 +4876,8 @@ pub struct GetPublicgroupsGroupIdFormQuery {
     pub token: Option<String>,
     /// Optional requester selection; updates the token’s requester and clicked selection.
     pub person_id: Option<i64>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl GetPublicgroupsGroupIdFormQuery {
@@ -4310,6 +4885,7 @@ impl GetPublicgroupsGroupIdFormQuery {
         let mut q = Query::new();
         self.token.push_query("token", &mut q);
         self.person_id.push_query("personId", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -4319,12 +4895,15 @@ impl GetPublicgroupsGroupIdFormQuery {
 pub struct GetPublicgroupsGroupIdPossiblerequestersQuery {
     /// The signup token for the registration
     pub token: Option<String>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl GetPublicgroupsGroupIdPossiblerequestersQuery {
     pub(crate) fn to_query(&self) -> Query {
         let mut q = Query::new();
         self.token.push_query("token", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -4334,12 +4913,15 @@ impl GetPublicgroupsGroupIdPossiblerequestersQuery {
 pub struct GetPublicgroupsIdSignoutdataQuery {
     /// Optional signup token; omit to use the current user.
     pub token: Option<String>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl GetPublicgroupsIdSignoutdataQuery {
     pub(crate) fn to_query(&self) -> Query {
         let mut q = Query::new();
         self.token.push_query("token", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -4364,6 +4946,8 @@ pub struct GetRepeatcalculationQuery {
     pub repeat_until: Option<chrono::NaiveDate>,
     /// Recurrence input: startDate.
     pub start_date: Option<serde_json::Value>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl GetRepeatcalculationQuery {
@@ -4377,6 +4961,7 @@ impl GetRepeatcalculationQuery {
         self.repeat_option.push_query("repeatOption", &mut q);
         self.repeat_until.push_query("repeatUntil", &mut q);
         self.start_date.push_query("startDate", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -4387,12 +4972,15 @@ pub struct GetResourceMasterdataQuery {
     /// Optional enrichment with person references for resource administrators.
     /// Allowed values: `involvedPersonsDomainObjects`.
     pub include: Option<Vec<String>>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl GetResourceMasterdataQuery {
     pub(crate) fn to_query(&self) -> Query {
         let mut q = Query::new();
         self.include.push_query("include[]", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -4403,12 +4991,15 @@ pub struct GetResourcesResourceIdQuery {
     /// Optional enrichment with person references for resource administrators.
     /// Allowed values: `involvedPersonsDomainObjects`.
     pub include: Option<Vec<String>>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl GetResourcesResourceIdQuery {
     pub(crate) fn to_query(&self) -> Query {
         let mut q = Query::new();
         self.include.push_query("include[]", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -4419,12 +5010,15 @@ pub struct GetResourcesQuery {
     /// Optional enrichment with person references for resource administrators.
     /// Allowed values: `involvedPersonsDomainObjects`.
     pub include: Option<Vec<String>>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl GetResourcesQuery {
     pub(crate) fn to_query(&self) -> Query {
         let mut q = Query::new();
         self.include.push_query("include[]", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -4435,12 +5029,15 @@ pub struct GetRoutinesQuery {
     /// Optional domain filter; group_membership is the currently registered handler.
     /// Allowed values: `group_membership`.
     pub domain_type: Option<String>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl GetRoutinesQuery {
     pub(crate) fn to_query(&self) -> Query {
         let mut q = Query::new();
         self.domain_type.push_query("domain_type", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -4450,12 +5047,15 @@ impl GetRoutinesQuery {
 pub struct PatchRoutinesRoutineIdQuery {
     /// Validate controller-level input/permissions without persisting; returns 204.
     pub dry_run: Option<bool>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl PatchRoutinesRoutineIdQuery {
     pub(crate) fn to_query(&self) -> Query {
         let mut q = Query::new();
         self.dry_run.push_query("dry_run", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -4468,6 +5068,8 @@ pub struct GetRoutinesRoutineIdRunsQuery {
     pub include: Option<Vec<String>>,
     /// Append unpersisted candidate runs with null IDs.
     pub with_potential_domain_objects: Option<bool>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl GetRoutinesRoutineIdRunsQuery {
@@ -4475,6 +5077,7 @@ impl GetRoutinesRoutineIdRunsQuery {
         let mut q = Query::new();
         self.include.push_query("include[]", &mut q);
         self.with_potential_domain_objects.push_query("with_potential_domain_objects", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -4484,12 +5087,15 @@ impl GetRoutinesRoutineIdRunsQuery {
 pub struct GetSamlLoginQuery {
     /// Absolute same-origin destination after successful login.
     pub redirect: Option<String>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl GetSamlLoginQuery {
     pub(crate) fn to_query(&self) -> Query {
         let mut q = Query::new();
         self.redirect.push_query("redirect", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -4500,6 +5106,8 @@ pub struct GetSearchQuery {
     pub query: Option<String>,
     /// Allowed values: `action`, `group`, `person`, `song`, `wiki_page`.
     pub domain_types: Option<Vec<String>>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl GetSearchQuery {
@@ -4507,6 +5115,7 @@ impl GetSearchQuery {
         let mut q = Query::new();
         self.query.push_query("query", &mut q);
         self.domain_types.push_query("domain_types[]", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -4517,7 +5126,10 @@ pub struct DeleteSecuritylevelsIdQuery {
     /// If set to true, the deletion is simulated but nothing will be deleted.
     pub dry_run: Option<bool>,
     /// Original name from the loaded level; a mismatch rejects the request with 409.
+    /// Since ChurchTools 3.138.3.
     pub expected_name: Option<String>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl DeleteSecuritylevelsIdQuery {
@@ -4525,6 +5137,7 @@ impl DeleteSecuritylevelsIdQuery {
         let mut q = Query::new();
         self.dry_run.push_query("dry_run", &mut q);
         self.expected_name.push_query("expectedName", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -4535,12 +5148,15 @@ pub struct PatchSecuritylevelsIdQuery {
     /// Deprecated. Ignored; changes to the hierarchy are always rejected.
     #[deprecated = "deprecated in the ChurchTools API"]
     pub forcereorder: Option<bool>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl PatchSecuritylevelsIdQuery {
     pub(crate) fn to_query(&self) -> Query {
         let mut q = Query::new();
         self.forcereorder.push_query("forcereorder", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -4551,12 +5167,15 @@ pub struct GetSongsSongIdQuery {
     /// Optional enrichments. Use include=tags for tags, or include\[\]=tags&include\[\]=arrangements for multiple values. Use include=usage for usage in the current month and the preceding 11 calendar months. Requires "view song statistics" in churchservice; otherwise the request returns 403. Comma-separated values are not supported. Arrangements are already returned without this option by the current API, but this will change in a future release. Omitted requests no enrichment.
     /// Allowed values: `arrangements`, `tags`, `usage`.
     pub include: Option<Vec<String>>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl GetSongsSongIdQuery {
     pub(crate) fn to_query(&self) -> Query {
         let mut q = Query::new();
         self.include.push_query("include[]", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -4582,6 +5201,8 @@ pub struct GetSongsQuery {
     pub include: Option<Vec<String>>,
     /// Number of songs per page, from 1 to 200.
     pub limit: Option<i64>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl GetSongsQuery {
@@ -4595,6 +5216,7 @@ impl GetSongsQuery {
         self.query.push_query("query", &mut q);
         self.include.push_query("include[]", &mut q);
         self.limit.push_query("limit", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -4618,7 +5240,10 @@ pub struct GetSyncExecutionsQuery {
     /// Filter by dry-run mode.
     pub is_dry_run: Option<bool>,
     /// Filter by errors. An execution has errors when its status is `ERROR` or it has logs at level `error`, `critical`, `alert` or `emergency`.
+    /// Since ChurchTools 3.139.0.
     pub has_errors: Option<bool>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl GetSyncExecutionsQuery {
@@ -4632,6 +5257,7 @@ impl GetSyncExecutionsQuery {
         self.statuses.push_query("statuses[]", &mut q);
         self.is_dry_run.push_query("is_dry_run", &mut q);
         self.has_errors.push_query("has_errors", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -4641,12 +5267,15 @@ impl GetSyncExecutionsQuery {
 pub struct GetSyncJobconfigsQuery {
     /// Restrict to these external connection IDs.
     pub external_system_ids: Option<Vec<i64>>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl GetSyncJobconfigsQuery {
     pub(crate) fn to_query(&self) -> Query {
         let mut q = Query::new();
         self.external_system_ids.push_query("external_system_ids[]", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -4676,6 +5305,8 @@ pub struct GetSyncLogsQuery {
     pub query: Option<String>,
     /// Select dry-run or actual-execution logs.
     pub is_dry_run: Option<bool>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl GetSyncLogsQuery {
@@ -4691,6 +5322,7 @@ impl GetSyncLogsQuery {
         self.levels.push_query("levels[]", &mut q);
         self.query.push_query("query", &mut q);
         self.is_dry_run.push_query("is_dry_run", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -4700,12 +5332,15 @@ impl GetSyncLogsQuery {
 pub struct DeleteSyncAdaptersIdQuery {
     /// Return a deletion report without deleting.
     pub dry_run: Option<bool>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl DeleteSyncAdaptersIdQuery {
     pub(crate) fn to_query(&self) -> Query {
         let mut q = Query::new();
         self.dry_run.push_query("dry_run", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -4723,6 +5358,8 @@ pub struct GetSyncConflictsQuery {
     pub domain_types: Option<Vec<String>>,
     /// External connection IDs of linked entity mappings.
     pub source_ids: Option<Vec<i64>>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl GetSyncConflictsQuery {
@@ -4732,6 +5369,7 @@ impl GetSyncConflictsQuery {
         self.types.push_query("types[]", &mut q);
         self.domain_types.push_query("domain_types[]", &mut q);
         self.source_ids.push_query("source_ids[]", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -4752,6 +5390,8 @@ pub struct GetSyncEntitymappingsQuery {
     pub source_id: Option<String>,
     /// Adapter-specific context key.
     pub scope: Option<String>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl GetSyncEntitymappingsQuery {
@@ -4763,6 +5403,7 @@ impl GetSyncEntitymappingsQuery {
         self.source_entity_id.push_query("source_entity_id[]", &mut q);
         self.source_id.push_query("source_id", &mut q);
         self.scope.push_query("scope", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -4774,6 +5415,8 @@ pub struct GetTranslationsQuery {
     pub updated_by_church: Option<bool>,
     /// Filter if translation has to be checked.
     pub needs_check: Option<bool>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl GetTranslationsQuery {
@@ -4781,6 +5424,7 @@ impl GetTranslationsQuery {
         let mut q = Query::new();
         self.updated_by_church.push_query("updated_by_church", &mut q);
         self.needs_check.push_query("needs_check", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -4790,12 +5434,15 @@ impl GetTranslationsQuery {
 pub struct GetTranslationsKeysbytextQuery {
     /// Translated text string
     pub query: Option<String>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl GetTranslationsKeysbytextQuery {
     pub(crate) fn to_query(&self) -> Query {
         let mut q = Query::new();
         self.query.push_query("query", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -4806,12 +5453,15 @@ pub struct GetWebsiteDataQuery {
     /// Include additional information
     /// Allowed values: `domainData`.
     pub include: Option<Vec<String>>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl GetWebsiteDataQuery {
     pub(crate) fn to_query(&self) -> Query {
         let mut q = Query::new();
         self.include.push_query("include[]", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -4821,12 +5471,15 @@ impl GetWebsiteDataQuery {
 pub struct GetWhoamiQuery {
     /// If set to `true` the route will return 401 Unauthorized if the user is not logged in.
     pub only_allow_authenticated: Option<bool>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl GetWhoamiQuery {
     pub(crate) fn to_query(&self) -> Query {
         let mut q = Query::new();
         self.only_allow_authenticated.push_query("only_allow_authenticated", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -4851,6 +5504,8 @@ pub struct GetWikiPagesQuery {
     pub include: Option<Vec<String>>,
     /// Maximum number of characters returned in `textPreview` when `include[]=preview` is requested. Ignored without `include[]=preview`.
     pub preview_length: Option<i64>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl GetWikiPagesQuery {
@@ -4863,6 +5518,7 @@ impl GetWikiPagesQuery {
         self.order_directions.push_query("order_directions[]", &mut q);
         self.include.push_query("include[]", &mut q);
         self.preview_length.push_query("preview_length", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -4874,6 +5530,8 @@ pub struct GetWikiSearchQuery {
     pub query: Option<String>,
     /// Wiki categories that should be searched. If none are given, all categories the user can view are searched. Categories the user is not allowed to view are silently filtered out.
     pub wiki_category_ids: Option<Vec<i64>>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl GetWikiSearchQuery {
@@ -4881,6 +5539,7 @@ impl GetWikiSearchQuery {
         let mut q = Query::new();
         self.query.push_query("query", &mut q);
         self.wiki_category_ids.push_query("wiki_category_ids[]", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }
@@ -4890,12 +5549,15 @@ impl GetWikiSearchQuery {
 pub struct GetWikiCategoriesIdPagesIdentifierQuery {
     /// Revision number; omission or 0 selects the latest revision. A nonexistent nonzero revision returns 404.
     pub version: Option<i64>,
+    /// Further query parameters as sent on the wire, e.g. ones a newer ChurchTools version added.
+    pub extra: Query,
 }
 
 impl GetWikiCategoriesIdPagesIdentifierQuery {
     pub(crate) fn to_query(&self) -> Query {
         let mut q = Query::new();
         self.version.push_query("version", &mut q);
+        q.extend(self.extra.iter().cloned());
         q
     }
 }

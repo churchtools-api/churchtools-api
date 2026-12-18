@@ -156,10 +156,13 @@ def _query_value(value: _t.Any) -> str:
     return str(value)
 
 
-def _query(items: _t.Iterable[_t.Tuple[str, _t.Any]]) -> _t.List[_t.Tuple[str, str]]:
-    """Builds wire query pairs; None is skipped, lists repeat the key."""
+def _query(
+    items: _t.Iterable[_t.Tuple[str, _t.Any]], extra: _t.Optional[_t.Mapping[str, _t.Any]] = None
+) -> _t.List[_t.Tuple[str, str]]:
+    """Builds wire query pairs; None is skipped, lists repeat the key. `extra` holds
+    further parameters by their wire name (`extra_query` of the generated methods)."""
     out: _t.List[_t.Tuple[str, str]] = []
-    for key, value in items:
+    for key, value in [*items, *(extra or {}).items()]:
         if value is None:
             continue
         values = value if isinstance(value, (list, tuple, set)) else [value]
@@ -201,12 +204,13 @@ class Resource:
         query: _t.List[_t.Tuple[str, str]],
         body: _t.Optional[str],
         upload: _t.Optional[_UploadArgs] = None,
+        since: _t.Optional[_t.Tuple[str, str]] = None,
     ) -> bytes:
         if upload is not None:
             field, form, files = upload
             parts = [(f.filename, f.content, f.content_type or _guess_type(f.filename)) for f in files]
-            return _t.cast(bytes, self._core.request_multipart(method, path, query, form, field, parts))
-        return _t.cast(bytes, self._core.request(method, path, query, body))
+            return _t.cast(bytes, self._core.request_multipart(method, path, query, form, field, parts, since))
+        return _t.cast(bytes, self._core.request(method, path, query, body, since))
 
     def _call(
         self,
@@ -217,8 +221,9 @@ class Resource:
         tp: _t.Any,
         envelope: bool = True,
         upload: _t.Optional[_UploadArgs] = None,
+        since: _t.Optional[_t.Tuple[str, str]] = None,
     ) -> _t.Any:
-        return _parse(self._raw(method, path, query, body, upload), tp, envelope)
+        return _parse(self._raw(method, path, query, body, upload, since), tp, envelope)
 
 
 def _guess_type(filename: str) -> str:
@@ -236,11 +241,19 @@ class Paginator(_t.Generic[T]):
     iteration.
     """
 
-    def __init__(self, core: _t.Any, path: str, query: _t.List[_t.Tuple[str, str]], item: _t.Any) -> None:
+    def __init__(
+        self,
+        core: _t.Any,
+        path: str,
+        query: _t.List[_t.Tuple[str, str]],
+        item: _t.Any,
+        since: _t.Optional[_t.Tuple[str, str]] = None,
+    ) -> None:
         self._core = core
         self._path = path
         self._query = query
         self._item = item
+        self._since = since
         self._prefetch = True
 
     def prefetch(self, enabled: bool = True) -> Paginator[T]:
@@ -258,12 +271,12 @@ class Paginator(_t.Generic[T]):
         return self
 
     def __iter__(self) -> _t.Iterator[T]:
-        for page in self._core.pages(self._path, self._query, self._prefetch):
+        for page in self._core.pages(self._path, self._query, self._prefetch, self._since):
             yield from _parse(page, _t.List[self._item], True)  # type: ignore[name-defined]
 
     def pages(self) -> _t.Iterator[_t.List[T]]:
         """Iterates page by page instead of item by item."""
-        for page in self._core.pages(self._path, self._query, self._prefetch):
+        for page in self._core.pages(self._path, self._query, self._prefetch, self._since):
             yield _parse(page, _t.List[self._item], True)  # type: ignore[name-defined]
 
     def to_list(self) -> _t.List[T]:

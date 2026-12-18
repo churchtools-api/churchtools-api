@@ -6,6 +6,7 @@ import re
 from dataclasses import dataclass
 from pathlib import Path
 
+from compat import MODEL_ALIASES
 from naming import (
     py_ident,
     unique,
@@ -30,8 +31,9 @@ from spec import (
 
 
 def py_type(t: T, quote_models: bool = True, enums: str = "") -> str:
-    """`enums`: "" plain `str`/`int`, "strict" `Literal[...]` for arguments, "open"
-    `Literal[...] | str` for responses, where the server may send new values."""
+    """`enums`: "" plain `str`/`int`, "open" `Literal[...] | str`: the known values for
+    completion, and any other value, because a newer server may send or accept more
+    ("strict" would be `Literal[...]` alone)."""
     k = t.kind
     if k == "any":
         return "_t.Any"
@@ -84,7 +86,8 @@ def write_python_models(schemas: Schemas, header: str, out: Path) -> None:
         "from ._base import CTModel, OptionalDateTime, StrMap\n",
     ]
     names = sorted(schemas.models)
-    lines.append(f"__all__ = {names!r}\n")
+    aliases = {old: new for old, new in sorted(MODEL_ALIASES.items()) if old not in schemas.models}
+    lines.append(f"__all__ = {sorted([*names, *aliases])!r}\n")
     for name in names:
         model = schemas.models[name]
         lines.append(f"\nclass {name}(CTModel):")
@@ -109,6 +112,8 @@ def write_python_models(schemas: Schemas, header: str, out: Path) -> None:
             doc = with_allowed(f.doc, f.type)
             if doc:
                 lines.append(py_docstring(doc, "    ").rstrip("\n"))
+    for old, new in aliases.items():
+        lines.append(f"\n#: Deprecated name of `{new}`.\n{old} = {new}")
     out.write_text("\n".join(lines) + "\n")
 
 
@@ -176,7 +181,7 @@ class PyParam:
 
 def python_params(op: Op) -> list[PyParam]:
     """Arguments of the generated Python method, in signature order before sorting."""
-    taken: set[str] = {"self"}
+    taken: set[str] = {"self", "extra_query"}
     out = []
     for p in op.params:
         if p.location == "query" and op.paginated and p.name == "page":
@@ -215,7 +220,7 @@ def python_method(op: Op) -> list[str]:
     body_expr = "None"
     warn_lines = []
     for p in python_params(op):
-        ann = model_type_for_resources(p.type, "strict")
+        ann = model_type_for_resources(p.type, "open")
         if p.kind == "path":
             sig_pos.append(f"{p.py}: {ann}")
             path_expr = path_expr.replace("{" + p.wire + "}", "{_seg(" + p.py + ")}")
@@ -258,6 +263,8 @@ def python_method(op: Op) -> list[str]:
     if op.body_model is not None:
         sig_kw.append((1, "extra_body: _t.Optional[_t.Dict[str, _t.Any]] = None"))
         body_expr = "_body({" + ", ".join(pairs) + "}, extra_body)"
+    # Query parameters the method does not know, e.g. ones a newer ChurchTools version added.
+    sig_kw.append((2, "extra_query: _t.Optional[_t.Mapping[str, _t.Any]] = None"))
 
     kw = [s for _, s in sorted(sig_kw, key=lambda x: x[0])]
     params = ["self", *sig_pos] + (["*", *kw] if kw else [])
@@ -292,7 +299,9 @@ def python_method(op: Op) -> list[str]:
     out.append(f"    ) -> {ret}:")
     out.append(py_docstring("\n".join(doc_lines), "        ").rstrip("\n"))
     out += warn_lines
-    q = "_query([" + ", ".join(query_items) + "])" if query_items else "[]"
+    q = "_query([" + ", ".join(query_items) + "], extra_query)"
+    # An older server answers 404 (or 405 for a new method on a known path) for an operation it does not have yet; `since` turns that into NotSupported.
+    since = f", since=({op.since!r}, {op.missing_in!r})" if op.since else ""
     upload_kw = ""
     if upload_expr:
         form_q = "_query([" + ", ".join(form_items) + "])" if form_items else "[]"
@@ -300,16 +309,16 @@ def python_method(op: Op) -> list[str]:
     path_lit = f'f"{path_expr}"' if "{" in path_expr else f'"{path_expr}"'
     if op.paginated:
         item = model_type_for_resources(op.result_type.inner[0], "open")
-        out.append(f"        return Paginator(self._core, {path_lit}, {q}, {item})")
+        out.append(f"        return Paginator(self._core, {path_lit}, {q}, {item}{since})")
     elif op.result in ("data", "json"):
         rt = model_type_for_resources(op.result_type, "open")
         out.append(
             f"        return _t.cast({rt}, self._call({op.method.upper()!r}, {path_lit}, {q}, {body_expr}, "
-            f"{rt}, envelope={op.result == 'data'}{upload_kw}))"
+            f"{rt}, envelope={op.result == 'data'}{upload_kw}{since}))"
         )
     elif op.result == "bytes":
-        out.append(f"        return self._raw({op.method.upper()!r}, {path_lit}, {q}, {body_expr}{upload_kw})")
+        out.append(f"        return self._raw({op.method.upper()!r}, {path_lit}, {q}, {body_expr}{upload_kw}{since})")
     else:
-        out.append(f"        self._raw({op.method.upper()!r}, {path_lit}, {q}, {body_expr}{upload_kw})")
+        out.append(f"        self._raw({op.method.upper()!r}, {path_lit}, {q}, {body_expr}{upload_kw}{since})")
     out.append("")
     return out

@@ -74,8 +74,9 @@ TLS-Bibliothek). Details stehen in der Doku unter „Installation“.
 ## ChurchTools-Versionen und Kompatibilität
 
 Der Code ist aus der API-Beschreibung von ChurchTools 3.139.0 erzeugt (`API_VERSION`). Gegen andere Versionen
-funktioniert er, soweit die API gleich ist: Neue Felder landen in `model_extra`/`extra`, neue Enum-Werte in
-Antworten sind erlaubt, fehlende Endpunkte antworten mit `404`.
+funktioniert er, soweit die API gleich ist: Neue Felder landen in `model_extra`/`extra`, neue Enum-Werte sind
+erlaubt, und ein Endpunkt, den ein älterer Server noch nicht hat, löst `NotSupported` aus. Details stehen in der
+Doku unter „ChurchTools-Versionen“.
 
 Die Paketversion folgt [SemVer](https://semver.org/lang/de/). Das Projekt startet mit 0.1.0; vor 1.0 kann jede
 Minor-Version inkompatible Änderungen enthalten, insbesondere wenn der Code für eine neue ChurchTools-Version neu
