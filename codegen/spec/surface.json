@@ -5865,6 +5865,7 @@
    "type": "str / String"
   },
   "MembershipAutomation": {
+   "configurationWarnings": "opt[list[MembershipAutomationConfigurationWarningsItem]] / Option<Vec<MembershipAutomationConfigurationWarningsItem>>",
    "definition": "MembershipAutomationDefinition / MembershipAutomationDefinition",
    "description": "opt[str] / Option<String>",
    "id": "int / i64",
@@ -5873,6 +5874,10 @@
    "revision": "int / i64",
    "status": "str / String",
    "targetGroupId": "int / i64"
+  },
+  "MembershipAutomationConfigurationWarningsItem": {
+   "code": "str / String",
+   "ruleId": "str / String"
   },
   "MembershipAutomationControl": {
    "automationId": "int / i64",
@@ -5895,7 +5900,7 @@
    "rules": "list[MembershipAutomationRule] / Vec<MembershipAutomationRule>",
    "schemaVersion": "int / i64",
    "scope": "MembershipAutomationDefinitionScope / MembershipAutomationDefinitionScope",
-   "whenNoMatch": "MembershipAutomationStatusPolicy / MembershipAutomationStatusPolicy"
+   "whenNoMatch": "opt[MembershipAutomationStatusPolicy] / Option<MembershipAutomationStatusPolicy>"
   },
   "MembershipAutomationDefinitionScope": {
    "condition": "opt[union] / serde_json::Value",
@@ -5924,14 +5929,22 @@
    "legacyBehavior": "str / String",
    "path": "str / String"
   },
+  "MembershipAutomationPassEffect": {
+   "operation": "str / String"
+  },
   "MembershipAutomationRule": {
    "condition": "union / serde_json::Value",
    "id": "str / String",
    "name": "str / String",
    "whenAbsent": "union / serde_json::Value",
+   "whenNoMatch": "opt[MembershipAutomationStatusPolicy] / Option<MembershipAutomationStatusPolicy>",
    "whenPresent": "MembershipAutomationStatusPolicy / MembershipAutomationStatusPolicy"
   },
   "MembershipAutomationRuleWhenAbsentVariant2": {
+   "operation": "str / String",
+   "values": "opt[MembershipAutomationValues] / Option<MembershipAutomationValues>"
+  },
+  "MembershipAutomationRuleWhenAbsentVariant3": {
    "operation": "str / String",
    "values": "MembershipAutomationValues / MembershipAutomationValues"
   },
@@ -5951,12 +5964,20 @@
   "MembershipAutomationRunSample": {
    "after": "opt[MembershipAutomationMembershipState] / Option<MembershipAutomationMembershipState>",
    "before": "opt[MembershipAutomationMembershipState] / Option<MembershipAutomationMembershipState>",
+   "contributingRuleIds": "opt[list[str]] / Option<Vec<String>>",
    "errorCode": "opt[str] / Option<String>",
    "operation": "opt[str] / Option<String>",
    "outcome": "str / String",
    "personId": "int / i64",
    "reason": "str / String",
-   "ruleId": "opt[str] / Option<String>"
+   "ruleId": "opt[str] / Option<String>",
+   "ruleOutcomes": "opt[list[MembershipAutomationRunSampleRuleOutcomesItem]] / Option<Vec<MembershipAutomationRunSampleRuleOutcomesItem>>"
+  },
+  "MembershipAutomationRunSampleRuleOutcomesItem": {
+   "action": "opt[str] / Option<String>",
+   "ifUnclaimed": "opt[bool] / Option<bool>",
+   "outcome": "str / String",
+   "ruleId": "str / String"
   },
   "MembershipAutomationRunSummary": {
    "applied": "opt[int] / Option<i64>",
@@ -5968,10 +5989,17 @@
    "matched": "opt[int] / Option<i64>",
    "noMatch": "opt[int] / Option<i64>",
    "planned": "opt[int] / Option<i64>",
+   "rules": "opt[list[MembershipAutomationRunSummaryRulesItem]] / Option<Vec<MembershipAutomationRunSummaryRulesItem>>",
    "samples": "opt[list[MembershipAutomationRunSample]] / Option<Vec<MembershipAutomationRunSample>>",
    "unchanged": "opt[int] / Option<i64>",
    "unknown": "opt[int] / Option<i64>",
    "unmanaged": "opt[int] / Option<i64>"
+  },
+  "MembershipAutomationRunSummaryRulesItem": {
+   "matched": "int / i64",
+   "noMatch": "int / i64",
+   "ruleId": "str / String",
+   "unknown": "int / i64"
   },
   "MembershipAutomationStatusPolicy": {
    "byRole": "opt[map[union]] / Option<std::collections::BTreeMap<String, serde_json::Value>>",
@@ -5980,9 +6008,15 @@
   },
   "MembershipAutomationStatusPolicyByRoleValueVariant1Variant2": {
    "operation": "str / String",
-   "values": "MembershipAutomationValues / MembershipAutomationValues"
+   "values": "opt[MembershipAutomationValues] / Option<MembershipAutomationValues>"
   },
   "MembershipAutomationStatusPolicyByRoleValueVariant1Variant3": {
+   "ifUnclaimed": "opt[bool] / Option<bool>",
+   "operation": "str / String",
+   "values": "opt[MembershipAutomationValues] / Option<MembershipAutomationValues>"
+  },
+  "MembershipAutomationStatusPolicyByRoleValueVariant1Variant4": {
+   "ifUnclaimed": "opt[bool] / Option<bool>",
    "operation": "str / String"
   },
   "MembershipAutomationStatusPolicyByRoleValueVariant2": {

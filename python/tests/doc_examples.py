@@ -5036,7 +5036,7 @@ def example_get_groups_groupid_members_automation_migration_preview(client: ct.C
 def example_post_groups_groupid_members_automation(client: ct.Client) -> None:
     result = client.groups.members.automation.create(
         42,
-        definition=ct.models.MembershipAutomationDefinition.model_validate({"rules": [{"condition": {}, "id": "members", "name": "Members with email", "whenAbsent": {}, "whenPresent": {}}], "schemaVersion": 1, "scope": {"includeArchivedPersons": False, "includeDeceasedPersons": False}, "whenNoMatch": {"default": {"operation": "keep"}}}),
+        definition=ct.models.MembershipAutomationDefinition.model_validate({"rules": [{"condition": {}, "id": "members", "name": "Members with email", "whenAbsent": {}, "whenPresent": {}}], "schemaVersion": 1, "scope": {"includeArchivedPersons": False, "includeDeceasedPersons": False}}),
         name="Membership with email",
     )
     print(result.name)

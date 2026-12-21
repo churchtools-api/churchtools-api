@@ -129,6 +129,23 @@
   "annotationLink",
   "description"
  ],
+ "MembershipAutomation": [
+  "configurationWarnings"
+ ],
+ "MembershipAutomationRule": [
+  "whenNoMatch"
+ ],
+ "MembershipAutomationRunSample": [
+  "contributingRuleIds",
+  "ruleOutcomes"
+ ],
+ "MembershipAutomationRunSummary": [
+  "rules"
+ ],
+ "MembershipAutomationStatusPolicyByRoleValueVariant1Variant3": [
+  "ifUnclaimed",
+  "values"
+ ],
  "PatchGroupsIdBody": [
   "defaultPostSummaryWithoutAccount"
  ],
