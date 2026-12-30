@@ -1004,6 +1004,7 @@ pub struct Agenda {
     #[serde(rename = "calendarId", deserialize_with = "crate::lenient::number")]
     pub calendar_id: i64,
     /// Linked event IDs visible to the current user. Events the user cannot view are omitted. Always present for event agendas, possibly empty; omitted for templates.
+    /// Since ChurchTools 3.139.0.
     #[serde(rename = "eventIds", default, skip_serializing_if = "Option::is_none")]
     pub event_ids: Option<Vec<i64>>,
     /// Zero-based index in the complete ordered items array where the event begins. Earlier items are marked isBeforeEvent and their visible, non-header durations are subtracted from the event start. Hidden items and headers still occupy positions in the array.
@@ -1406,15 +1407,19 @@ pub struct AgendaMailCreate {
     #[serde(deserialize_with = "crate::lenient::string")]
     pub body: String,
     /// Intended recipient count confirmed by the sender, excluding a sender-only copy. If the count no longer matches the deliverable recipients, nothing is queued.
+    /// Since ChurchTools 3.140.0.
     #[serde(rename = "confirmedDispatchRecipientCount", deserialize_with = "crate::lenient::opt_number", default, skip_serializing_if = "Option::is_none")]
     pub confirmed_dispatch_recipient_count: Option<i64>,
     /// IDs of the deliverable recipients shown to the sender, excluding a sender-only copy. If the set changes, nothing is queued.
+    /// Since ChurchTools 3.140.0.
     #[serde(rename = "confirmedDispatchRecipientIds", default, skip_serializing_if = "Option::is_none")]
     pub confirmed_dispatch_recipient_ids: Option<Vec<i64>>,
     /// Confirmation token returned by the event email preview. If the deliverable intended recipients change, nothing is queued, even when their count stays the same.
+    /// Since ChurchTools 3.140.0.
     #[serde(rename = "confirmedDispatchRecipientToken", deserialize_with = "crate::lenient::opt_string", default, skip_serializing_if = "Option::is_none")]
     pub confirmed_dispatch_recipient_token: Option<String>,
     /// Ignored. Event emails do not include a dispatch notice.
+    /// Since ChurchTools 3.140.0.
     #[serde(rename = "dispatchNotice", default, skip_serializing_if = "Option::is_none")]
     #[deprecated = "deprecated in the ChurchTools API"]
     pub dispatch_notice: Option<bool>,
@@ -3232,6 +3237,7 @@ pub struct Bill {
     #[serde(deserialize_with = "crate::lenient::number")]
     pub id: i64,
     /// Server classification of the receipt: true for an accepted electronic invoice (including warnings), false for an ordinary receipt, and null for legacy or unclassified receipts.
+    /// Since ChurchTools 3.140.0.
     #[serde(rename = "isValidElectronicInvoice", default, skip_serializing_if = "Option::is_none")]
     pub is_valid_electronic_invoice: Option<bool>,
     pub meta: MetaDataEntityId,
@@ -3820,8 +3826,9 @@ pub struct BookingConflict {
     #[serde(rename = "isAnonymized")]
     pub is_anonymized: bool,
     /// Number of resource units reserved by the conflicting booking.
-    #[serde(deserialize_with = "crate::lenient::number")]
-    pub quantity: i64,
+    /// Since ChurchTools 3.140.0.
+    #[serde(deserialize_with = "crate::lenient::opt_number", default, skip_serializing_if = "Option::is_none")]
+    pub quantity: Option<i64>,
     #[serde(rename = "startDate", serialize_with = "crate::datetime::serialize_utc")]
     pub start_date: chrono::DateTime<chrono::Utc>,
     /// Booking status: 1 = pending approval, 2 = approved, 3 = rejected. Rejected bookings are excluded from conflict checks.
@@ -4212,6 +4219,66 @@ pub struct BulkEventServiceAssignmentCreate {
     pub extra: serde_json::Map<String, serde_json::Value>,
 }
 
+/// For `create-follow-up`. Supply exactly one of `dueDate` or `duration`; `duration` must contain a supported day, month, or year count. `actionContext.groupId` is the originating group.
+/// Removed in ChurchTools 3.140.0.
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub struct BulkFollowUpActionCreate {
+    /// Allowed values: `accent`, `amber`, `basic`, `blue`, `constructive`, `critical`, `cyan`, `destructive`, `emerald`, `error`, `fuchsia`, `gray`, `green`, `indigo`, `info`, `lime`, `magic`, `orange`, `pink`, `purple`, `red`, `rose`, `sky`, `success`, `teal`, `violet`, `warning`, `yellow`.
+    ///
+    /// `None` leaves the field out, `Some(None)` sends `null`.
+    #[serde(deserialize_with = "crate::lenient::double_option", default, skip_serializing_if = "Option::is_none")]
+    pub color: Option<Option<String>>,
+    /// Allowed values: `immediately`, `when-completed`.
+    #[serde(rename = "continuationType", deserialize_with = "crate::lenient::string")]
+    pub continuation_type: String,
+    /// `None` leaves the field out, `Some(None)` sends `null`.
+    #[serde(deserialize_with = "crate::lenient::double_option", default, skip_serializing_if = "Option::is_none")]
+    pub description: Option<Option<String>>,
+    /// Exactly one of `dueDate` or `duration` must be specified.
+    #[serde(rename = "dueDate", default, skip_serializing_if = "Option::is_none")]
+    pub due_date: Option<chrono::NaiveDate>,
+    /// Exactly one of `dueDate` or `duration` must be specified. Within `duration`, at least one of `numDays`, `numMonths`, or `numYears` must be specified.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub duration: Option<BulkFollowUpActionCreateDuration>,
+    /// `None` leaves the field out, `Some(None)` sends `null`.
+    #[serde(deserialize_with = "crate::lenient::double_option", default, skip_serializing_if = "Option::is_none")]
+    pub icon: Option<Option<String>>,
+    /// `None` leaves the field out, `Some(None)` sends `null`.
+    #[serde(rename = "successGroupId", deserialize_with = "crate::lenient::double_option", default, skip_serializing_if = "Option::is_none")]
+    pub success_group_id: Option<Option<i64>>,
+    /// Allowed values: `active`, `requested`, `to_delete`, `waiting`.
+    ///
+    /// `None` leaves the field out, `Some(None)` sends `null`.
+    #[serde(rename = "successGroupMemberStatus", deserialize_with = "crate::lenient::double_option", default, skip_serializing_if = "Option::is_none")]
+    pub success_group_member_status: Option<Option<String>>,
+    /// `None` leaves the field out, `Some(None)` sends `null`.
+    #[serde(rename = "successGroupOfGroupTypeId", deserialize_with = "crate::lenient::double_option", default, skip_serializing_if = "Option::is_none")]
+    pub success_group_of_group_type_id: Option<Option<i64>>,
+    /// `None` leaves the field out, `Some(None)` sends `null`.
+    #[serde(rename = "successRoleId", deserialize_with = "crate::lenient::double_option", default, skip_serializing_if = "Option::is_none")]
+    pub success_role_id: Option<Option<i64>>,
+    #[serde(deserialize_with = "crate::lenient::string")]
+    pub title: String,
+    /// Fields not described by the spec, e.g. instance-specific DB fields.
+    #[serde(flatten)]
+    pub extra: serde_json::Map<String, serde_json::Value>,
+}
+
+/// Exactly one of `dueDate` or `duration` must be specified. Within `duration`, at least one of `numDays`, `numMonths`, or `numYears` must be specified.
+/// Removed in ChurchTools 3.140.0.
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub struct BulkFollowUpActionCreateDuration {
+    #[serde(rename = "numDays", deserialize_with = "crate::lenient::opt_number", default, skip_serializing_if = "Option::is_none")]
+    pub num_days: Option<i64>,
+    #[serde(rename = "numMonths", deserialize_with = "crate::lenient::opt_number", default, skip_serializing_if = "Option::is_none")]
+    pub num_months: Option<i64>,
+    #[serde(rename = "numYears", deserialize_with = "crate::lenient::opt_number", default, skip_serializing_if = "Option::is_none")]
+    pub num_years: Option<i64>,
+    /// Fields not described by the spec, e.g. instance-specific DB fields.
+    #[serde(flatten)]
+    pub extra: serde_json::Map<String, serde_json::Value>,
+}
+
 /// `group`/`addParentGroup`: Applies the setting to each selected group.
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 pub struct BulkGroupAddParentGroupUpdate {
@@ -4397,12 +4464,14 @@ pub struct BulkInfos {
     #[serde(rename = "allowedDomainObjectIdentifiers")]
     pub allowed_domain_object_identifiers: Vec<serde_json::Value>,
     /// Request field paths that must be supplied before checking targets.
-    #[serde(rename = "missingInput")]
-    pub missing_input: Vec<String>,
+    /// Since ChurchTools 3.140.0.
+    #[serde(rename = "missingInput", default, skip_serializing_if = "Option::is_none")]
+    pub missing_input: Option<Vec<String>>,
     /// Missing input takes precedence; allowed requires at least one checked target.
+    /// Since ChurchTools 3.140.0.
     /// Allowed values: `allowed`, `denied`, `needsInput`.
-    #[serde(deserialize_with = "crate::lenient::string")]
-    pub status: String,
+    #[serde(deserialize_with = "crate::lenient::opt_string", default, skip_serializing_if = "Option::is_none")]
+    pub status: Option<String>,
     /// Fields not described by the spec, e.g. instance-specific DB fields.
     #[serde(flatten)]
     pub extra: serde_json::Map<String, serde_json::Value>,
@@ -4519,6 +4588,31 @@ pub struct BulkJobQueued {
     /// Number of queued chunks, not number of affected objects. Normally up to 50 IDs per chunk; group/delete uses up to 5.
     #[serde(rename = "numberOfQueuedJobs", deserialize_with = "crate::lenient::number")]
     pub number_of_queued_jobs: i64,
+    /// Fields not described by the spec, e.g. instance-specific DB fields.
+    #[serde(flatten)]
+    pub extra: serde_json::Map<String, serde_json::Value>,
+}
+
+/// Payload for `send-member-email`.
+/// Removed in ChurchTools 3.140.0.
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub struct BulkMemberEmailActionCreate {
+    /// Include a sign-out URL when available.
+    #[serde(rename = "addSignOutUrl", default, skip_serializing_if = "Option::is_none")]
+    pub add_sign_out_url: Option<bool>,
+    #[serde(rename = "attachmentIds", default, skip_serializing_if = "Option::is_none")]
+    pub attachment_ids: Option<Vec<i64>>,
+    /// Email body.
+    #[serde(deserialize_with = "crate::lenient::opt_string", default, skip_serializing_if = "Option::is_none")]
+    pub body: Option<String>,
+    /// Optional sender person ID.
+    #[serde(rename = "senderId", deserialize_with = "crate::lenient::opt_number", default, skip_serializing_if = "Option::is_none")]
+    pub sender_id: Option<i64>,
+    #[serde(deserialize_with = "crate::lenient::string")]
+    pub subject: String,
+    /// Optional global template ID.
+    #[serde(rename = "templateId", deserialize_with = "crate::lenient::opt_number", default, skip_serializing_if = "Option::is_none")]
+    pub template_id: Option<i64>,
     /// Fields not described by the spec, e.g. instance-specific DB fields.
     #[serde(flatten)]
     pub extra: serde_json::Map<String, serde_json::Value>,
@@ -5474,12 +5568,14 @@ pub struct CheckinPerson {
     #[serde(default, skip_serializing_if = "serde_json::Value::is_null")]
     pub latitude: serde_json::Value,
     /// Coordinate transitioning to numeric values. Legacy responses may contain strings, including an empty string for missing coordinates.
+    /// Since ChurchTools 3.139.0.
     #[serde(rename = "latitudeLoose", default, skip_serializing_if = "serde_json::Value::is_null")]
     pub latitude_loose: serde_json::Value,
     /// Coordinate transitioning to numeric values. Legacy responses may contain strings, including an empty string for missing coordinates.
     #[serde(default, skip_serializing_if = "serde_json::Value::is_null")]
     pub longitude: serde_json::Value,
     /// Coordinate transitioning to numeric values. Legacy responses may contain strings, including an empty string for missing coordinates.
+    /// Since ChurchTools 3.139.0.
     #[serde(rename = "longitudeLoose", default, skip_serializing_if = "serde_json::Value::is_null")]
     pub longitude_loose: serde_json::Value,
     /// Fields not described by the spec, e.g. instance-specific DB fields.
@@ -5579,8 +5675,10 @@ pub struct CheckinPersonDataCreate {
     /// Required nonblank surname, trimmed before use.
     #[serde(rename = "lastName", deserialize_with = "crate::lenient::string")]
     pub last_name: String,
+    /// Since ChurchTools 3.139.0.
     #[serde(default, skip_serializing_if = "serde_json::Value::is_null")]
     pub latitude: serde_json::Value,
+    /// Since ChurchTools 3.139.0.
     #[serde(default, skip_serializing_if = "serde_json::Value::is_null")]
     pub longitude: serde_json::Value,
     /// `None` leaves the field out, `Some(None)` sends `null`.
@@ -5697,9 +5795,11 @@ pub struct Client {
     /// Stored DATEV identifier as a string or null.
     #[serde(rename = "datevConsultantNumber", deserialize_with = "crate::lenient::opt_string", default, skip_serializing_if = "Option::is_none")]
     pub datev_consultant_number: Option<String>,
+    /// Since ChurchTools 3.140.0.
     #[serde(rename = "donationReceiptTaxOfficeConfirmedDate", default, skip_serializing_if = "Option::is_none")]
     pub donation_receipt_tax_office_confirmed_date: Option<chrono::NaiveDate>,
     /// Person who confirmed the tax-office notification.
+    /// Since ChurchTools 3.140.0.
     #[serde(rename = "donationReceiptTaxOfficeConfirmedPid", deserialize_with = "crate::lenient::opt_number", default, skip_serializing_if = "Option::is_none")]
     pub donation_receipt_tax_office_confirmed_pid: Option<i64>,
     /// Optional valid email address. Use null or omit to clear it; an empty string is not accepted.
@@ -5755,8 +5855,70 @@ pub struct ClientCreate {
     #[serde(rename = "datevConsultantNumber", default, skip_serializing_if = "serde_json::Value::is_null")]
     pub datev_consultant_number: serde_json::Value,
     /// Revoke the tax-office confirmation. Confirmation is only possible through the dedicated endpoint. Omission preserves the current confirmation on update.
+    /// Since ChurchTools 3.140.0.
     #[serde(rename = "donationReceiptTaxOfficeConfirmed", default, skip_serializing_if = "Option::is_none")]
     pub donation_receipt_tax_office_confirmed: Option<bool>,
+    /// Optional valid email address. Use null or omit to clear it; an empty string is not accepted.
+    ///
+    /// `None` leaves the field out, `Some(None)` sends `null`.
+    #[serde(deserialize_with = "crate::lenient::double_option", default, skip_serializing_if = "Option::is_none")]
+    pub email: Option<Option<String>>,
+    /// Employer name used for electronically supported employer audits (euBP). Omitted or null clears it.
+    ///
+    /// `None` leaves the field out, `Some(None)` sends `null`.
+    #[serde(rename = "eubpBusinessName", deserialize_with = "crate::lenient::double_option", default, skip_serializing_if = "Option::is_none")]
+    pub eubp_business_name: Option<Option<String>>,
+    /// German employer business number for euBP: eight digits with a valid checksum. The first three digits must not be 000 or 100–110. Omitted or null clears it; empty string is rejected.
+    ///
+    /// `None` leaves the field out, `Some(None)` sends `null`.
+    #[serde(rename = "eubpBusinessNumber", deserialize_with = "crate::lenient::double_option", default, skip_serializing_if = "Option::is_none")]
+    pub eubp_business_number: Option<Option<String>>,
+    /// Trimmed client name, unique across finance clients.
+    #[serde(deserialize_with = "crate::lenient::string")]
+    pub name: String,
+    /// Optional contact information. Omitted or null clears it, including on update. These values are not trimmed by the controller.
+    ///
+    /// `None` leaves the field out, `Some(None)` sends `null`.
+    #[serde(deserialize_with = "crate::lenient::double_option", default, skip_serializing_if = "Option::is_none")]
+    pub phone: Option<Option<String>>,
+    /// Optional contact information. Omitted or null clears it, including on update. These values are not trimmed by the controller.
+    ///
+    /// `None` leaves the field out, `Some(None)` sends `null`.
+    #[serde(rename = "postalCode", deserialize_with = "crate::lenient::double_option", default, skip_serializing_if = "Option::is_none")]
+    pub postal_code: Option<Option<String>>,
+    /// Ascending display order. Required for creation and update.
+    #[serde(rename = "sortKey", deserialize_with = "crate::lenient::number")]
+    pub sort_key: i64,
+    /// Optional contact information. Omitted or null clears it, including on update. These values are not trimmed by the controller.
+    ///
+    /// `None` leaves the field out, `Some(None)` sends `null`.
+    #[serde(deserialize_with = "crate::lenient::double_option", default, skip_serializing_if = "Option::is_none")]
+    pub street: Option<Option<String>>,
+    /// Optional person ID of the treasurer. Omitted or null clears the assignment.
+    ///
+    /// `None` leaves the field out, `Some(None)` sends `null`.
+    #[serde(rename = "treasurerId", deserialize_with = "crate::lenient::double_option", default, skip_serializing_if = "Option::is_none")]
+    pub treasurer_id: Option<Option<i64>>,
+    /// Fields not described by the spec, e.g. instance-specific DB fields.
+    #[serde(flatten)]
+    pub extra: serde_json::Map<String, serde_json::Value>,
+}
+
+/// Replacement finance-client data. name and sortKey are required; omitted optional fields are cleared, including contact, DATEV and euBP fields.
+/// Removed in ChurchTools 3.140.0.
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub struct ClientUpdate {
+    /// Optional contact information. Omitted or null clears it, including on update. These values are not trimmed by the controller.
+    ///
+    /// `None` leaves the field out, `Some(None)` sends `null`.
+    #[serde(deserialize_with = "crate::lenient::double_option", default, skip_serializing_if = "Option::is_none")]
+    pub city: Option<Option<String>>,
+    /// Optional numeric DATEV client identifier. Numeric strings or numbers are accepted and stored as strings. Empty string is also accepted; omission or null clears it.
+    #[serde(rename = "datevClientNumber", default, skip_serializing_if = "serde_json::Value::is_null")]
+    pub datev_client_number: serde_json::Value,
+    /// Optional numeric DATEV consultant identifier. Numeric strings or numbers are accepted and stored as strings. Empty string is also accepted; omission or null clears it.
+    #[serde(rename = "datevConsultantNumber", default, skip_serializing_if = "serde_json::Value::is_null")]
+    pub datev_consultant_number: serde_json::Value,
     /// Optional valid email address. Use null or omit to clear it; an empty string is not accepted.
     ///
     /// `None` leaves the field out, `Some(None)` sends `null`.
@@ -6243,6 +6405,7 @@ pub struct Config {
     #[serde(deserialize_with = "crate::lenient::opt_string", default, skip_serializing_if = "Option::is_none")]
     pub evangelische_termine_vid: Option<String>,
     /// Enables the Advent sheep search for the German interface.
+    /// Since ChurchTools 3.139.0.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub feature_advent_search: Option<bool>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -6272,6 +6435,7 @@ pub struct Config {
     #[serde(deserialize_with = "crate::lenient::opt_string", default, skip_serializing_if = "Option::is_none")]
     pub feature_group: Option<String>,
     /// Enables post summary emails and related settings for group members without an account.
+    /// Since ChurchTools 3.140.0.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub feature_guest_post_summary: Option<bool>,
     /// Deprecated compatibility flag that is always true.
@@ -6287,6 +6451,7 @@ pub struct Config {
     #[deprecated = "deprecated in the ChurchTools API"]
     pub feature_newsfeed_comment_reactions: Option<bool>,
     /// Enables unseen-post badges and excludes seen posts from summary emails. Seen tracking is always active.
+    /// Since ChurchTools 3.139.0.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub feature_newsfeed_seen: Option<bool>,
     #[serde(deserialize_with = "crate::lenient::opt_string", default, skip_serializing_if = "Option::is_none")]
@@ -6294,20 +6459,26 @@ pub struct Config {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub feature_permission_new: Option<bool>,
     /// Enables configurable person fields for additional duplicate suggestions and matching identifiers in comparison cards. Name-based detection and mobile layout improvements remain available independently.
+    /// Since ChurchTools 3.140.0.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub feature_person_duplicate_identifiers: Option<bool>,
     /// This is a string that can only be true or false.
     /// Allowed values: `0`, `1`.
     #[serde(deserialize_with = "crate::lenient::opt_string", default, skip_serializing_if = "Option::is_none")]
     pub feature_posts: Option<String>,
+    /// Since ChurchTools 3.140.0.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub feature_probe_automations: Option<bool>,
+    /// Since ChurchTools 3.140.0.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub feature_probe_filters: Option<bool>,
+    /// Since ChurchTools 3.140.0.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub feature_probe_routines: Option<bool>,
+    /// Since ChurchTools 3.139.0.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub feature_resource_quantity: Option<bool>,
+    /// Since ChurchTools 3.139.0.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub feature_resource_settings: Option<bool>,
     /// This is a string that can only be true or false.
@@ -6487,6 +6658,7 @@ pub struct Config {
     #[serde(deserialize_with = "crate::lenient::opt_string", default, skip_serializing_if = "Option::is_none")]
     pub package: Option<String>,
     /// Includes name-based duplicate suggestions alongside matching person fields. Only effective when `feature_person_duplicate_identifiers` is enabled. Marked duplicate relationships are unaffected.
+    /// Since ChurchTools 3.140.0.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub person_duplicate_name_matching_enabled: Option<bool>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -6501,6 +6673,7 @@ pub struct Config {
     #[serde(deserialize_with = "crate::lenient::opt_string", default, skip_serializing_if = "Option::is_none")]
     pub post_email_summary_default_weekdays: Option<String>,
     /// Installation default for post summaries sent to people without a ChurchTools account.
+    /// Since ChurchTools 3.140.0.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub post_email_summary_without_account: Option<bool>,
     #[serde(deserialize_with = "crate::lenient::opt_string", default, skip_serializing_if = "Option::is_none")]
@@ -6533,6 +6706,7 @@ pub struct Config {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub privacy_policy_internal: Option<bool>,
     /// Minimum age for self-registration and independent privacy consent.
+    /// Since ChurchTools 3.140.0.
     #[serde(deserialize_with = "crate::lenient::opt_number", default, skip_serializing_if = "Option::is_none")]
     pub privacy_policy_minimum_age: Option<i64>,
     #[serde(deserialize_with = "crate::lenient::opt_string", default, skip_serializing_if = "Option::is_none")]
@@ -6634,6 +6808,22 @@ pub struct Config {
     pub welcome_subtext: Option<String>,
     #[serde(deserialize_with = "crate::lenient::opt_string", default, skip_serializing_if = "Option::is_none")]
     pub wget_path: Option<String>,
+    /// Removed in ChurchTools 3.139.0; only older servers send or read it.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    #[deprecated = "deprecated in the ChurchTools API"]
+    pub feature_old_group_module: Option<bool>,
+    /// Removed in ChurchTools 3.140.0; only older servers send or read it.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    #[deprecated = "deprecated in the ChurchTools API"]
+    pub feature_eubp: Option<bool>,
+    /// Removed in ChurchTools 3.140.0; only older servers send or read it.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    #[deprecated = "deprecated in the ChurchTools API"]
+    pub feature_finance_donators_datatable: Option<bool>,
+    /// Removed in ChurchTools 3.140.0; only older servers send or read it.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    #[deprecated = "deprecated in the ChurchTools API"]
+    pub feature_person_probe_filter: Option<bool>,
     /// Fields not described by the spec, e.g. instance-specific DB fields.
     #[serde(flatten)]
     pub extra: serde_json::Map<String, serde_json::Value>,
@@ -6995,8 +7185,9 @@ pub struct DbField {
     #[serde(rename = "isActive")]
     pub is_active: bool,
     /// Uses a person text, textarea or number field for automatic duplicate detection. Equal nonempty values in any configured field match regardless of names or differences in other fields. Missing or differing values do not prevent matches based on similar names.
-    #[serde(rename = "isAvailableInDuplicateMerge")]
-    pub is_available_in_duplicate_merge: bool,
+    /// Since ChurchTools 3.140.0.
+    #[serde(rename = "isAvailableInDuplicateMerge", default, skip_serializing_if = "Option::is_none")]
+    pub is_available_in_duplicate_merge: Option<bool>,
     /// Whether routines may use this field.
     #[serde(rename = "isAvailableInRoutines")]
     pub is_available_in_routines: bool,
@@ -7106,6 +7297,7 @@ pub struct DbFieldCreate {
     #[serde(rename = "isActive")]
     pub is_active: bool,
     /// Enables automatic duplicate detection using this field. May only be enabled for person fields of type text, textarea or number. Defaults to false on creation; updates preserve the existing setting when omitted.
+    /// Since ChurchTools 3.140.0.
     #[serde(rename = "isAvailableInDuplicateMerge", default, skip_serializing_if = "Option::is_none")]
     pub is_available_in_duplicate_merge: Option<bool>,
     /// Whether routines may use this field.
@@ -7170,9 +7362,11 @@ pub struct DbFieldOption {
     #[serde(default, skip_serializing_if = "serde_json::Value::is_null")]
     pub id: serde_json::Value,
     /// Whether a privacy agreement option can be deleted if it has no blocking references. Omitted for options without this flag.
+    /// Since ChurchTools 3.140.0.
     #[serde(rename = "isDeletable", default, skip_serializing_if = "Option::is_none")]
     pub is_deletable: Option<bool>,
     /// `false` for built-in consent recorder options whose names cannot be changed. Omitted for other options.
+    /// Since ChurchTools 3.140.0.
     #[serde(rename = "isNameEditable", default, skip_serializing_if = "Option::is_none")]
     pub is_name_editable: Option<bool>,
     #[serde(deserialize_with = "crate::lenient::opt_string", default, skip_serializing_if = "Option::is_none")]
@@ -7267,6 +7461,7 @@ pub struct DbFieldUpdate {
     #[serde(rename = "isActive", default, skip_serializing_if = "Option::is_none")]
     pub is_active: Option<bool>,
     /// Enables automatic duplicate detection using this field. May only be enabled for person fields of type text, textarea or number. Defaults to false on creation; updates preserve the existing setting when omitted.
+    /// Since ChurchTools 3.140.0.
     #[serde(rename = "isAvailableInDuplicateMerge", default, skip_serializing_if = "Option::is_none")]
     pub is_available_in_duplicate_merge: Option<bool>,
     /// Whether routines may use this field.
@@ -8354,9 +8549,11 @@ pub struct DonationReceipt {
     #[serde(rename = "donatorSpouseId", deserialize_with = "crate::lenient::opt_number", default, skip_serializing_if = "Option::is_none")]
     pub donator_spouse_id: Option<i64>,
     /// Signature approval for email captured at creation, independent of later template changes.
-    #[serde(rename = "emailApproved")]
-    pub email_approved: bool,
+    /// Since ChurchTools 3.140.0.
+    #[serde(rename = "emailApproved", default, skip_serializing_if = "Option::is_none")]
+    pub email_approved: Option<bool>,
     /// Last email dispatch of this document; emailed documents are excluded from batch downloads.
+    /// Since ChurchTools 3.140.0.
     #[serde(rename = "sentDate", deserialize_with = "crate::lenient::opt_datetime", serialize_with = "crate::datetime::serialize_opt_utc", default, skip_serializing_if = "Option::is_none")]
     pub sent_date: Option<chrono::DateTime<chrono::Utc>>,
     /// Stored or newly generated receipt type. Requested watermarking does not change the stored type in this response.
@@ -8386,8 +8583,10 @@ pub struct DonationReceiptCreate {
     /// Accounting period for the requested donor or pair.
     #[serde(deserialize_with = "crate::lenient::number")]
     pub accounting_period_id: i64,
+    /// Since ChurchTools 3.140.0.
     #[serde(deserialize_with = "crate::lenient::opt_string", default, skip_serializing_if = "Option::is_none")]
     pub donation_receipt_attachment_template_id: Option<String>,
+    /// Since ChurchTools 3.140.0.
     #[serde(deserialize_with = "crate::lenient::opt_string", default, skip_serializing_if = "Option::is_none")]
     pub donation_receipt_letter_template_id: Option<String>,
     /// DRAFT creates temporary PDFs, ORIGINAL creates persistent files, and DUPLICATE marks a copy. On reads this parameter chooses watermarking, not which stored record is selected.
@@ -8474,6 +8673,7 @@ pub struct DonationReceiptsCreate {
     #[serde(deserialize_with = "crate::lenient::string")]
     pub donation_receipt_letter_template_id: String,
     /// Limit creation to these donor households in the period. An empty selection never queues the entire period.
+    /// Since ChurchTools 3.140.0.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub donator_couple_ids: Option<Vec<String>>,
     /// Fields not described by the spec, e.g. instance-specific DB fields.
@@ -8491,24 +8691,30 @@ pub struct Donator {
     #[serde(deserialize_with = "crate::lenient::number")]
     pub count: i64,
     /// Recipient access locked after three incorrect postcode attempts.
+    /// Since ChurchTools 3.140.0.
     #[serde(rename = "donationReceiptAccessLocked", default, skip_serializing_if = "Option::is_none")]
     pub donation_receipt_access_locked: Option<bool>,
     /// Creation timestamp of the selected stored receipt, or null if no receipt exists.
     #[serde(rename = "donationReceiptCreatedDate", deserialize_with = "crate::lenient::opt_datetime", serialize_with = "crate::datetime::serialize_opt_utc", default, skip_serializing_if = "Option::is_none")]
     pub donation_receipt_created_date: Option<chrono::DateTime<chrono::Utc>>,
     /// Signature approval captured when the stored receipt was generated.
-    #[serde(rename = "donationReceiptEmailApproved")]
-    pub donation_receipt_email_approved: bool,
+    /// Since ChurchTools 3.140.0.
+    #[serde(rename = "donationReceiptEmailApproved", default, skip_serializing_if = "Option::is_none")]
+    pub donation_receipt_email_approved: Option<bool>,
     /// A timestamp in Zulu time format, e.g. '2022-10-19T12:00:00Z'
+    /// Since ChurchTools 3.140.0.
     #[serde(rename = "donationReceiptPaperDeliveryDate", deserialize_with = "crate::lenient::opt_datetime", serialize_with = "crate::datetime::serialize_opt_utc", default, skip_serializing_if = "Option::is_none")]
     pub donation_receipt_paper_delivery_date: Option<chrono::DateTime<chrono::Utc>>,
     /// Address used for the latest email dispatch.
+    /// Since ChurchTools 3.140.0.
     #[serde(rename = "donationReceiptRecipientEmail", deserialize_with = "crate::lenient::opt_string", default, skip_serializing_if = "Option::is_none")]
     pub donation_receipt_recipient_email: Option<String>,
     /// A timestamp in Zulu time format, e.g. '2022-10-19T12:00:00Z'
+    /// Since ChurchTools 3.140.0.
     #[serde(rename = "donationReceiptRetrievedDate", deserialize_with = "crate::lenient::opt_datetime", serialize_with = "crate::datetime::serialize_opt_utc", default, skip_serializing_if = "Option::is_none")]
     pub donation_receipt_retrieved_date: Option<chrono::DateTime<chrono::Utc>>,
     /// A timestamp in Zulu time format, e.g. '2022-10-19T12:00:00Z'
+    /// Since ChurchTools 3.140.0.
     #[serde(rename = "donationReceiptSentDate", deserialize_with = "crate::lenient::opt_datetime", serialize_with = "crate::datetime::serialize_opt_utc", default, skip_serializing_if = "Option::is_none")]
     pub donation_receipt_sent_date: Option<chrono::DateTime<chrono::Utc>>,
     /// Indicator if all necessary data for a donation receipt is available.
@@ -8518,6 +8724,7 @@ pub struct Donator {
     #[serde(rename = "hasDonationReceipt")]
     pub has_donation_receipt: bool,
     /// At least one donor in this household currently has a valid email address.
+    /// Since ChurchTools 3.140.0.
     #[serde(rename = "hasDonationReceiptEmail", default, skip_serializing_if = "Option::is_none")]
     pub has_donation_receipt_email: Option<bool>,
     /// Presence of first name, last name, street, postcode and city for the single donor or, for a pair, the person with the smaller ID. These are presence flags, not validated addresses.
@@ -9246,9 +9453,11 @@ pub struct EmailPlaceholderStatisticsCreate {
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 pub struct EmailPreview {
     /// Intended recipient count resolved for an event email preview.
+    /// Since ChurchTools 3.140.0.
     #[serde(rename = "dispatchNoticeRecipientCount", deserialize_with = "crate::lenient::opt_number", default, skip_serializing_if = "Option::is_none")]
     pub dispatch_notice_recipient_count: Option<i64>,
     /// Opaque confirmation token for the deliverable intended recipients of an event email preview.
+    /// Since ChurchTools 3.140.0.
     #[serde(rename = "dispatchNoticeRecipientToken", deserialize_with = "crate::lenient::opt_string", default, skip_serializing_if = "Option::is_none")]
     pub dispatch_notice_recipient_token: Option<String>,
     /// Rendered email preview HTML
@@ -9274,9 +9483,11 @@ pub struct EmailPreviewCreate {
     #[serde(rename = "groupId", deserialize_with = "crate::lenient::opt_number", default, skip_serializing_if = "Option::is_none")]
     pub group_id: Option<i64>,
     /// Render a dispatch notice for at least two intended recipients when the installation's marketing footer is disabled. Exclude sender-only copies from the count.
+    /// Since ChurchTools 3.140.0.
     #[serde(rename = "dispatchNoticeRecipientCount", deserialize_with = "crate::lenient::opt_number", default, skip_serializing_if = "Option::is_none")]
     pub dispatch_notice_recipient_count: Option<i64>,
     /// Resolve event email recipients using the same visibility and email checks as an event send with a confirmed recipient count. Takes precedence over dispatchNoticeRecipientCount.
+    /// Since ChurchTools 3.140.0.
     #[serde(rename = "eventDispatchNotice", default, skip_serializing_if = "Option::is_none")]
     pub event_dispatch_notice: Option<EmailPreviewCreateEventDispatchNotice>,
     /// ID of the person used to render person placeholders
@@ -9943,15 +10154,19 @@ pub struct EventMailCreate {
     #[serde(deserialize_with = "crate::lenient::string")]
     pub body: String,
     /// Intended recipient count confirmed by the sender, excluding a sender-only copy. If the count no longer matches the deliverable recipients, nothing is queued.
+    /// Since ChurchTools 3.140.0.
     #[serde(rename = "confirmedDispatchRecipientCount", deserialize_with = "crate::lenient::opt_number", default, skip_serializing_if = "Option::is_none")]
     pub confirmed_dispatch_recipient_count: Option<i64>,
     /// IDs of the deliverable recipients shown to the sender, excluding a sender-only copy. If the set changes, nothing is queued.
+    /// Since ChurchTools 3.140.0.
     #[serde(rename = "confirmedDispatchRecipientIds", default, skip_serializing_if = "Option::is_none")]
     pub confirmed_dispatch_recipient_ids: Option<Vec<i64>>,
     /// Confirmation token returned by the event email preview. If the deliverable intended recipients change, nothing is queued, even when their count stays the same.
+    /// Since ChurchTools 3.140.0.
     #[serde(rename = "confirmedDispatchRecipientToken", deserialize_with = "crate::lenient::opt_string", default, skip_serializing_if = "Option::is_none")]
     pub confirmed_dispatch_recipient_token: Option<String>,
     /// Ignored. Event emails do not include a dispatch notice.
+    /// Since ChurchTools 3.140.0.
     #[serde(rename = "dispatchNotice", default, skip_serializing_if = "Option::is_none")]
     #[deprecated = "deprecated in the ChurchTools API"]
     pub dispatch_notice: Option<bool>,
@@ -12094,6 +12309,7 @@ pub struct GetConfigResponse {
     #[serde(deserialize_with = "crate::lenient::opt_string", default, skip_serializing_if = "Option::is_none")]
     pub evangelische_termine_vid: Option<String>,
     /// Enables the Advent sheep search for the German interface.
+    /// Since ChurchTools 3.139.0.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub feature_advent_search: Option<bool>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -12123,6 +12339,7 @@ pub struct GetConfigResponse {
     #[serde(deserialize_with = "crate::lenient::opt_string", default, skip_serializing_if = "Option::is_none")]
     pub feature_group: Option<String>,
     /// Enables post summary emails and related settings for group members without an account.
+    /// Since ChurchTools 3.140.0.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub feature_guest_post_summary: Option<bool>,
     /// Deprecated compatibility flag that is always true.
@@ -12138,6 +12355,7 @@ pub struct GetConfigResponse {
     #[deprecated = "deprecated in the ChurchTools API"]
     pub feature_newsfeed_comment_reactions: Option<bool>,
     /// Enables unseen-post badges and excludes seen posts from summary emails. Seen tracking is always active.
+    /// Since ChurchTools 3.139.0.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub feature_newsfeed_seen: Option<bool>,
     #[serde(deserialize_with = "crate::lenient::opt_string", default, skip_serializing_if = "Option::is_none")]
@@ -12145,20 +12363,26 @@ pub struct GetConfigResponse {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub feature_permission_new: Option<bool>,
     /// Enables configurable person fields for additional duplicate suggestions and matching identifiers in comparison cards. Name-based detection and mobile layout improvements remain available independently.
+    /// Since ChurchTools 3.140.0.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub feature_person_duplicate_identifiers: Option<bool>,
     /// This is a string that can only be true or false.
     /// Allowed values: `0`, `1`.
     #[serde(deserialize_with = "crate::lenient::opt_string", default, skip_serializing_if = "Option::is_none")]
     pub feature_posts: Option<String>,
+    /// Since ChurchTools 3.140.0.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub feature_probe_automations: Option<bool>,
+    /// Since ChurchTools 3.140.0.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub feature_probe_filters: Option<bool>,
+    /// Since ChurchTools 3.140.0.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub feature_probe_routines: Option<bool>,
+    /// Since ChurchTools 3.139.0.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub feature_resource_quantity: Option<bool>,
+    /// Since ChurchTools 3.139.0.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub feature_resource_settings: Option<bool>,
     /// This is a string that can only be true or false.
@@ -12338,6 +12562,7 @@ pub struct GetConfigResponse {
     #[serde(deserialize_with = "crate::lenient::opt_string", default, skip_serializing_if = "Option::is_none")]
     pub package: Option<String>,
     /// Includes name-based duplicate suggestions alongside matching person fields. Only effective when `feature_person_duplicate_identifiers` is enabled. Marked duplicate relationships are unaffected.
+    /// Since ChurchTools 3.140.0.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub person_duplicate_name_matching_enabled: Option<bool>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -12352,6 +12577,7 @@ pub struct GetConfigResponse {
     #[serde(deserialize_with = "crate::lenient::opt_string", default, skip_serializing_if = "Option::is_none")]
     pub post_email_summary_default_weekdays: Option<String>,
     /// Installation default for post summaries sent to people without a ChurchTools account.
+    /// Since ChurchTools 3.140.0.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub post_email_summary_without_account: Option<bool>,
     #[serde(deserialize_with = "crate::lenient::opt_string", default, skip_serializing_if = "Option::is_none")]
@@ -12384,6 +12610,7 @@ pub struct GetConfigResponse {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub privacy_policy_internal: Option<bool>,
     /// Minimum age for self-registration and independent privacy consent.
+    /// Since ChurchTools 3.140.0.
     #[serde(deserialize_with = "crate::lenient::opt_number", default, skip_serializing_if = "Option::is_none")]
     pub privacy_policy_minimum_age: Option<i64>,
     #[serde(deserialize_with = "crate::lenient::opt_string", default, skip_serializing_if = "Option::is_none")]
@@ -12483,6 +12710,22 @@ pub struct GetConfigResponse {
     pub welcome_subtext: Option<String>,
     #[serde(deserialize_with = "crate::lenient::opt_string", default, skip_serializing_if = "Option::is_none")]
     pub wget_path: Option<String>,
+    /// Removed in ChurchTools 3.139.0; only older servers send or read it.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    #[deprecated = "deprecated in the ChurchTools API"]
+    pub feature_old_group_module: Option<bool>,
+    /// Removed in ChurchTools 3.140.0; only older servers send or read it.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    #[deprecated = "deprecated in the ChurchTools API"]
+    pub feature_eubp: Option<bool>,
+    /// Removed in ChurchTools 3.140.0; only older servers send or read it.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    #[deprecated = "deprecated in the ChurchTools API"]
+    pub feature_finance_donators_datatable: Option<bool>,
+    /// Removed in ChurchTools 3.140.0; only older servers send or read it.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    #[deprecated = "deprecated in the ChurchTools API"]
+    pub feature_person_probe_filter: Option<bool>,
     /// Fields not described by the spec, e.g. instance-specific DB fields.
     #[serde(flatten)]
     pub extra: serde_json::Map<String, serde_json::Value>,
@@ -13068,12 +13311,13 @@ pub struct GetSecuritylevelsIdResponse {
     pub id: i64,
     #[serde(deserialize_with = "crate::lenient::string")]
     pub name: String,
-    #[serde(rename = "sortKey", deserialize_with = "crate::lenient::number")]
-    pub sort_key: i64,
+    #[serde(rename = "sortKey", deserialize_with = "crate::lenient::opt_number", default, skip_serializing_if = "Option::is_none")]
+    pub sort_key: Option<i64>,
     #[serde(deserialize_with = "crate::lenient::opt_number", default, skip_serializing_if = "Option::is_none")]
     #[deprecated = "deprecated in the ChurchTools API"]
     pub sortkey: Option<i64>,
-    pub data: SecurityLevel,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub data: Option<SecurityLevel>,
     /// Fields not described by the spec, e.g. instance-specific DB fields.
     #[serde(flatten)]
     pub extra: serde_json::Map<String, serde_json::Value>,
@@ -14610,8 +14854,9 @@ pub struct GroupMemberFieldPersonDbField {
     #[serde(rename = "isActive")]
     pub is_active: bool,
     /// Uses a person text, textarea or number field for automatic duplicate detection. Equal nonempty values in any configured field match regardless of names or differences in other fields. Missing or differing values do not prevent matches based on similar names.
-    #[serde(rename = "isAvailableInDuplicateMerge")]
-    pub is_available_in_duplicate_merge: bool,
+    /// Since ChurchTools 3.140.0.
+    #[serde(rename = "isAvailableInDuplicateMerge", default, skip_serializing_if = "Option::is_none")]
+    pub is_available_in_duplicate_merge: Option<bool>,
     /// Whether routines may use this field.
     #[serde(rename = "isAvailableInRoutines")]
     pub is_available_in_routines: bool,
@@ -15292,6 +15537,7 @@ pub struct GroupSettings {
     #[serde(rename = "defaultPostPlaceholderText", deserialize_with = "crate::lenient::opt_string", default, skip_serializing_if = "Option::is_none")]
     pub default_post_placeholder_text: Option<String>,
     /// Whether to send this group's post summaries to people without a ChurchTools account. `null` inherits the installation default.
+    /// Since ChurchTools 3.140.0.
     #[serde(rename = "defaultPostSummaryWithoutAccount", default, skip_serializing_if = "Option::is_none")]
     pub default_post_summary_without_account: Option<bool>,
     /// Allowed values: `group_intern`, `group_visible`.
@@ -15928,8 +16174,9 @@ pub struct HtmlTemplate {
     #[serde(deserialize_with = "crate::lenient::string")]
     pub name: String,
     /// Version of the cover letter content used for signature confirmation.
-    #[serde(rename = "contentVersion", deserialize_with = "crate::lenient::number")]
-    pub content_version: i64,
+    /// Since ChurchTools 3.140.0.
+    #[serde(rename = "contentVersion", deserialize_with = "crate::lenient::opt_number", default, skip_serializing_if = "Option::is_none")]
+    pub content_version: Option<i64>,
     /// ID of the stored HTML content file, or `null` if no HTML content is stored.
     #[serde(rename = "htmlFileId", deserialize_with = "crate::lenient::opt_number", default, skip_serializing_if = "Option::is_none")]
     pub html_file_id: Option<i64>,
@@ -15944,6 +16191,7 @@ pub struct HtmlTemplate {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub owner: Option<DomainObjectPerson>,
     /// Confirmed signature type for this cover letter version; null means unconfirmed or not a cover letter.
+    /// Since ChurchTools 3.140.0.
     /// Allowed values: `inserted`, `manual`.
     #[serde(rename = "signatureType", deserialize_with = "crate::lenient::opt_string", default, skip_serializing_if = "Option::is_none")]
     pub signature_type: Option<String>,
@@ -16020,6 +16268,7 @@ pub struct HtmlTemplateInfo {
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 pub struct HtmlTemplateUpdate {
     /// Expected current version when confirming signatureType. A stale version returns 409. Content changes reset the signature decision; metadata changes do not.
+    /// Since ChurchTools 3.140.0.
     #[serde(rename = "contentVersion", deserialize_with = "crate::lenient::opt_number", default, skip_serializing_if = "Option::is_none")]
     pub content_version: Option<i64>,
     /// Replace HTML source when nonempty and truthy; null/omission and the string 0 preserve existing content. Empty string fails validation.
@@ -16048,6 +16297,7 @@ pub struct HtmlTemplateUpdate {
     #[serde(deserialize_with = "crate::lenient::double_option", default, skip_serializing_if = "Option::is_none")]
     pub name: Option<Option<String>>,
     /// Confirms the signature of a donation-receipt-letter template. Requires contentVersion and cannot accompany content changes.
+    /// Since ChurchTools 3.140.0.
     /// Allowed values: `inserted`, `manual`.
     #[serde(rename = "signatureType", deserialize_with = "crate::lenient::opt_string", default, skip_serializing_if = "Option::is_none")]
     pub signature_type: Option<String>,
@@ -16060,15 +16310,19 @@ pub struct HtmlTemplateUpdate {
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 pub struct Image {
     /// Whether the image was generated with AI.
-    #[serde(rename = "aiGenerated")]
-    pub ai_generated: bool,
+    /// Since ChurchTools 3.139.0.
+    #[serde(rename = "aiGenerated", default, skip_serializing_if = "Option::is_none")]
+    pub ai_generated: Option<bool>,
     /// Image credit or attribution.
+    /// Since ChurchTools 3.139.0.
     #[serde(deserialize_with = "crate::lenient::opt_string", default, skip_serializing_if = "Option::is_none")]
     pub annotation: Option<String>,
     /// Attribution link.
+    /// Since ChurchTools 3.139.0.
     #[serde(rename = "annotationLink", deserialize_with = "crate::lenient::opt_string", default, skip_serializing_if = "Option::is_none")]
     pub annotation_link: Option<String>,
     /// Alternative text describing the image for screen readers.
+    /// Since ChurchTools 3.139.0.
     #[serde(deserialize_with = "crate::lenient::opt_string", default, skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
     #[serde(rename = "additionalInfos")]
@@ -18779,6 +19033,7 @@ pub struct PatchGroupsIdBody {
     #[serde(rename = "appointmentId", deserialize_with = "crate::lenient::double_option", default, skip_serializing_if = "Option::is_none")]
     pub appointment_id: Option<Option<i64>>,
     /// Whether to send this group's post summaries to people without a ChurchTools account. `null` inherits the installation default.
+    /// Since ChurchTools 3.140.0.
     ///
     /// `None` leaves the field out, `Some(None)` sends `null`.
     #[serde(rename = "defaultPostSummaryWithoutAccount", deserialize_with = "crate::lenient::double_option", default, skip_serializing_if = "Option::is_none")]
@@ -18869,8 +19124,10 @@ pub struct PatchPersonsIdBody {
     pub job: Option<Option<String>>,
     #[serde(rename = "lastName", deserialize_with = "crate::lenient::opt_string", default, skip_serializing_if = "Option::is_none")]
     pub last_name: Option<String>,
+    /// Since ChurchTools 3.139.0.
     #[serde(default, skip_serializing_if = "serde_json::Value::is_null")]
     pub latitude: serde_json::Value,
+    /// Since ChurchTools 3.139.0.
     #[serde(default, skip_serializing_if = "serde_json::Value::is_null")]
     pub longitude: serde_json::Value,
     /// `None` leaves the field out, `Some(None)` sends `null`.
@@ -18960,6 +19217,7 @@ pub struct PatchPersonsPersonidMergeDuplicateidData {
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 pub struct PatchSecuritylevelsIdBody {
     /// Original name from the loaded level; a mismatch rejects the request with 409.
+    /// Since ChurchTools 3.138.3.
     #[serde(rename = "expectedName", deserialize_with = "crate::lenient::opt_string", default, skip_serializing_if = "Option::is_none")]
     pub expected_name: Option<String>,
     /// Ignored; changes to the hierarchy are always rejected.
@@ -18971,6 +19229,18 @@ pub struct PatchSecuritylevelsIdBody {
     /// A free ID between 1 and 99997 that preserves the hierarchy.
     #[serde(deserialize_with = "crate::lenient::opt_number", default, skip_serializing_if = "Option::is_none")]
     pub newid: Option<i64>,
+    /// Fields not described by the spec, e.g. instance-specific DB fields.
+    #[serde(flatten)]
+    pub extra: serde_json::Map<String, serde_json::Value>,
+}
+
+/// Removed in ChurchTools 3.139.0.
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub struct PatchSecuritylevelsIdResponse {
+    #[serde(deserialize_with = "crate::lenient::number")]
+    pub id: i64,
+    #[serde(deserialize_with = "crate::lenient::string")]
+    pub name: String,
     /// Fields not described by the spec, e.g. instance-specific DB fields.
     #[serde(flatten)]
     pub extra: serde_json::Map<String, serde_json::Value>,
@@ -19127,6 +19397,7 @@ pub struct PermissionAssignmentTarget {
     #[serde(rename = "domainType", deserialize_with = "crate::lenient::string")]
     pub domain_type: String,
     /// Distinct active global permission IDs. Direct counts stored grants; authorized counts effective grants. Direct and indirect can overlap. Cleanup counts permissions with at least one safely removable redundant direct selection. Propagated assignments are not cleanup candidates.
+    /// Since ChurchTools 3.139.0.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub statistics: Option<PermissionAssignmentTargetStatistics>,
     /// Fields not described by the spec, e.g. instance-specific DB fields.
@@ -19193,8 +19464,9 @@ pub struct PermissionDefinition {
     #[serde(deserialize_with = "crate::lenient::string")]
     pub description: String,
     /// Whether this permission can be assigned to everyone (person -1), including signed-in and anonymous users. Assignments of other permissions to this target are rejected with 403; existing assignments can still be removed.
-    #[serde(rename = "isPubliclyAssignable")]
-    pub is_publicly_assignable: bool,
+    /// Since ChurchTools 3.139.0.
+    #[serde(rename = "isPubliclyAssignable", default, skip_serializing_if = "Option::is_none")]
+    pub is_publicly_assignable: Option<bool>,
     /// Permission key within its module
     #[serde(deserialize_with = "crate::lenient::string")]
     pub key: String,
@@ -19265,15 +19537,18 @@ pub struct PermissionDelete {
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 pub struct PermissionModification {
     /// A timestamp in Zulu time format, e.g. '2022-10-19T12:00:00Z'
-    #[serde(rename = "createdDate", serialize_with = "crate::datetime::serialize_utc")]
-    pub created_date: chrono::DateTime<chrono::Utc>,
-    #[serde(rename = "createdPerson")]
-    pub created_person: MetaDataPersonId,
+    /// Since ChurchTools 3.139.0.
+    #[serde(rename = "createdDate", deserialize_with = "crate::lenient::opt_datetime", serialize_with = "crate::datetime::serialize_opt_utc", default, skip_serializing_if = "Option::is_none")]
+    pub created_date: Option<chrono::DateTime<chrono::Utc>>,
+    /// Since ChurchTools 3.139.0.
+    #[serde(rename = "createdPerson", default, skip_serializing_if = "Option::is_none")]
+    pub created_person: Option<MetaDataPersonId>,
     /// A timestamp in Zulu time format, e.g. '2022-10-19T12:00:00Z'
-    #[serde(rename = "modifiedDate", serialize_with = "crate::datetime::serialize_utc")]
-    pub modified_date: chrono::DateTime<chrono::Utc>,
-    #[serde(rename = "modifiedPerson")]
-    pub modified_person: MetaDataPersonId,
+    #[serde(rename = "modifiedDate", deserialize_with = "crate::lenient::opt_datetime", serialize_with = "crate::datetime::serialize_opt_utc", default, skip_serializing_if = "Option::is_none")]
+    pub modified_date: Option<chrono::DateTime<chrono::Utc>>,
+    /// Since ChurchTools 3.139.0.
+    #[serde(rename = "modifiedPerson", default, skip_serializing_if = "Option::is_none")]
+    pub modified_person: Option<MetaDataPersonId>,
     /// Use `modifiedPerson.id` instead.
     #[serde(rename = "modifiedPid", deserialize_with = "crate::lenient::opt_number", default, skip_serializing_if = "Option::is_none")]
     #[deprecated = "Use `modifiedPerson."]
@@ -19341,12 +19616,14 @@ pub struct PermissionPersonWithOrigins {
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 pub struct PermissionPersonWithOriginsOriginsItemVariant1 {
     /// This source contributes unrestricted indirect coverage after revocations. Unlike unrestricted, this describes its remaining contribution, not the original assignment.
+    /// Since ChurchTools 3.139.0.
     #[serde(rename = "contributesUnrestricted", default, skip_serializing_if = "Option::is_none")]
     pub contributes_unrestricted: Option<bool>,
     /// If set, this group type role permission is revoked by the group role with this ID and does not contribute to the effective value
     #[serde(rename = "revokedByGroupRoleId", deserialize_with = "crate::lenient::opt_number", default, skip_serializing_if = "Option::is_none")]
     pub revoked_by_group_role_id: Option<i64>,
     /// This source has an explicit unrestricted (-1) assignment. This is provenance, not an assertion that its remaining contribution is unrestricted after revocations; use value and indirectValue.
+    /// Since ChurchTools 3.139.0.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub unrestricted: Option<bool>,
     /// Value this source contributes: `true` for simple permissions, a number for level permissions (e.g. security levels) or a list of IDs for data permissions
@@ -19363,12 +19640,14 @@ pub struct PermissionPersonWithOriginsOriginsItemVariant1 {
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 pub struct PermissionPersonWithOriginsOriginsItemVariant2 {
     /// This source contributes unrestricted indirect coverage after revocations. Unlike unrestricted, this describes its remaining contribution, not the original assignment.
+    /// Since ChurchTools 3.139.0.
     #[serde(rename = "contributesUnrestricted", default, skip_serializing_if = "Option::is_none")]
     pub contributes_unrestricted: Option<bool>,
     /// If set, this group type role permission is revoked by the group role with this ID and does not contribute to the effective value
     #[serde(rename = "revokedByGroupRoleId", deserialize_with = "crate::lenient::opt_number", default, skip_serializing_if = "Option::is_none")]
     pub revoked_by_group_role_id: Option<i64>,
     /// This source has an explicit unrestricted (-1) assignment. This is provenance, not an assertion that its remaining contribution is unrestricted after revocations; use value and indirectValue.
+    /// Since ChurchTools 3.139.0.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub unrestricted: Option<bool>,
     /// Value this source contributes: `true` for simple permissions, a number for level permissions (e.g. security levels) or a list of IDs for data permissions
@@ -19385,12 +19664,14 @@ pub struct PermissionPersonWithOriginsOriginsItemVariant2 {
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 pub struct PermissionPersonWithOriginsOriginsItemVariant3 {
     /// This source contributes unrestricted indirect coverage after revocations. Unlike unrestricted, this describes its remaining contribution, not the original assignment.
+    /// Since ChurchTools 3.139.0.
     #[serde(rename = "contributesUnrestricted", default, skip_serializing_if = "Option::is_none")]
     pub contributes_unrestricted: Option<bool>,
     /// If set, this group type role permission is revoked by the group role with this ID and does not contribute to the effective value
     #[serde(rename = "revokedByGroupRoleId", deserialize_with = "crate::lenient::opt_number", default, skip_serializing_if = "Option::is_none")]
     pub revoked_by_group_role_id: Option<i64>,
     /// This source has an explicit unrestricted (-1) assignment. This is provenance, not an assertion that its remaining contribution is unrestricted after revocations; use value and indirectValue.
+    /// Since ChurchTools 3.139.0.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub unrestricted: Option<bool>,
     /// Value this source contributes: `true` for simple permissions, a number for level permissions (e.g. security levels) or a list of IDs for data permissions
@@ -19407,12 +19688,14 @@ pub struct PermissionPersonWithOriginsOriginsItemVariant3 {
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 pub struct PermissionPersonWithOriginsOriginsItemVariant4 {
     /// This source contributes unrestricted indirect coverage after revocations. Unlike unrestricted, this describes its remaining contribution, not the original assignment.
+    /// Since ChurchTools 3.139.0.
     #[serde(rename = "contributesUnrestricted", default, skip_serializing_if = "Option::is_none")]
     pub contributes_unrestricted: Option<bool>,
     /// If set, this group type role permission is revoked by the group role with this ID and does not contribute to the effective value
     #[serde(rename = "revokedByGroupRoleId", deserialize_with = "crate::lenient::opt_number", default, skip_serializing_if = "Option::is_none")]
     pub revoked_by_group_role_id: Option<i64>,
     /// This source has an explicit unrestricted (-1) assignment. This is provenance, not an assertion that its remaining contribution is unrestricted after revocations; use value and indirectValue.
+    /// Since ChurchTools 3.139.0.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub unrestricted: Option<bool>,
     /// Value this source contributes: `true` for simple permissions, a number for level permissions (e.g. security levels) or a list of IDs for data permissions
@@ -19432,12 +19715,14 @@ pub struct PermissionPersonWithOriginsOriginsItemVariant4 {
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 pub struct PermissionPersonWithOriginsOriginsItemVariant5 {
     /// This source contributes unrestricted indirect coverage after revocations. Unlike unrestricted, this describes its remaining contribution, not the original assignment.
+    /// Since ChurchTools 3.139.0.
     #[serde(rename = "contributesUnrestricted", default, skip_serializing_if = "Option::is_none")]
     pub contributes_unrestricted: Option<bool>,
     /// If set, this group type role permission is revoked by the group role with this ID and does not contribute to the effective value
     #[serde(rename = "revokedByGroupRoleId", deserialize_with = "crate::lenient::opt_number", default, skip_serializing_if = "Option::is_none")]
     pub revoked_by_group_role_id: Option<i64>,
     /// This source has an explicit unrestricted (-1) assignment. This is provenance, not an assertion that its remaining contribution is unrestricted after revocations; use value and indirectValue.
+    /// Since ChurchTools 3.139.0.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub unrestricted: Option<bool>,
     /// Value this source contributes: `true` for simple permissions, a number for level permissions (e.g. security levels) or a list of IDs for data permissions
@@ -19457,12 +19742,14 @@ pub struct PermissionPersonWithOriginsOriginsItemVariant5 {
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 pub struct PermissionPersonWithOriginsOriginsItemVariant6 {
     /// This source contributes unrestricted indirect coverage after revocations. Unlike unrestricted, this describes its remaining contribution, not the original assignment.
+    /// Since ChurchTools 3.139.0.
     #[serde(rename = "contributesUnrestricted", default, skip_serializing_if = "Option::is_none")]
     pub contributes_unrestricted: Option<bool>,
     /// If set, this group type role permission is revoked by the group role with this ID and does not contribute to the effective value
     #[serde(rename = "revokedByGroupRoleId", deserialize_with = "crate::lenient::opt_number", default, skip_serializing_if = "Option::is_none")]
     pub revoked_by_group_role_id: Option<i64>,
     /// This source has an explicit unrestricted (-1) assignment. This is provenance, not an assertion that its remaining contribution is unrestricted after revocations; use value and indirectValue.
+    /// Since ChurchTools 3.139.0.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub unrestricted: Option<bool>,
     /// Value this source contributes: `true` for simple permissions, a number for level permissions (e.g. security levels) or a list of IDs for data permissions
@@ -19490,12 +19777,14 @@ pub struct PermissionPersonWithOriginsOriginsItemVariant6 {
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 pub struct PermissionPersonWithOriginsOriginsItemVariant7 {
     /// This source contributes unrestricted indirect coverage after revocations. Unlike unrestricted, this describes its remaining contribution, not the original assignment.
+    /// Since ChurchTools 3.139.0.
     #[serde(rename = "contributesUnrestricted", default, skip_serializing_if = "Option::is_none")]
     pub contributes_unrestricted: Option<bool>,
     /// If set, this group type role permission is revoked by the group role with this ID and does not contribute to the effective value
     #[serde(rename = "revokedByGroupRoleId", deserialize_with = "crate::lenient::opt_number", default, skip_serializing_if = "Option::is_none")]
     pub revoked_by_group_role_id: Option<i64>,
     /// This source has an explicit unrestricted (-1) assignment. This is provenance, not an assertion that its remaining contribution is unrestricted after revocations; use value and indirectValue.
+    /// Since ChurchTools 3.139.0.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub unrestricted: Option<bool>,
     /// Value this source contributes: `true` for simple permissions, a number for level permissions (e.g. security levels) or a list of IDs for data permissions
@@ -19614,12 +19903,14 @@ pub struct PermissionWithOrigins {
     #[serde(rename = "authId", deserialize_with = "crate::lenient::number")]
     pub auth_id: i64,
     /// Stored direct configuration, independent of effectiveness. Explicit unrestricted assignments retain -1 rather than expanding to current options. Returned by global person and group-role origins.
+    /// Since ChurchTools 3.139.0.
     #[serde(rename = "directValue", default, skip_serializing_if = "serde_json::Value::is_null")]
     pub direct_value: serde_json::Value,
     /// Combined effective value: flag, maximum level (99999 for unrestricted), or selected IDs. No effective grant is false, 0 or \[\] according to value type. Multi-value unrestricted grants expand to current IDs, so their original unrestricted assignment is not preserved in this value.
     #[serde(rename = "effectiveValue", default, skip_serializing_if = "serde_json::Value::is_null")]
     pub effective_value: serde_json::Value,
     /// Combined non-revoked upstream contributions, excluding this owner. Intact explicit unrestricted assignments retain -1. When a source also has stored revokes or revoked contributions, its value follows the canonical authorization calculator without restoring explicit -1 provenance; cleanup of a direct -1 is conservatively excluded for that source. Maximum-level values use the highest inherited level.
+    /// Since ChurchTools 3.139.0.
     #[serde(rename = "indirectValue", default, skip_serializing_if = "serde_json::Value::is_null")]
     pub indirect_value: serde_json::Value,
     /// Module the permission belongs to
@@ -19627,6 +19918,7 @@ pub struct PermissionWithOrigins {
     pub module: String,
     pub origins: Vec<serde_json::Value>,
     /// Safely removable redundant direct selections. Null identifies a boolean assignment. A finite selection never makes an explicit -1 redundant; maximum-level redundancy requires at least the direct level. Propagated assignments are excluded.
+    /// Since ChurchTools 3.139.0.
     #[serde(rename = "redundantDataIds", default, skip_serializing_if = "Option::is_none")]
     pub redundant_data_ids: Option<Vec<Option<i64>>>,
     /// Fields not described by the spec, e.g. instance-specific DB fields.
@@ -19939,8 +20231,9 @@ pub struct PersonMergeInfo {
     #[serde(rename = "personDiff")]
     pub person_diff: Vec<PersonMergePersonDiff>,
     /// External connection IDs for which both persons are linked to different external records. These conflicts prevent merging.
-    #[serde(rename = "syncConflictSourceIds")]
-    pub sync_conflict_source_ids: Vec<i64>,
+    /// Since ChurchTools 3.139.0.
+    #[serde(rename = "syncConflictSourceIds", default, skip_serializing_if = "Option::is_none")]
+    pub sync_conflict_source_ids: Option<Vec<i64>>,
     /// Fields not described by the spec, e.g. instance-specific DB fields.
     #[serde(flatten)]
     pub extra: serde_json::Map<String, serde_json::Value>,
@@ -20438,8 +20731,10 @@ pub struct PersonUpdateable {
     pub job: Option<Option<String>>,
     #[serde(rename = "lastName", deserialize_with = "crate::lenient::opt_string", default, skip_serializing_if = "Option::is_none")]
     pub last_name: Option<String>,
+    /// Since ChurchTools 3.139.0.
     #[serde(default, skip_serializing_if = "serde_json::Value::is_null")]
     pub latitude: serde_json::Value,
+    /// Since ChurchTools 3.139.0.
     #[serde(default, skip_serializing_if = "serde_json::Value::is_null")]
     pub longitude: serde_json::Value,
     /// `None` leaves the field out, `Some(None)` sends `null`.
@@ -20664,6 +20959,7 @@ pub struct Post {
     #[serde(deserialize_with = "crate::lenient::string")]
     pub guid: String,
     /// Whether the current person has seen this local post. Returned with include\[\]=hasSeen; null for anonymous requests. Edits do not reset this state. Not provided for external posts.
+    /// Since ChurchTools 3.139.0.
     #[serde(rename = "hasSeen", default, skip_serializing_if = "Option::is_none")]
     pub has_seen: Option<bool>,
     #[serde(deserialize_with = "crate::lenient::number")]
@@ -21013,15 +21309,19 @@ pub struct PostGroupsIdMeetingsBody {
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 pub struct PostImageMeta {
     /// Whether the image was generated with AI.
-    #[serde(rename = "aiGenerated")]
-    pub ai_generated: bool,
+    /// Since ChurchTools 3.139.0.
+    #[serde(rename = "aiGenerated", default, skip_serializing_if = "Option::is_none")]
+    pub ai_generated: Option<bool>,
     /// Image credit or attribution.
+    /// Since ChurchTools 3.139.0.
     #[serde(deserialize_with = "crate::lenient::opt_string", default, skip_serializing_if = "Option::is_none")]
     pub annotation: Option<String>,
     /// Attribution link.
+    /// Since ChurchTools 3.139.0.
     #[serde(rename = "annotationLink", deserialize_with = "crate::lenient::opt_string", default, skip_serializing_if = "Option::is_none")]
     pub annotation_link: Option<String>,
     /// Alternative text describing the image for screen readers.
+    /// Since ChurchTools 3.139.0.
     #[serde(deserialize_with = "crate::lenient::opt_string", default, skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
     /// Image width divided by height, if known.
@@ -21196,8 +21496,9 @@ pub struct PostPermissionsAssignmentTargetsPersonSummaryQueryDataTargetsItem {
     #[serde(rename = "personCount", deserialize_with = "crate::lenient::number")]
     pub person_count: i64,
     /// Up to three reached person IDs in ascending numeric order
-    #[serde(rename = "previewPersonIds")]
-    pub preview_person_ids: Vec<i64>,
+    /// Since ChurchTools 3.140.0.
+    #[serde(rename = "previewPersonIds", default, skip_serializing_if = "Option::is_none")]
+    pub preview_person_ids: Option<Vec<i64>>,
     /// Fields not described by the spec, e.g. instance-specific DB fields.
     #[serde(flatten)]
     pub extra: serde_json::Map<String, serde_json::Value>,
@@ -21300,8 +21601,10 @@ pub struct PostPersonsBody {
     pub job: Option<Option<String>>,
     #[serde(rename = "lastName", deserialize_with = "crate::lenient::opt_string", default, skip_serializing_if = "Option::is_none")]
     pub last_name: Option<String>,
+    /// Since ChurchTools 3.139.0.
     #[serde(default, skip_serializing_if = "serde_json::Value::is_null")]
     pub latitude: serde_json::Value,
+    /// Since ChurchTools 3.139.0.
     #[serde(default, skip_serializing_if = "serde_json::Value::is_null")]
     pub longitude: serde_json::Value,
     /// `None` leaves the field out, `Some(None)` sends `null`.
@@ -21510,6 +21813,20 @@ pub struct PostSecuritylevelsIdBody {
     pub extra: serde_json::Map<String, serde_json::Value>,
 }
 
+/// Removed in ChurchTools 3.139.0.
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub struct PostSecuritylevelsIdResponse {
+    #[serde(deserialize_with = "crate::lenient::number")]
+    pub id: i64,
+    #[serde(deserialize_with = "crate::lenient::string")]
+    pub name: String,
+    #[serde(rename = "sortKey", deserialize_with = "crate::lenient::number")]
+    pub sort_key: i64,
+    /// Fields not described by the spec, e.g. instance-specific DB fields.
+    #[serde(flatten)]
+    pub extra: serde_json::Map<String, serde_json::Value>,
+}
+
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 pub struct PostSimulateBody {
     #[serde(rename = "personId", deserialize_with = "crate::lenient::number")]
@@ -21665,9 +21982,11 @@ pub struct ProbeInvocation {
     #[serde(deserialize_with = "crate::lenient::map")]
     pub data: std::collections::BTreeMap<String, serde_json::Value>,
     /// User-authored note explaining why the condition is used.
+    /// Since ChurchTools 3.140.0.
     #[serde(deserialize_with = "crate::lenient::opt_string", default, skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
     /// User-authored name for the condition or block.
+    /// Since ChurchTools 3.140.0.
     #[serde(deserialize_with = "crate::lenient::opt_string", default, skip_serializing_if = "Option::is_none")]
     pub label: Option<String>,
     /// Allowed values: `probe-group-field`, `probe-group-hierarchy`, `probe-group-meeting-attendance`, `probe-group-membership`, `probe-group-membership-field`, `probe-group-tags`, `probe-person-donations`, `probe-person-field`, `probe-person-radius`, `probe-person-tags`.
@@ -21684,9 +22003,11 @@ pub struct ProbeLogicalExpression {
     /// Nested expressions. The `not` operator requires exactly one child; all other operators accept between one and 20 children. Entries have the same shape as ProbeExpression, but are documented without a recursive $ref because some OpenAPI tooling cannot resolve recursive schemas.
     pub children: Vec<std::collections::BTreeMap<String, serde_json::Value>>,
     /// User-authored note explaining why the condition is used.
+    /// Since ChurchTools 3.140.0.
     #[serde(deserialize_with = "crate::lenient::opt_string", default, skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
     /// User-authored name for the condition or block.
+    /// Since ChurchTools 3.140.0.
     #[serde(deserialize_with = "crate::lenient::opt_string", default, skip_serializing_if = "Option::is_none")]
     pub label: Option<String>,
     /// Allowed values: `and`, `not`, `or`, `xor`.
@@ -21725,9 +22046,11 @@ pub struct ProbeMembershipGroupTraversalExpression {
 pub struct ProbeMembershipTraversalExpression {
     pub data: ProbeMembershipTraversalExpressionData,
     /// User-authored note explaining why the condition is used.
+    /// Since ChurchTools 3.140.0.
     #[serde(deserialize_with = "crate::lenient::opt_string", default, skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
     /// User-authored name for the condition or block.
+    /// Since ChurchTools 3.140.0.
     #[serde(deserialize_with = "crate::lenient::opt_string", default, skip_serializing_if = "Option::is_none")]
     pub label: Option<String>,
     #[serde(deserialize_with = "crate::lenient::string")]
@@ -21744,6 +22067,7 @@ pub struct ProbeMembershipTraversalExpression {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 pub struct ProbeMembershipTraversalExpressionData {
+    /// Since ChurchTools 3.140.0.
     #[serde(rename = "allGroups", default, skip_serializing_if = "Option::is_none")]
     pub all_groups: Option<bool>,
     #[serde(rename = "groupId", deserialize_with = "crate::lenient::opt_number", default, skip_serializing_if = "Option::is_none")]
@@ -21752,6 +22076,7 @@ pub struct ProbeMembershipTraversalExpressionData {
     #[serde(rename = "groupMemberStatus", deserialize_with = "crate::lenient::opt_string", default, skip_serializing_if = "Option::is_none")]
     pub group_member_status: Option<String>,
     /// Existing group-status ID; does not restrict membership status.
+    /// Since ChurchTools 3.140.0.
     #[serde(rename = "groupStatusId", deserialize_with = "crate::lenient::opt_number", default, skip_serializing_if = "Option::is_none")]
     pub group_status_id: Option<i64>,
     #[serde(rename = "groupTypeId", deserialize_with = "crate::lenient::opt_number", default, skip_serializing_if = "Option::is_none")]
@@ -21768,9 +22093,11 @@ pub struct ProbeMembershipTraversalExpressionData {
 pub struct ProbeRelationshipTraversalExpression {
     pub data: ProbeRelationshipTraversalExpressionData,
     /// User-authored note explaining why the condition is used.
+    /// Since ChurchTools 3.140.0.
     #[serde(deserialize_with = "crate::lenient::opt_string", default, skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
     /// User-authored name for the condition or block.
+    /// Since ChurchTools 3.140.0.
     #[serde(deserialize_with = "crate::lenient::opt_string", default, skip_serializing_if = "Option::is_none")]
     pub label: Option<String>,
     #[serde(deserialize_with = "crate::lenient::string")]
@@ -21787,6 +22114,36 @@ pub struct ProbeRelationshipTraversalExpression {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 pub struct ProbeRelationshipTraversalExpressionData {
+    /// Allowed values: `person-a-to-person-b`, `person-b-to-person-a`.
+    #[serde(deserialize_with = "crate::lenient::string")]
+    pub direction: String,
+    #[serde(rename = "relationshipTypeId", deserialize_with = "crate::lenient::number")]
+    pub relationship_type_id: i64,
+    /// Fields not described by the spec, e.g. instance-specific DB fields.
+    #[serde(flatten)]
+    pub extra: serde_json::Map<String, serde_json::Value>,
+}
+
+/// Matches each source person with any visible related target person. If `where` is supplied, at least one visible target must also match that nested expression.
+/// Removed in ChurchTools 3.139.0.
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub struct ProbeTraversalExpression {
+    pub data: ProbeTraversalExpressionData,
+    #[serde(deserialize_with = "crate::lenient::string")]
+    pub quantifier: String,
+    #[serde(deserialize_with = "crate::lenient::string")]
+    pub traversal: String,
+    /// Optional nested expression that must match a related person. It has the same shape as ProbeExpression, but is documented without a recursive $ref because some OpenAPI tooling cannot resolve recursive schemas.
+    #[serde(deserialize_with = "crate::lenient::opt_map", default, skip_serializing_if = "Option::is_none")]
+    pub r#where: Option<std::collections::BTreeMap<String, serde_json::Value>>,
+    /// Fields not described by the spec, e.g. instance-specific DB fields.
+    #[serde(flatten)]
+    pub extra: serde_json::Map<String, serde_json::Value>,
+}
+
+/// Removed in ChurchTools 3.139.0.
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub struct ProbeTraversalExpressionData {
     /// Allowed values: `person-a-to-person-b`, `person-b-to-person-a`.
     #[serde(deserialize_with = "crate::lenient::string")]
     pub direction: String,
@@ -21831,6 +22188,7 @@ pub struct Profile {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub logo: Option<DomainObjectFile>,
     /// Church or campus profile GUIDs assigned to this network profile.
+    /// Since ChurchTools 3.140.0.
     #[serde(rename = "memberProfileGuids", default, skip_serializing_if = "Option::is_none")]
     pub member_profile_guids: Option<Vec<String>>,
     pub meta: MetaDataEntityId,
@@ -22005,6 +22363,7 @@ pub struct ProfileUpdate {
     #[serde(rename = "isPublished", default, skip_serializing_if = "Option::is_none")]
     pub is_published: Option<bool>,
     /// Church or campus profile GUIDs assigned to this network profile.
+    /// Since ChurchTools 3.140.0.
     #[serde(rename = "memberProfileGuids", default, skip_serializing_if = "Option::is_none")]
     pub member_profile_guids: Option<Vec<String>>,
     #[serde(deserialize_with = "crate::lenient::string")]
@@ -22850,8 +23209,10 @@ pub struct PutConfigRequest {
     pub churchdb_birthdaylist_station: Option<String>,
     #[serde(deserialize_with = "crate::lenient::opt_string", default, skip_serializing_if = "Option::is_none")]
     pub churchdb_birthdaylist_status: Option<String>,
+    /// Since ChurchTools 3.139.0.
     #[serde(deserialize_with = "crate::lenient::opt_string", default, skip_serializing_if = "Option::is_none")]
     pub churchdb_cleverreach_client_id: Option<String>,
+    /// Since ChurchTools 3.139.0.
     #[serde(deserialize_with = "crate::lenient::opt_string", default, skip_serializing_if = "Option::is_none")]
     pub churchdb_cleverreach_client_secret: Option<String>,
     /// Allowed values: `false`, `true`.
@@ -23021,6 +23382,7 @@ pub struct PutConfigRequest {
     #[serde(deserialize_with = "crate::lenient::opt_number", default, skip_serializing_if = "Option::is_none")]
     pub max_uploadfile_size_kb: Option<i64>,
     /// Includes name-based duplicate suggestions alongside matching person fields. Only effective when `feature_person_duplicate_identifiers` is enabled. Marked duplicate relationships are unaffected.
+    /// Since ChurchTools 3.140.0.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub person_duplicate_name_matching_enabled: Option<bool>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -23035,6 +23397,7 @@ pub struct PutConfigRequest {
     #[serde(deserialize_with = "crate::lenient::opt_string", default, skip_serializing_if = "Option::is_none")]
     pub post_email_summary_default_weekdays: Option<String>,
     /// Installation default for post summaries sent to people without a ChurchTools account.
+    /// Since ChurchTools 3.140.0.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub post_email_summary_without_account: Option<bool>,
     #[serde(deserialize_with = "crate::lenient::opt_string", default, skip_serializing_if = "Option::is_none")]
@@ -23062,6 +23425,7 @@ pub struct PutConfigRequest {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub privacy_policy_internal: Option<bool>,
     /// Minimum age for self-registration and independent privacy consent.
+    /// Since ChurchTools 3.140.0.
     #[serde(deserialize_with = "crate::lenient::opt_number", default, skip_serializing_if = "Option::is_none")]
     pub privacy_policy_minimum_age: Option<i64>,
     #[serde(deserialize_with = "crate::lenient::opt_string", default, skip_serializing_if = "Option::is_none")]
@@ -23461,8 +23825,9 @@ pub struct RegistrationConfigFieldsItemField {
     #[serde(rename = "isActive")]
     pub is_active: bool,
     /// Uses a person text, textarea or number field for automatic duplicate detection. Equal nonempty values in any configured field match regardless of names or differences in other fields. Missing or differing values do not prevent matches based on similar names.
-    #[serde(rename = "isAvailableInDuplicateMerge")]
-    pub is_available_in_duplicate_merge: bool,
+    /// Since ChurchTools 3.140.0.
+    #[serde(rename = "isAvailableInDuplicateMerge", default, skip_serializing_if = "Option::is_none")]
+    pub is_available_in_duplicate_merge: Option<bool>,
     /// Whether routines may use this field.
     #[serde(rename = "isAvailableInRoutines")]
     pub is_available_in_routines: bool,
@@ -24410,9 +24775,10 @@ pub struct Routine {
     /// Root steps in sort order, with children nested on their parent steps. Empty child arrays are omitted by the serializer.
     pub steps: Vec<serde_json::Value>,
     /// Registered trigger that starts this routine.
+    /// Since ChurchTools 3.139.0.
     /// Allowed values: `group-membership-updated`.
-    #[serde(rename = "triggerKey", deserialize_with = "crate::lenient::string")]
-    pub trigger_key: String,
+    #[serde(rename = "triggerKey", deserialize_with = "crate::lenient::opt_string", default, skip_serializing_if = "Option::is_none")]
+    pub trigger_key: Option<String>,
     /// Fields not described by the spec, e.g. instance-specific DB fields.
     #[serde(flatten)]
     pub extra: serde_json::Map<String, serde_json::Value>,
@@ -24451,6 +24817,7 @@ pub struct RoutineCreate {
     #[serde(deserialize_with = "crate::lenient::opt_number", default, skip_serializing_if = "Option::is_none")]
     pub priority: Option<i64>,
     /// Registered trigger whose domain type must match domainType. May be omitted while the selected domain type has exactly one trigger.
+    /// Since ChurchTools 3.139.0.
     /// Allowed values: `group-membership-updated`.
     #[serde(rename = "triggerKey", deserialize_with = "crate::lenient::opt_string", default, skip_serializing_if = "Option::is_none")]
     pub trigger_key: Option<String>,
@@ -25697,6 +26064,7 @@ pub struct Song {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub tags: Option<Vec<TagWithCount>>,
     /// Included only with include=usage. Occurrences from the first day of the month 11 months ago up to, but not including, the first day of next month, in the application timezone. Includes scheduled uses later this month. Sorted by date, event ID and arrangement ID. Each arrangement is counted once per event, even if repeated in its agenda. Items hidden for that event are excluded. An empty array means no usage in this window.
+    /// Since ChurchTools 3.139.0.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub usage: Option<Vec<SongUsage>>,
     /// Fields not described by the spec, e.g. instance-specific DB fields.

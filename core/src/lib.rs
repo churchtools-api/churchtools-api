@@ -43,8 +43,8 @@ pub mod replay;
 
 pub use chrono;
 pub use client::{
-    Client, ClientBuilder, DEFAULT_MAX_RESPONSE_SIZE, InvalidMethod, Items, Method, Pages, Query, Upload, decode,
-    decode_data, encode_path_segment,
+    Client, ClientBuilder, DEFAULT_MAX_RESPONSE_SIZE, InvalidMethod, Items, Method, Pages, Query, ServerVersion, Upload,
+    decode, decode_data, encode_path_segment,
 };
 pub use datetime::DateOrDateTime;
 pub use error::{ApiError, Error, Result, TransportError};

@@ -12,7 +12,7 @@ from pydantic import Field
 
 from ._base import CTModel, OptionalDateTime, StrMap
 
-__all__ = ['Absence', 'AbsenceCreate', 'AbsenceReason', 'AbsenceUpdate', 'Account', 'AccountClass', 'AccountClassCreate', 'AccountClassUpdate', 'AccountCreate', 'AccountGroup', 'AccountGroupCreate', 'AccountGroupUpdate', 'AccountImportTemplateCreate', 'AccountPermissions', 'AccountStatement', 'AccountStatementPreview', 'AccountStatementReportCreate', 'AccountStatementStatistics', 'AccountStatementUpdate', 'AccountType', 'AccountTypeCreate', 'AccountTypeUpdate', 'AccountUpdate', 'AccountingPeriod', 'AccountingPeriodBalanceTransfer', 'AccountingPeriodCreate', 'AccountingPeriodPermissions', 'AccountingPeriodUpdate', 'Action', 'ActionGroup', 'ActionMetaData', 'Address', 'AddressDeprecated', 'AddressInterface', 'AddressSearchResult', 'AddressSearchResultDomainObjectVariant3', 'AgeGroup', 'AgeGroupCreate', 'Agenda', 'AgendaCreate', 'AgendaDeprecated', 'AgendaExport', 'AgendaExportCreate', 'AgendaItemHeader', 'AgendaItemInputHeader', 'AgendaItemInputSong', 'AgendaItemInputText', 'AgendaItemListUpdate', 'AgendaItemPatch', 'AgendaItemSong', 'AgendaItemSongArrangement', 'AgendaItemText', 'AgendaItemTextDeprecated', 'AgendaMailCreate', 'AgendaResponsible', 'AgendaResponsiblePerson', 'AgendaServiceGroupNote', 'AgendaServiceGroupNoteCreate', 'AgendaServiceGroupNoteUpdate', 'AgendaTemplateCreate', 'AgendaTemplateUpdate', 'AgendaUpdate', 'AppointmentAdditionalCreate', 'AppointmentAdditionals', 'AppointmentAddressCreate', 'AppointmentBase', 'AppointmentBaseCalendar', 'AppointmentBooking', 'AppointmentBookingChangeImpact', 'AppointmentBookingCreate', 'AppointmentBookingImpactOccurrence', 'AppointmentCalculated', 'AppointmentCalculatedCalculatedDatesVariant1Value', 'AppointmentChangeImpactCreate', 'AppointmentCreate', 'AppointmentEvent', 'AppointmentEventChangeImpact', 'AppointmentEventChangeImpactEvent', 'AppointmentEventCreate', 'AppointmentEventCreateServicesItem', 'AppointmentEventServiceChangeImpact', 'AppointmentExceptionCreate', 'AppointmentExeptions', 'AppointmentOccurrence', 'AppointmentOccurrenceDate', 'AppointmentOccurrenceList', 'AppointmentOccurrenceListAppointment', 'AppointmentOccurrenceListBase', 'AppointmentOccurrenceListCalculated', 'AppointmentSignup', 'AppointmentSignupCreate', 'AppointmentSplitUpdate', 'AppointmentTemplate', 'AppointmentTemplateAddressCreate', 'AppointmentTemplateCreate', 'AppointmentTemplateImage', 'AppointmentTemplateUpdate', 'AppointmentTemplateWritten', 'AppointmentUpdate', 'Arrangement', 'ArrangementCreate', 'ArrangementDeprecated', 'ArrangementFileTranspose', 'ArrangementFileTransposeCreate', 'ArrangementUpdate', 'Association', 'BalanceReportCreate', 'Bill', 'BillCreateWithSplit', 'BillCreateWithSuggestion', 'BillCreateWithTransaction', 'BillFile', 'BillFileMetaData', 'BillUpdate', 'BlogItem', 'BookingAdditional', 'BookingAdditionalMeta', 'BookingAppointmentUpdate', 'BookingBase', 'BookingCalculated', 'BookingCalculatedCalculated', 'BookingCalculatedWithIncludes', 'BookingCalculatedWithIncludesBase', 'BookingCalculatedWithIncludesBaseInvolvedPersonsDomainObjects', 'BookingCalculatedWithIncludesBaseResource', 'BookingCalculatedWithIncludesBaseResourceInvolvedPersonsDomainObjects', 'BookingCalculatedWithIncludesCalculated', 'BookingConflict', 'BookingConflictRequestBody', 'BookingConflictUpdate', 'BookingCreate', 'BookingException', 'BookingSplitCreate', 'BookingStandaloneUpdate', 'BookingWithIncludes', 'BookingWithIncludesAdditionalInfosVariant1', 'BookingWithIncludesCalculatedDatesVariant1Value', 'BulkEventDeclineUpdate', 'BulkEventServiceAssignmentCreate', 'BulkGroupAddParentGroupUpdate', 'BulkGroupAgeGroupsUpdate', 'BulkGroupDelTagUpdate', 'BulkGroupMeetingTimeUpdate', 'BulkGroupSetCampusUpdate', 'BulkGroupSetGroupCategoryUpdate', 'BulkGroupSetInformLeaderUpdate', 'BulkGroupSetMaxMembersUpdate', 'BulkGroupSetShowInMemberStatisticUpdate', 'BulkGroupSetSignUpOpenUpdate', 'BulkGroupSetTargetGroupUpdate', 'BulkGroupSetWeeklyMeetingUpdate', 'BulkGroupStatusUpdate', 'BulkGroupVisibilityUpdate', 'BulkGroupWeekdayUpdate', 'BulkInfos', 'BulkJobCreate', 'BulkJobCreateActionContext', 'BulkJobQueued', 'BulkMembershipActionCreate', 'BulkMembershipActionUpdate', 'BulkPersonAddDepartmentUpdate', 'BulkPersonAddPersonAuthUpdate', 'BulkPersonChangeCampusUpdate', 'BulkPersonChangeFamilyStatusUpdate', 'BulkPersonChangeNationalityUpdate', 'BulkPersonChangeSexUpdate', 'BulkPersonChangeStatusUpdate', 'BulkPersonDelPersonTagUpdate', 'BulkPersonDeleteDepartmentUpdate', 'BulkPersonDeleteFromGroupUpdate', 'BulkPersonMembershipCreate', 'BulkPersonMembershipFieldUpdate', 'BulkPersonMembershipUpdate', 'BulkPersonTagsActionUpdate', 'BulkTagCreate', 'Bulkletter', 'BulkletterCreate', 'BulkletterCreated', 'BulkletterReceiver', 'CCLIContentAvailability', 'CCLISong', 'CCLISongContent', 'Calendar', 'CalendarCreate', 'CalendarICalImportResult', 'CalendarUpdate', 'Campus', 'CampusAddress', 'CampusCreate', 'CampusUpdate', 'CashDiscount', 'CashDiscountCreate', 'CashDiscountUpdate', 'Chat', 'ChatCreate', 'ChatUpdate', 'Checkin', 'CheckinCreate', 'CheckinMembershipCreate', 'CheckinPerson', 'CheckinPersonCreate', 'CheckinPersonDataCreate', 'CheckinPersonDataCreatePrivacyPolicyAgreement', 'CheckinPersonUpdate', 'Client', 'ClientCreate', 'Color', 'CombinedDonationReceipts', 'CommentViewer', 'CommentViewerCreate', 'CommentViewerUpdate', 'Config', 'ContactLabel', 'ContactLabelCreate', 'ContactLabelUpdate', 'CostCenter', 'CostCenterBulkCreate', 'CostCenterCreate', 'CostCenterStatementReportCreate', 'CostCenterStored', 'CostCenterUpdate', 'CtFile', 'CtFileImageMetadata', 'CtFileImageOption', 'CtFileImageOptionCrop', 'CtFileImageOptionFocus', 'DbField', 'DbFieldCategory', 'DbFieldCreate', 'DbFieldDeprecated', 'DbFieldOption', 'DbFieldOptionColumn', 'DbFieldOptionCreate', 'DbFieldOptionUpdate', 'DbFieldType', 'DbFieldUpdate', 'DeleteGroupsGroupIdMeetingsMeetingIdMembersMemberIdBody', 'DeleteSimulateData', 'Denomination', 'Department', 'DepartmentDeprecated', 'Deprecated', 'Device', 'DeviceDeprecated', 'DeviceUpdate', 'DomainObjectAction', 'DomainObjectActionDomainAttributes', 'DomainObjectAppointment', 'DomainObjectAppointmentOccurrence', 'DomainObjectAppointmentOccurrenceDomainAttributes', 'DomainObjectCalendar', 'DomainObjectCalendarDomainAttributes', 'DomainObjectEvent', 'DomainObjectEventDomainAttributes', 'DomainObjectExternalPerson', 'DomainObjectExternalPersonDomainAttributes', 'DomainObjectFile', 'DomainObjectFurtherLink', 'DomainObjectGroup', 'DomainObjectGroupDomainAttributes', 'DomainObjectGroupMembership', 'DomainObjectGroupMembershipDomainAttributes', 'DomainObjectGrouphomepage', 'DomainObjectGrouphomepageDomainAttributes', 'DomainObjectLogo', 'DomainObjectOsmAddress', 'DomainObjectPayload', 'DomainObjectPerson', 'DomainObjectPersonDomainAttributes', 'DomainObjectPost', 'DomainObjectRole', 'DomainObjectSong', 'DomainObjectWikiPage', 'DomainObjectWikiPageDomainAttributes', 'DonationReceipt', 'DonationReceiptAccess', 'DonationReceiptCreate', 'DonationReceiptDeliveryPreview', 'DonationReceiptDeliveryRequest', 'DonationReceiptEmailPreview', 'DonationReceiptJobResult', 'DonationReceiptsCreate', 'Donator', 'DonatorDeprecated', 'DonatorHasDonatorData', 'DynamicGroupProcess', 'DynamicGroupProcessHandleMembership', 'DynamicGroupProcessHandleMembershipCommentVariant5', 'DynamicGroupProcessHandleMembershipGroupMemberStatusVariant5', 'DynamicGroupProcessHandleMembershipGroupTypeRoleIdVariant5', 'DynamicGroupProcessHandleMembershipMemberStartDateVariant5', 'DynamicGroupProcessSets', 'DynamicGroupProcessSetsGroupAndQueryResult', 'DynamicGroupProcessSetsGroupOnly', 'DynamicGroupProcessSetsQueryResultOnly', 'DynamicGroupQuery', 'DynamicGroupQueryParams', 'DynamicGroupQueryParamsComputedFieldsItem', 'DynamicGroupQueryParamsTest', 'DynamicGroupRefreshError', 'DynamicGroupRefreshResult', 'DynamicGroupRule', 'DynamicGroupRuleSetUpdate', 'DynamicGroupStatusUpdate', 'DynamicGroupValueDefault', 'DynamicGroupValueUnchanged', 'ElectronicInvoice', 'ElectronicInvoiceAddress', 'ElectronicInvoiceDetails', 'ElectronicInvoiceDetailsContractsItem', 'ElectronicInvoiceDetailsNotesItem', 'ElectronicInvoiceDetailsPaymentMeansItem', 'ElectronicInvoiceDetailsPaymentTermsItem', 'ElectronicInvoiceDetailsPaymentTermsItemDiscountsItem', 'ElectronicInvoiceDetailsPositionsItem', 'ElectronicInvoiceDetailsTaxesItem', 'ElectronicInvoiceDetailsTotals', 'ElectronicInvoiceParty', 'ElectronicInvoicePartyContact', 'ElectronicInvoicePartyTaxIdsItem', 'EmailPlaceholderStatistics', 'EmailPlaceholderStatisticsCreate', 'EmailPreview', 'EmailPreviewCreate', 'EmailPreviewCreateEventDispatchNotice', 'EubpHealthInfo', 'EubpPeriodAccountsUpdate', 'EubpSubmission', 'EubpSubmissionAccount', 'EubpSubmissionAccountsUpdate', 'EubpSubmissionCreate', 'EubpSubmissionPeriod', 'EubpSubmissionPreview', 'EubpSubmissionPreviewPeriodsItem', 'EubpSubmissionPreviewPeriodsItemDateRange', 'EubpSubmissionPreviewWarningsItem', 'EubpUnifiedAccount', 'EvangelischeTermineEventType', 'EvangelischeTermineSettingsValidateCreate', 'Event', 'EventChatUpdate', 'EventDetailsPatch', 'EventDetailsUpdate', 'EventDetailsUpdateResult', 'EventDetailsUpdateResultAppointment', 'EventFact', 'EventFactExportCreate', 'EventFactUpdate', 'EventMailCreate', 'EventMailSendResult', 'EventMasterData', 'EventPermissions', 'EventReadWithServices', 'EventService', 'EventServiceCountUpdate', 'EventServiceEventVariant2', 'EventServicePermissions', 'EventServicesUpdate', 'EventTemplate', 'EventTemplateService', 'ExternalLogin', 'ExternalLoginAuthorizationStart', 'ExternalLoginCreate', 'ExternalLoginLinkCreate', 'ExternalLoginLinkResult', 'ExternalLoginOAuthConfig', 'ExternalLoginOidcConfig', 'ExternalLoginOidcTestError', 'ExternalLoginOidcTestResult', 'ExternalLoginOidcTestStart', 'ExternalLoginPersonCreate', 'ExternalLoginPersonMapping', 'ExternalLoginSamlCertificateMetadata', 'ExternalLoginSamlConfig', 'ExternalLoginSamlConfigIdpX509certMulti', 'ExternalLoginSamlTestMapping', 'ExternalLoginSamlTestResult', 'ExternalLoginSamlTestStart', 'ExternalLoginUpdate', 'ExternalSystem', 'ExternalSystemCreate', 'ExternalSystemUpdate', 'FactNumber', 'FactNumberCreate', 'FactSelect', 'FactSelectCreate', 'FeatureUsage', 'FieldMapping', 'FieldMappingEntry', 'FileDomainUpdate', 'FileLinkCreate', 'FileMetaData', 'FileOrLink', 'FileUpdate', 'FileUpdateCopyTo', 'FileUploadResult', 'FinanceMasterData', 'FinanceTemplate', 'FinanceTemplateAccount', 'FinanceTemplateAccountClass', 'FinanceTemplateAccountGroup', 'FinanceTemplateAccountType', 'FinanceTemplateCashDiscount', 'FinanceTemplateCostCenter', 'FinanceTemplateCounts', 'FinanceTemplateExport', 'FinanceTemplateTaxRate', 'FinanceTemplateTaxType', 'FinanceYearValueComparison', 'FollowUp2', 'FollowUpCompletionCreate', 'FollowUpCreate', 'FollowUpNoteCreate', 'FollowUpPostponeCreate', 'FollowUpResetCreate', 'FollowUpSharedUpdate', 'FollowUpStatistics', 'FollowUpUpdate', 'FurtherLink', 'FurtherLinkCreate', 'GetCaptchaResponse', 'GetCaptchaResponseParameters', 'GetConfigResponse', 'GetConfigResponseLicenseSettings', 'GetGroupMemberstatusResponseItem', 'GetGroupsGroupIdMemberfieldsDataItemVariant1', 'GetGroupsGroupIdMemberfieldsDataItemVariant2', 'GetGroupsGroupIdMembersAutomationMigrationPreviewData', 'GetGroupsIdQrcodecheckinPersonIdPdfData', 'GetInfoResponse', 'GetLogsStatisticsLoginDataItem', 'GetMenuResponse', 'GetMenuResponseAdmin', 'GetMenuResponseAdminActionsItem', 'GetMenuResponseAdminPrimaryItem', 'GetMenuResponseFamilyItem', 'GetMenuResponseHelp', 'GetMenuResponseHelpActionsItem', 'GetMenuResponseHelpPrimaryItem', 'GetMenuResponseHelpSecondaryItem', 'GetMenuResponseModulesItem', 'GetMenuResponsePersonal', 'GetMenuResponseStationsItem', 'GetMenuResponseUser', 'GetPermissionsDefinitionsData', 'GetPermissionsGlobalPersonSummaryData', 'GetPermissionsOriginsGlobalDomainTypeDomainIdData', 'GetPermissionsOriginsGlobalGroupRolesGroupRoleIdData', 'GetPermissionsOriginsGlobalPersonsPersonIdData', 'GetPermissionsOriginsInternalPersonsPersonIdData', 'GetPermissionsOriginsInternalPersonsPersonIdDataGroupsItem', 'GetPermissionsOverviewData', 'GetPermissionsOverviewDataCategoriesItem', 'GetPermissionsOverviewDataCategoriesItemTargetsItem', 'GetPersonsBirthdaysDataItem', 'GetPersonsDuplicatesDataItem', 'GetPersonsIdLoginstringResponse', 'GetPersonsPersonIdConsentstatusData', 'GetPersonsRelationshipsDataItem', 'GetSearchDataItem', 'GetSecuritylevelsIdResponse', 'GetSyncExternalsystemsIdFieldmappingsDomaintypeNosuggestionsDataVariant1', 'GetWidgetsBlogData', 'GlobalPermissions', 'GlobalPermissionsChurchcal', 'GlobalPermissionsChurchcheckin', 'GlobalPermissionsChurchcore', 'GlobalPermissionsChurchdb', 'GlobalPermissionsChurchgroup', 'GlobalPermissionsChurchreport', 'GlobalPermissionsChurchresource', 'GlobalPermissionsChurchservice', 'GlobalPermissionsChurchsync', 'GlobalPermissionsChurchwiki', 'GlobalPermissionsFinance', 'GlobalPermissionsPost', 'Group', 'GroupAddressCreate', 'GroupAddressUpdate', 'GroupCategory', 'GroupCategoryCreate', 'GroupCategoryMeta', 'GroupDuplicateCreate', 'GroupExportCreate', 'GroupFollowUp', 'GroupHierarchy', 'GroupHomepage', 'GroupHomepageFilter', 'GroupHomepageFilterCreate', 'GroupHomepageUpdate', 'GroupInformation', 'GroupMeeting', 'GroupMeetingForMember', 'GroupMeetingMember', 'GroupMeetingStatistics', 'GroupMember', 'GroupMemberCounts', 'GroupMemberDeprecated', 'GroupMemberExportColumn', 'GroupMemberExportConfig', 'GroupMemberExportCreate', 'GroupMemberExportTemplate', 'GroupMemberFieldGroup', 'GroupMemberFieldGroupCreate', 'GroupMemberFieldGroupDeprecated', 'GroupMemberFieldGroupOption', 'GroupMemberFieldGroupOptionCreate', 'GroupMemberFieldGroupOptionPatch', 'GroupMemberFieldGroupPatch', 'GroupMemberFieldGroupUpdate', 'GroupMemberFieldPerson', 'GroupMemberFieldPersonDbField', 'GroupMemberFieldPersonUpdate', 'GroupMemberFieldsItem', 'GroupMemberGroup', 'GroupMemberHistoryEntry', 'GroupMemberHistoryEntryCurrent', 'GroupMemberHistoryEntryPrevious', 'GroupMemberMeeting', 'GroupMemberNewsletter', 'GroupMemberNewsletterPersonStatus', 'GroupMemberPerson', 'GroupMemberShort', 'GroupMemberStatistic', 'GroupMemberStatisticBucket', 'GroupMemberStatisticDateExtreme', 'GroupMemberStatistics', 'GroupMembershipRoutine', 'GroupMembershipRoutineUpdate', 'GroupModifiedPerson', 'GroupPermissions', 'GroupPostStatistics', 'GroupPublicPostsStatistic', 'GroupQRCodeCheckin', 'GroupRole', 'GroupRoleUpdate', 'GroupSettings', 'GroupSettingsGroupMeeting', 'GroupSettingsNewMember', 'GroupSignUpConditions', 'GroupSignUpNotificationRequest', 'GroupSignUpNotificationResult', 'GroupSignupConditions', 'GroupStatistics', 'GroupStatisticsMembersVariant1Value', 'GroupStatus', 'GroupType', 'GroupTypeChangeUpdate', 'GroupTypeCreate', 'GroupTypeMeta', 'GroupWikiCategoryPagesItem', 'GroupWikiCategoryPagesItemCategory', 'GroupWikiCategoryPagesItemCategoryPermissions', 'GroupedGroups', 'GroupedGroupsGroupedGroupsValue', 'GrowPath', 'GrowPathCreate', 'GrowPathUpdate', 'HistoryBeforeAfterValue', 'HistoryEntry', 'HistoryLink', 'HtmlTemplate', 'HtmlTemplateAssetUpload', 'HtmlTemplateCreate', 'HtmlTemplateInfo', 'HtmlTemplateUpdate', 'Image', 'ImageImageOption', 'ImageImageOptionCrop', 'ImageImageOptionFocus', 'ImageMetadataUpdateResult', 'ImageUpdate', 'InternalEventPermissions', 'InternalEventRights', 'InternalEventServiceGroupRights', 'InternalEventServiceRights', 'InternalGroupPermissions', 'InternalGroupPermissionsChurchdb', 'InternalGroupPermissionsChurchservice', 'InternalGroupPermissionsFinance', 'InternalPersonPermissions', 'InternalPersonPermissionsChurchdb', 'InternalPersonPermissionsChurchservice', 'Job', 'JobConfigurationReturn', 'JobGroupStatus', 'JobGroupStatusJobs', 'JobLogCreate', 'JobLogEntry', 'JobStatusUpdate', 'LabelCreate', 'LabelTotals', 'LabelTotalsIgnoreAddress', 'LabelTotalsOnlyCompleteAddress', 'LabelTotalsRequest', 'Language', 'LegacyFileMetadata', 'LinkingOpenGraph', 'LinkingOpenGraphData', 'LockedPermission', 'LockedPermissionChange', 'LockedPermissionState', 'LockedPermissionUpdate', 'Log', 'LoginCreate', 'LoginCredentials', 'LoginResult', 'LoginTokenResult', 'LoginTotpVerify', 'MarkdownRequest', 'MarkdownRequestOptions', 'MarkdownRequestSourcesItem', 'MarkdownRequestSourcesItemOptions', 'MeetingRequest', 'MeetingRequestCandidate', 'MeetingRequestCreate', 'MeetingRequestIcsReply', 'MeetingRequestInvitee', 'MeetingRequestInviter', 'MeetingRequestPerson', 'MeetingRequestUpdate', 'MeetingTemplate', 'MeetingTemplateCreate', 'MeetingTemplateField', 'MeetingTemplateMeta', 'MemberPreview', 'MemberPreviewRole', 'MembershipAutomation', 'MembershipAutomationControl', 'MembershipAutomationCreate', 'MembershipAutomationDefaultValue', 'MembershipAutomationDefinition', 'MembershipAutomationDefinitionScope', 'MembershipAutomationKeepEffect', 'MembershipAutomationMembershipState', 'MembershipAutomationMigration', 'MembershipAutomationMigrationWarning', 'MembershipAutomationRule', 'MembershipAutomationRuleWhenAbsentVariant2', 'MembershipAutomationRun', 'MembershipAutomationRunSample', 'MembershipAutomationRunSummary', 'MembershipAutomationStatusPolicy', 'MembershipAutomationStatusPolicyByRoleValueVariant1Variant2', 'MembershipAutomationStatusPolicyByRoleValueVariant1Variant3', 'MembershipAutomationStatusPolicyByRoleValueVariant2', 'MembershipAutomationValues', 'MembershipCreate', 'MembershipUpdate', 'MetaDataCreatedId', 'MetaDataEntityId', 'MetaDataEntityPerson', 'MetaDataPersonId', 'MovementSuggestion', 'MovementSuggestionUpdate', 'MovementSuggestionsUpdate', 'NewsletterIntegrationGroupMapping', 'NewsletterIntegrationGroupMappingCreate', 'NewsletterIntegrationListOption', 'NewsletterIntegrationOptions', 'NewsletterOptInData', 'NewsletterOptInList', 'NewsletterOptInPerson', 'NewsletterOptInStatus', 'Note', 'NoteCreate', 'NoteDomainObjectLink', 'NoteLinks', 'NoteMetadata', 'NoteMetadataCreatedPersonVariant2', 'NoteUpdate', 'OAuthClient', 'OAuthClientCreate', 'OAuthClientCreated', 'OAuthClientUpdate', 'OpenGraphActor', 'OpenGraphAlbum', 'OpenGraphArticle', 'OpenGraphAudio', 'OpenGraphBook', 'OpenGraphImage', 'OpenGraphMusic', 'OpenGraphProfile', 'OpenGraphSong', 'OpenGraphVideo', 'OpenMeetingRequest', 'PasswordResetCreate', 'PasswordResetSessionCreate', 'PatchGroupsGroupIdMembersAutomationBody', 'PatchGroupsIdBody', 'PatchPersonsIdBody', 'PatchPersonsIdBodyPrivacyPolicyAgreement', 'PatchPersonsPersonidMergeDuplicateidData', 'PatchSecuritylevelsIdBody', 'Permission', 'PermissionAssignmentGroup', 'PermissionAssignmentGroupType', 'PermissionAssignmentHigherTarget', 'PermissionAssignmentPerson', 'PermissionAssignmentStatus', 'PermissionAssignmentSummary', 'PermissionAssignmentSummaryAssignments', 'PermissionAssignmentTarget', 'PermissionAssignmentTargetReference', 'PermissionAssignmentTargetStatistics', 'PermissionBulkChange', 'PermissionDefinition', 'PermissionDefinitionModule', 'PermissionDefinitionSelection', 'PermissionDelete', 'PermissionModification', 'PermissionPersonSelection', 'PermissionPersonSummaryEntry', 'PermissionPersonSummarySelection', 'PermissionPersonWithOrigins', 'PermissionPersonWithOriginsOriginsItemVariant1', 'PermissionPersonWithOriginsOriginsItemVariant2', 'PermissionPersonWithOriginsOriginsItemVariant3', 'PermissionPersonWithOriginsOriginsItemVariant4', 'PermissionPersonWithOriginsOriginsItemVariant5', 'PermissionPersonWithOriginsOriginsItemVariant6', 'PermissionPersonWithOriginsOriginsItemVariant7', 'PermissionPersons', 'PermissionPersonsMeta', 'PermissionReplace', 'PermissionUpdate', 'PermissionWithOrigins', 'Person', 'PersonDuplicate', 'PersonEmail', 'PersonEmailsItem', 'PersonInformationExport', 'PersonMasterData', 'PersonMergeGroupDiff', 'PersonMergeGroupsDiff', 'PersonMergeInfo', 'PersonMergePersonDiff', 'PersonPasswordUpdate', 'PersonPostStatistics', 'PersonPrivacyPolicy', 'PersonPrivacyPolicyAgreement', 'PersonPrivacyPolicyChildResult', 'PersonPrivacyPolicyChildUpdate', 'PersonPrivacyPolicyOwner', 'PersonPrivacyPolicyRelationshipsItem', 'PersonPrivacyPolicyRelationshipsItemRelationshipType', 'PersonPrivacyPolicyUpdate', 'PersonProperties', 'PersonRelationship', 'PersonServiceRequestUpdate', 'PersonSetting', 'PersonSettingUpdate', 'PersonTwoFactorEnabled', 'PersonTwoFactorForce', 'PersonTwoFactorForceUpdate', 'PersonTwoFactorVerify', 'PersonUpdateable', 'PlaceholderItem', 'PlaceholderItemItemsItem', 'PlaceholderMenuGroup', 'PollForNewsResult', 'PossibleEventPerson', 'PossiblePostGroup', 'Post', 'PostActionsBody', 'PostCaptchaBody', 'PostCaptchaResponse', 'PostCcliAuthorizationData', 'PostComment', 'PostCommentCreate', 'PostCommentReaction', 'PostCommentReactionCreate', 'PostCreate', 'PostDonationReceiptAccessTokenBody', 'PostEventsIdAgendaPrintBody', 'PostEventsIdAgendaPrintData', 'PostEventsIdCancelBody', 'PostExternalloginsSamlMetadataParseData', 'PostFeatureusageBody', 'PostFinanceBillsElectronicInvoiceInspectBody', 'PostFinanceDonatorsDonatorCoupleIdReceiptsDeliveryBody', 'PostFinanceEubpSubmissionsIdGenerateData', 'PostGroupsBody', 'PostGroupsGroupIdMeetingsMeetingIdMembersMissingBody', 'PostGroupsGroupIdMembersAutomationRunsBody', 'PostGroupsIdMeetingsBody', 'PostImageMeta', 'PostInstallationSyncOidcBody', 'PostInstallationSyncOidcData', 'PostInstance', 'PostLabelsData', 'PostLoginTwofactorSetupActivateData', 'PostMarkdownCheckBody', 'PostMarkdownCheckData', 'PostMarkdownCheckDataReasonItem', 'PostNpsBody', 'PostNpsResponse', 'PostPermissionsAssignmentTargetsHigherLevelsQueryBody', 'PostPermissionsAssignmentTargetsPersonSummaryQueryBody', 'PostPermissionsAssignmentTargetsPersonSummaryQueryData', 'PostPermissionsAssignmentTargetsPersonSummaryQueryDataTargetsItem', 'PostPermissionsBulkBody', 'PostPermissionsPromoteBody', 'PostPersonsBody', 'PostPersonsPersonIdArchiveBody', 'PostPersonsPersonIdRelationshipsBody', 'PostPersonsPropertiesBody', 'PostProbesBody', 'PostPublicgroupsGroupIdMailToLeadersData', 'PostPublicgroupsGroupIdSignupResponse', 'PostPublicgroupsGroupIdTokenDataVariant2', 'PostPublicgroupsSignupConfirmConfirmationTokenData', 'PostQueuesQueueData', 'PostReaction', 'PostResetPasswordData', 'PostSecuritylevelsIdBody', 'PostSimulateBody', 'PostSongsSongIdArrangementsArrangementIdFilesCcliBodyVariant1', 'PostSongsSongIdArrangementsArrangementIdFilesCcliBodyVariant2', 'PostSongsSongIdArrangementsArrangementIdFilesCcliBodyVariant3', 'PostSummarySubscriptionOptions', 'PostTriggersBody', 'PostTwofactorTotpData', 'PostUpdate', 'Printer', 'Probe', 'ProbeInvocation', 'ProbeLogicalExpression', 'ProbeMembershipGroupTraversalExpression', 'ProbeMembershipTraversalExpression', 'ProbeMembershipTraversalExpressionData', 'ProbeRelationshipTraversalExpression', 'ProbeRelationshipTraversalExpressionData', 'Profile', 'ProfileAddressUpdate', 'ProfileGroupsItem', 'ProfileServicesItem', 'ProfileSignUpGroupVariant1', 'ProfileTagsItem', 'ProfileTeamItem', 'ProfileUpdate', 'ProfileUpdateDenominationVariant2', 'ProfileUpdateServicesItem', 'ProfileUpdateTeamItem', 'ProfileUpdateTeamItemPerson', 'PublicGroup', 'PublicGroupAddress', 'PublicGroupDeprecated', 'PublicGroupDetail', 'PublicGroupFormField', 'PublicGroupFormFieldOptionsItem', 'PublicGroupFormResult', 'PublicGroupFormResultSignUpPersonsItem', 'PublicGroupFormResultSignUpPersonsItemFormDataItem', 'PublicGroupInformation', 'PublicGroupLeaderMailCreate', 'PublicGroupPossibleRequesters', 'PublicGroupSettings', 'PublicGroupSignOutRequest', 'PublicGroupSignUpPersonsItem', 'PublicGroupSignoutData', 'PublicGroupSignupCreate', 'PublicGroupSignupCreateFormsItem', 'PublicGroupSignupCreateFormsItemFormItem', 'PublicGroupToken', 'PublicGroupTokenCreate', 'PublicRelationGroupHomepage', 'PublicRelationTag', 'PublicRelationsMasterData', 'PutConfigRequest', 'PutDynamicgroupsIdRulesetResponse', 'PutGroupsGroupIdMeetingsMeetingIdBody', 'PutGroupsGroupIdMembersAutomationControlsPersonIdBody', 'PutGroupsGroupIdMembersPersonIdData', 'PutGroupsGroupIdMembersPersonIdDataT0', 'PutPermissionsLockedData', 'PutPostsSeenBody', 'PutTagsDomainTypeDomainIdBody', 'Registration', 'RegistrationConfig', 'RegistrationConfigAdmin', 'RegistrationConfigCampusesItem', 'RegistrationConfigFieldsItem', 'RegistrationConfigFieldsItemField', 'RegistrationConfigUpdate', 'RegistrationConfigUpdateCampusesItem', 'RegistrationConfigUpdateFieldsItem', 'RegistrationConfirm', 'RegistrationConvert', 'RegistrationConvertFormData', 'RegistrationCreate', 'RegistrationPossibleMatchesItem', 'RelationshipType', 'RelationshipTypeCreate', 'RelationshipTypeUpdate', 'RepeatCalculationBase', 'RepeatCalculationCreate', 'RepeatCalculationOccurrence', 'RepeatCalculationOccurrenceCalculated', 'Report', 'ReportAnswer', 'ReportCreate', 'ReportCreateReporter', 'ReportObjectPost', 'ReportObjectPostComment', 'ResolvedDomainObject', 'Resource', 'ResourceCreate', 'ResourceMasterData', 'ResourceStatistics', 'ResourceType', 'ResourceTypeCreate', 'ResourceTypeUpdate', 'ResourceUpdate', 'Role', 'RoleCreate', 'RosterICalSetting', 'Routine', 'RoutineActionValidation', 'RoutineCreate', 'RoutineCreateDomainContext', 'RoutineRun', 'RoutineRunBulkUpdate', 'RoutineRunUpdate', 'RoutineStepRepeat', 'RoutineStepRepeatActionData', 'RoutineStepUpdateRepeat', 'RoutineStepUpdateWithoutRepeat', 'RoutineStepWithoutRepeat', 'RoutineTrigger', 'RoutineUpdate', 'RssFeed', 'SamlIdpMetadataDescriptor', 'SamlMetadataEndpoint', 'SamlMetadataParseCreate', 'SecurityLevel', 'Service', 'ServiceCandidate', 'ServiceCandidateAssignment', 'ServiceCandidateAssignmentEventService', 'ServiceCandidateScoreHint', 'ServiceCreate', 'ServiceExchangeCandidate', 'ServiceExchangeEvent', 'ServiceExchangePerson', 'ServiceExchangeRequest', 'ServiceExchangeRequestCreate', 'ServiceExchangeRequestMeta', 'ServiceGroup', 'ServiceGroupCreate', 'ServiceGroupPersonPreference', 'ServiceGroupPersonPreferenceModifiedPerson', 'ServiceGroupUpdate', 'ServiceRequest', 'ServiceRequestAnswer', 'ServiceRequestEvent', 'ServiceRequestPermissions', 'ServiceRequestUndoCreate', 'ServiceRequestUndoResult', 'ServiceRequestUpdate', 'ServiceUpdate', 'Sex', 'SexCreate', 'SexUpdate', 'SimpleAppointment', 'SimpleWikiPage', 'SimpleWikiPageDeprecated', 'SimpleWikiPagePermissions', 'Song', 'SongCategory', 'SongCategoryCreate', 'SongCategoryUpdate', 'SongCreate', 'SongDeprecated', 'SongSource', 'SongSourceCreate', 'SongSourceUpdate', 'SongUpdate', 'SongUsage', 'SplitTransaction', 'SplitTransactionChildCreate', 'SplitTransactionCreate', 'SplitTransactionStornoCreate', 'SplitTransactionUpdate', 'SsoLogin', 'StartStopChat', 'StatementMovement', 'StatementMovementUpdate', 'StatementStatistics', 'Status', 'StatusCreate', 'StatusUpdate', 'StoredAddress', 'StoredAddressDeprecated', 'SubscriptionGroup', 'SubscriptionGroupMeta', 'SubscriptionGroupMetaCreatedPerson', 'SubscriptionLegacyMeetingRequests', 'SubscriptionLegacyServiceRequests', 'SubscriptionMeetingRequests', 'SubscriptionPost', 'SubscriptionPostSummary', 'SubscriptionPostSummaryOptions', 'SubscriptionPublicChannel', 'SubscriptionResource', 'SubscriptionServiceRequests', 'SubscriptionUpdate', 'SumBalanceReportCreate', 'SyncAdapter', 'SyncAdapterCreate', 'SyncAdapterUpdate', 'SyncConflictCreate', 'SyncConflictData', 'SyncConflictDataCreate', 'SyncConflictUpdate', 'SyncConflicts', 'SyncEntityMapping', 'SyncEntityMappingCreate', 'SyncEntityMappingUpdate', 'SyncExecutionBehavior', 'SyncExecutionBehaviorCreate', 'SyncExecutionBehaviorDelete', 'SyncExecutionBehaviorLink', 'SyncExecutionBehaviorUpdate', 'SyncExecutionCounts', 'SyncExecutionCreate', 'SyncExecutionDetails', 'SyncExecutionDetailsFilterValue', 'SyncExecutionDetailsSystemES', 'SyncExecutionMapping', 'SyncExecutionProperty', 'SyncExecutionSummary', 'SyncExternalSystemTestCreate', 'SyncFieldMappingEntries', 'SyncFieldMappingEntryCreate', 'SyncFieldMappingUpdate', 'SyncJobConfigurationCreate', 'SyncJobConfigurationUpdate', 'SyncJobFilter', 'SyncJobFilterCreate', 'SyncJobFilters', 'SyncJobFiltersUpdate', 'SyncJobProperties', 'SyncJobPropertiesUpdate', 'SyncJobProperty', 'SyncJobPropertyCreate', 'SyncJobPropertyLists', 'SyncLog', 'SyncLogCreate', 'SyncLogCreateChangesItem', 'SyncLogJob', 'SyncLogJobExternalSystem', 'SyncLogsCreate', 'SyncLogsPersisted', 'Tag', 'TagAssignmentCreate', 'TagCreate', 'TagUpdate', 'TagWithCount', 'TargetGroup', 'TargetGroupCreate', 'TaxRate', 'TaxRateCreate', 'TaxRateUpdate', 'TaxType', 'TaxTypeCreate', 'TaxTypeUpdate', 'Transaction', 'TransactionBatchFilter', 'TransactionBatchResult', 'TransactionBatchUpdate', 'TransactionBatchUpdateChangeset', 'TransactionBulkCreateItem', 'TransactionCreate', 'TransactionDeprecated', 'TransactionPermissions', 'TransactionPurpose', 'TransactionPurposeCreate', 'TransactionPurposeUpdate', 'TransactionStornoCreate', 'TransactionSummaryCostCenter', 'TransactionSummaryCostCenterPeriods', 'TransactionSummaryCostCenterPeriodsEndDate', 'TransactionSummaryCostCenterSummary', 'TransactionSummaryCreditDebit', 'TransactionSummaryCreditDebitSummary', 'TransactionSummaryCreditDebitSummaryAccountsItem', 'TransactionSummaryDonation', 'TransactionSummaryDonationSummary', 'TransactionSummaryDonationSummaryDonatorsItem', 'TransactionUpdate', 'Translation', 'TranslationKey', 'TranslationKeyUpdate', 'TurnoverReportCreate', 'TwoFactorLoginResult', 'TwoFactorSetupActivate', 'TwoFactorSetupSecret', 'UserRule', 'UserRuleCreate', 'UserRulesUpdate', 'WebsiteDataCalendar', 'WebsiteDataCreate', 'WebsiteDataPerson', 'WebsiteDataPersonDomainData', 'WebsiteDataPostsInGroup', 'WebsiteDataPostsInGroupDomainData', 'WebsiteDataStaff', 'WebsiteDataWithoutInclude', 'Weekday', 'WidgetActionAllBirthdaysAll', 'WidgetActionAppointmentsAll', 'WidgetActionDataAppointment', 'WidgetActionDataBooking', 'WidgetActionDataEvent', 'WidgetActionDataGroup', 'WidgetActionDataPerson', 'WidgetActionDataPostExternal', 'WidgetActionDataPostInternal', 'WidgetActionDataResource', 'WidgetActionDataUrl', 'WidgetActionExchangeRequestsAll', 'WidgetActionFavoriteGroupsAll', 'WidgetActionGeneralUrl', 'WidgetActionGroupMeetingAll', 'WidgetActionMyBookingsAll', 'WidgetActionMyGroupsAll', 'WidgetActionMyResourcesAll', 'WidgetActionPostsAll', 'WidgetActionServiceRequestsAll', 'WidgetActionSongsToLearnAll', 'WidgetActionUpcomingServicesAll', 'WidgetAvatar', 'WidgetCommon', 'WidgetCommonItem', 'WidgetCommonItemDetails', 'WidgetCount', 'WidgetDate', 'WidgetDateFilterVariant1', 'WidgetDateFilterVariant1OptionsItem', 'WidgetDateItem', 'WidgetDateItemDetails', 'WidgetDateItemInfosItem', 'WidgetDateWidgetSettings', 'WidgetDetail', 'WidgetDetailItem', 'WidgetDetailItemRowEntry', 'WidgetDetailRowDomainObjects', 'WidgetDetailRowInfoLine', 'WidgetDetailRowPrimary', 'WidgetDetailRowProperties', 'WidgetDetailRowPropertiesPropertiesItem', 'WidgetDetailRowStatus', 'WidgetDetailRowStatusStatusItem', 'WidgetDetailRowTopLine', 'WidgetDomainObject', 'WidgetDomainObjectItem', 'WidgetDomainObjectItemDetails', 'WidgetDomainObjectItemInfosItem', 'WidgetGroupingOption', 'WidgetHidden', 'WidgetInfoItem', 'WidgetInfoList', 'WidgetInfoSubItem', 'WidgetItemActionAppointmentDetails', 'WidgetItemActionBirthdayDetails', 'WidgetItemActionBookingDetails', 'WidgetItemActionEventAgenda', 'WidgetItemActionEventDetails', 'WidgetItemActionEventfactDetails', 'WidgetItemActionExchangeRequests', 'WidgetItemActionGroupDetails', 'WidgetItemActionMyResourcesDetails', 'WidgetItemActionPostDetails', 'WidgetItemActionServiceRequests', 'WidgetItemActionSongsToLearnDetails', 'WidgetPost', 'WidgetPostItem', 'WidgetPostItemDetails', 'WidgetSettingsCommon', 'WidgetTopLine', 'WikiCategory', 'WikiCategoryCreate', 'WikiCategoryUpdate', 'WikiPage', 'WikiPageCreate', 'WikiPageUpdate', 'WikiSearchResult']
+__all__ = ['Absence', 'AbsenceCreate', 'AbsenceReason', 'AbsenceUpdate', 'Account', 'AccountClass', 'AccountClassCreate', 'AccountClassUpdate', 'AccountCreate', 'AccountGroup', 'AccountGroupCreate', 'AccountGroupUpdate', 'AccountImportTemplateCreate', 'AccountPermissions', 'AccountStatement', 'AccountStatementPreview', 'AccountStatementReportCreate', 'AccountStatementStatistics', 'AccountStatementUpdate', 'AccountType', 'AccountTypeCreate', 'AccountTypeUpdate', 'AccountUpdate', 'AccountingPeriod', 'AccountingPeriodBalanceTransfer', 'AccountingPeriodCreate', 'AccountingPeriodPermissions', 'AccountingPeriodUpdate', 'Action', 'ActionGroup', 'ActionMetaData', 'Address', 'AddressDeprecated', 'AddressInterface', 'AddressSearchResult', 'AddressSearchResultDomainObjectVariant3', 'AgeGroup', 'AgeGroupCreate', 'Agenda', 'AgendaCreate', 'AgendaDeprecated', 'AgendaExport', 'AgendaExportCreate', 'AgendaItemHeader', 'AgendaItemInputHeader', 'AgendaItemInputSong', 'AgendaItemInputText', 'AgendaItemListUpdate', 'AgendaItemPatch', 'AgendaItemSong', 'AgendaItemSongArrangement', 'AgendaItemText', 'AgendaItemTextDeprecated', 'AgendaMailCreate', 'AgendaResponsible', 'AgendaResponsiblePerson', 'AgendaServiceGroupNote', 'AgendaServiceGroupNoteCreate', 'AgendaServiceGroupNoteUpdate', 'AgendaTemplateCreate', 'AgendaTemplateUpdate', 'AgendaUpdate', 'AppointmentAdditionalCreate', 'AppointmentAdditionals', 'AppointmentAddressCreate', 'AppointmentBase', 'AppointmentBaseCalendar', 'AppointmentBooking', 'AppointmentBookingChangeImpact', 'AppointmentBookingCreate', 'AppointmentBookingImpactOccurrence', 'AppointmentCalculated', 'AppointmentCalculatedCalculatedDatesVariant1Value', 'AppointmentChangeImpactCreate', 'AppointmentCreate', 'AppointmentEvent', 'AppointmentEventChangeImpact', 'AppointmentEventChangeImpactEvent', 'AppointmentEventCreate', 'AppointmentEventCreateServicesItem', 'AppointmentEventServiceChangeImpact', 'AppointmentExceptionCreate', 'AppointmentExeptions', 'AppointmentOccurrence', 'AppointmentOccurrenceDate', 'AppointmentOccurrenceList', 'AppointmentOccurrenceListAppointment', 'AppointmentOccurrenceListBase', 'AppointmentOccurrenceListCalculated', 'AppointmentSignup', 'AppointmentSignupCreate', 'AppointmentSplitUpdate', 'AppointmentTemplate', 'AppointmentTemplateAddressCreate', 'AppointmentTemplateCreate', 'AppointmentTemplateImage', 'AppointmentTemplateUpdate', 'AppointmentTemplateWritten', 'AppointmentUpdate', 'Arrangement', 'ArrangementCreate', 'ArrangementDeprecated', 'ArrangementFileTranspose', 'ArrangementFileTransposeCreate', 'ArrangementUpdate', 'Association', 'BalanceReportCreate', 'Bill', 'BillCreateWithSplit', 'BillCreateWithSuggestion', 'BillCreateWithTransaction', 'BillFile', 'BillFileMetaData', 'BillUpdate', 'BlogItem', 'BookingAdditional', 'BookingAdditionalMeta', 'BookingAppointmentUpdate', 'BookingBase', 'BookingCalculated', 'BookingCalculatedCalculated', 'BookingCalculatedWithIncludes', 'BookingCalculatedWithIncludesBase', 'BookingCalculatedWithIncludesBaseInvolvedPersonsDomainObjects', 'BookingCalculatedWithIncludesBaseResource', 'BookingCalculatedWithIncludesBaseResourceInvolvedPersonsDomainObjects', 'BookingCalculatedWithIncludesCalculated', 'BookingConflict', 'BookingConflictRequestBody', 'BookingConflictUpdate', 'BookingCreate', 'BookingException', 'BookingSplitCreate', 'BookingStandaloneUpdate', 'BookingWithIncludes', 'BookingWithIncludesAdditionalInfosVariant1', 'BookingWithIncludesCalculatedDatesVariant1Value', 'BulkEventDeclineUpdate', 'BulkEventServiceAssignmentCreate', 'BulkFollowUpActionCreate', 'BulkFollowUpActionCreateDuration', 'BulkGroupAddParentGroupUpdate', 'BulkGroupAgeGroupsUpdate', 'BulkGroupDelTagUpdate', 'BulkGroupMeetingTimeUpdate', 'BulkGroupSetCampusUpdate', 'BulkGroupSetGroupCategoryUpdate', 'BulkGroupSetInformLeaderUpdate', 'BulkGroupSetMaxMembersUpdate', 'BulkGroupSetShowInMemberStatisticUpdate', 'BulkGroupSetSignUpOpenUpdate', 'BulkGroupSetTargetGroupUpdate', 'BulkGroupSetWeeklyMeetingUpdate', 'BulkGroupStatusUpdate', 'BulkGroupVisibilityUpdate', 'BulkGroupWeekdayUpdate', 'BulkInfos', 'BulkJobCreate', 'BulkJobCreateActionContext', 'BulkJobQueued', 'BulkMemberEmailActionCreate', 'BulkMembershipActionCreate', 'BulkMembershipActionUpdate', 'BulkPersonAddDepartmentUpdate', 'BulkPersonAddPersonAuthUpdate', 'BulkPersonChangeCampusUpdate', 'BulkPersonChangeFamilyStatusUpdate', 'BulkPersonChangeNationalityUpdate', 'BulkPersonChangeSexUpdate', 'BulkPersonChangeStatusUpdate', 'BulkPersonDelPersonTagUpdate', 'BulkPersonDeleteDepartmentUpdate', 'BulkPersonDeleteFromGroupUpdate', 'BulkPersonMembershipCreate', 'BulkPersonMembershipFieldUpdate', 'BulkPersonMembershipUpdate', 'BulkPersonTagsActionUpdate', 'BulkTagCreate', 'Bulkletter', 'BulkletterCreate', 'BulkletterCreated', 'BulkletterReceiver', 'CCLIContentAvailability', 'CCLISong', 'CCLISongContent', 'Calendar', 'CalendarCreate', 'CalendarICalImportResult', 'CalendarUpdate', 'Campus', 'CampusAddress', 'CampusCreate', 'CampusUpdate', 'CashDiscount', 'CashDiscountCreate', 'CashDiscountUpdate', 'Chat', 'ChatCreate', 'ChatUpdate', 'Checkin', 'CheckinCreate', 'CheckinMembershipCreate', 'CheckinPerson', 'CheckinPersonCreate', 'CheckinPersonDataCreate', 'CheckinPersonDataCreatePrivacyPolicyAgreement', 'CheckinPersonUpdate', 'Client', 'ClientCreate', 'ClientUpdate', 'Color', 'CombinedDonationReceipts', 'CommentViewer', 'CommentViewerCreate', 'CommentViewerUpdate', 'Config', 'ContactLabel', 'ContactLabelCreate', 'ContactLabelUpdate', 'CostCenter', 'CostCenterBulkCreate', 'CostCenterCreate', 'CostCenterStatementReportCreate', 'CostCenterStored', 'CostCenterUpdate', 'CtFile', 'CtFileImageMetadata', 'CtFileImageOption', 'CtFileImageOptionCrop', 'CtFileImageOptionFocus', 'DbField', 'DbFieldCategory', 'DbFieldCreate', 'DbFieldDeprecated', 'DbFieldOption', 'DbFieldOptionColumn', 'DbFieldOptionCreate', 'DbFieldOptionUpdate', 'DbFieldType', 'DbFieldUpdate', 'DeleteGroupsGroupIdMeetingsMeetingIdMembersMemberIdBody', 'DeleteSimulateData', 'Denomination', 'Department', 'DepartmentDeprecated', 'Deprecated', 'Device', 'DeviceDeprecated', 'DeviceUpdate', 'DomainObjectAction', 'DomainObjectActionDomainAttributes', 'DomainObjectAppointment', 'DomainObjectAppointmentOccurrence', 'DomainObjectAppointmentOccurrenceDomainAttributes', 'DomainObjectCalendar', 'DomainObjectCalendarDomainAttributes', 'DomainObjectEvent', 'DomainObjectEventDomainAttributes', 'DomainObjectExternalPerson', 'DomainObjectExternalPersonDomainAttributes', 'DomainObjectFile', 'DomainObjectFurtherLink', 'DomainObjectGroup', 'DomainObjectGroupDomainAttributes', 'DomainObjectGroupMembership', 'DomainObjectGroupMembershipDomainAttributes', 'DomainObjectGrouphomepage', 'DomainObjectGrouphomepageDomainAttributes', 'DomainObjectLogo', 'DomainObjectOsmAddress', 'DomainObjectPayload', 'DomainObjectPerson', 'DomainObjectPersonDomainAttributes', 'DomainObjectPost', 'DomainObjectRole', 'DomainObjectSong', 'DomainObjectWikiPage', 'DomainObjectWikiPageDomainAttributes', 'DonationReceipt', 'DonationReceiptAccess', 'DonationReceiptCreate', 'DonationReceiptDeliveryPreview', 'DonationReceiptDeliveryRequest', 'DonationReceiptEmailPreview', 'DonationReceiptJobResult', 'DonationReceiptsCreate', 'Donator', 'DonatorDeprecated', 'DonatorHasDonatorData', 'DynamicGroupProcess', 'DynamicGroupProcessHandleMembership', 'DynamicGroupProcessHandleMembershipCommentVariant5', 'DynamicGroupProcessHandleMembershipGroupMemberStatusVariant5', 'DynamicGroupProcessHandleMembershipGroupTypeRoleIdVariant5', 'DynamicGroupProcessHandleMembershipMemberStartDateVariant5', 'DynamicGroupProcessSets', 'DynamicGroupProcessSetsGroupAndQueryResult', 'DynamicGroupProcessSetsGroupOnly', 'DynamicGroupProcessSetsQueryResultOnly', 'DynamicGroupQuery', 'DynamicGroupQueryParams', 'DynamicGroupQueryParamsComputedFieldsItem', 'DynamicGroupQueryParamsTest', 'DynamicGroupRefreshError', 'DynamicGroupRefreshResult', 'DynamicGroupRule', 'DynamicGroupRuleSetUpdate', 'DynamicGroupStatusUpdate', 'DynamicGroupValueDefault', 'DynamicGroupValueUnchanged', 'ElectronicInvoice', 'ElectronicInvoiceAddress', 'ElectronicInvoiceDetails', 'ElectronicInvoiceDetailsContractsItem', 'ElectronicInvoiceDetailsNotesItem', 'ElectronicInvoiceDetailsPaymentMeansItem', 'ElectronicInvoiceDetailsPaymentTermsItem', 'ElectronicInvoiceDetailsPaymentTermsItemDiscountsItem', 'ElectronicInvoiceDetailsPositionsItem', 'ElectronicInvoiceDetailsTaxesItem', 'ElectronicInvoiceDetailsTotals', 'ElectronicInvoiceParty', 'ElectronicInvoicePartyContact', 'ElectronicInvoicePartyTaxIdsItem', 'EmailPlaceholderStatistics', 'EmailPlaceholderStatisticsCreate', 'EmailPreview', 'EmailPreviewCreate', 'EmailPreviewCreateEventDispatchNotice', 'EubpHealthInfo', 'EubpPeriodAccountsUpdate', 'EubpSubmission', 'EubpSubmissionAccount', 'EubpSubmissionAccountsUpdate', 'EubpSubmissionCreate', 'EubpSubmissionPeriod', 'EubpSubmissionPreview', 'EubpSubmissionPreviewPeriodsItem', 'EubpSubmissionPreviewPeriodsItemDateRange', 'EubpSubmissionPreviewWarningsItem', 'EubpUnifiedAccount', 'EvangelischeTermineEventType', 'EvangelischeTermineSettingsValidateCreate', 'Event', 'EventChatUpdate', 'EventDetailsPatch', 'EventDetailsUpdate', 'EventDetailsUpdateResult', 'EventDetailsUpdateResultAppointment', 'EventFact', 'EventFactExportCreate', 'EventFactUpdate', 'EventMailCreate', 'EventMailSendResult', 'EventMasterData', 'EventPermissions', 'EventReadWithServices', 'EventService', 'EventServiceCountUpdate', 'EventServiceEventVariant2', 'EventServicePermissions', 'EventServicesUpdate', 'EventTemplate', 'EventTemplateService', 'ExternalLogin', 'ExternalLoginAuthorizationStart', 'ExternalLoginCreate', 'ExternalLoginLinkCreate', 'ExternalLoginLinkResult', 'ExternalLoginOAuthConfig', 'ExternalLoginOidcConfig', 'ExternalLoginOidcTestError', 'ExternalLoginOidcTestResult', 'ExternalLoginOidcTestStart', 'ExternalLoginPersonCreate', 'ExternalLoginPersonMapping', 'ExternalLoginSamlCertificateMetadata', 'ExternalLoginSamlConfig', 'ExternalLoginSamlConfigIdpX509certMulti', 'ExternalLoginSamlTestMapping', 'ExternalLoginSamlTestResult', 'ExternalLoginSamlTestStart', 'ExternalLoginUpdate', 'ExternalSystem', 'ExternalSystemCreate', 'ExternalSystemUpdate', 'FactNumber', 'FactNumberCreate', 'FactSelect', 'FactSelectCreate', 'FeatureUsage', 'FieldMapping', 'FieldMappingEntry', 'FileDomainUpdate', 'FileLinkCreate', 'FileMetaData', 'FileOrLink', 'FileUpdate', 'FileUpdateCopyTo', 'FileUploadResult', 'FinanceMasterData', 'FinanceTemplate', 'FinanceTemplateAccount', 'FinanceTemplateAccountClass', 'FinanceTemplateAccountGroup', 'FinanceTemplateAccountType', 'FinanceTemplateCashDiscount', 'FinanceTemplateCostCenter', 'FinanceTemplateCounts', 'FinanceTemplateExport', 'FinanceTemplateTaxRate', 'FinanceTemplateTaxType', 'FinanceYearValueComparison', 'FollowUp2', 'FollowUpCompletionCreate', 'FollowUpCreate', 'FollowUpNoteCreate', 'FollowUpPostponeCreate', 'FollowUpResetCreate', 'FollowUpSharedUpdate', 'FollowUpStatistics', 'FollowUpUpdate', 'FurtherLink', 'FurtherLinkCreate', 'GetCaptchaResponse', 'GetCaptchaResponseParameters', 'GetConfigResponse', 'GetConfigResponseLicenseSettings', 'GetGroupMemberstatusResponseItem', 'GetGroupsGroupIdMemberfieldsDataItemVariant1', 'GetGroupsGroupIdMemberfieldsDataItemVariant2', 'GetGroupsGroupIdMembersAutomationMigrationPreviewData', 'GetGroupsIdQrcodecheckinPersonIdPdfData', 'GetInfoResponse', 'GetLogsStatisticsLoginDataItem', 'GetMenuResponse', 'GetMenuResponseAdmin', 'GetMenuResponseAdminActionsItem', 'GetMenuResponseAdminPrimaryItem', 'GetMenuResponseFamilyItem', 'GetMenuResponseHelp', 'GetMenuResponseHelpActionsItem', 'GetMenuResponseHelpPrimaryItem', 'GetMenuResponseHelpSecondaryItem', 'GetMenuResponseModulesItem', 'GetMenuResponsePersonal', 'GetMenuResponseStationsItem', 'GetMenuResponseUser', 'GetPermissionsDefinitionsData', 'GetPermissionsGlobalPersonSummaryData', 'GetPermissionsOriginsGlobalDomainTypeDomainIdData', 'GetPermissionsOriginsGlobalGroupRolesGroupRoleIdData', 'GetPermissionsOriginsGlobalPersonsPersonIdData', 'GetPermissionsOriginsInternalPersonsPersonIdData', 'GetPermissionsOriginsInternalPersonsPersonIdDataGroupsItem', 'GetPermissionsOverviewData', 'GetPermissionsOverviewDataCategoriesItem', 'GetPermissionsOverviewDataCategoriesItemTargetsItem', 'GetPersonsBirthdaysDataItem', 'GetPersonsDuplicatesDataItem', 'GetPersonsIdLoginstringResponse', 'GetPersonsPersonIdConsentstatusData', 'GetPersonsRelationshipsDataItem', 'GetSearchDataItem', 'GetSecuritylevelsIdResponse', 'GetSyncExternalsystemsIdFieldmappingsDomaintypeNosuggestionsDataVariant1', 'GetWidgetsBlogData', 'GlobalPermissions', 'GlobalPermissionsChurchcal', 'GlobalPermissionsChurchcheckin', 'GlobalPermissionsChurchcore', 'GlobalPermissionsChurchdb', 'GlobalPermissionsChurchgroup', 'GlobalPermissionsChurchreport', 'GlobalPermissionsChurchresource', 'GlobalPermissionsChurchservice', 'GlobalPermissionsChurchsync', 'GlobalPermissionsChurchwiki', 'GlobalPermissionsFinance', 'GlobalPermissionsPost', 'Group', 'GroupAddressCreate', 'GroupAddressUpdate', 'GroupCategory', 'GroupCategoryCreate', 'GroupCategoryMeta', 'GroupDuplicateCreate', 'GroupExportCreate', 'GroupFollowUp', 'GroupHierarchy', 'GroupHomepage', 'GroupHomepageFilter', 'GroupHomepageFilterCreate', 'GroupHomepageUpdate', 'GroupInformation', 'GroupMeeting', 'GroupMeetingForMember', 'GroupMeetingMember', 'GroupMeetingStatistics', 'GroupMember', 'GroupMemberCounts', 'GroupMemberDeprecated', 'GroupMemberExportColumn', 'GroupMemberExportConfig', 'GroupMemberExportCreate', 'GroupMemberExportTemplate', 'GroupMemberFieldGroup', 'GroupMemberFieldGroupCreate', 'GroupMemberFieldGroupDeprecated', 'GroupMemberFieldGroupOption', 'GroupMemberFieldGroupOptionCreate', 'GroupMemberFieldGroupOptionPatch', 'GroupMemberFieldGroupPatch', 'GroupMemberFieldGroupUpdate', 'GroupMemberFieldPerson', 'GroupMemberFieldPersonDbField', 'GroupMemberFieldPersonUpdate', 'GroupMemberFieldsItem', 'GroupMemberGroup', 'GroupMemberHistoryEntry', 'GroupMemberHistoryEntryCurrent', 'GroupMemberHistoryEntryPrevious', 'GroupMemberMeeting', 'GroupMemberNewsletter', 'GroupMemberNewsletterPersonStatus', 'GroupMemberPerson', 'GroupMemberShort', 'GroupMemberStatistic', 'GroupMemberStatisticBucket', 'GroupMemberStatisticDateExtreme', 'GroupMemberStatistics', 'GroupMembershipRoutine', 'GroupMembershipRoutineUpdate', 'GroupModifiedPerson', 'GroupPermissions', 'GroupPostStatistics', 'GroupPublicPostsStatistic', 'GroupQRCodeCheckin', 'GroupRole', 'GroupRoleUpdate', 'GroupSettings', 'GroupSettingsGroupMeeting', 'GroupSettingsNewMember', 'GroupSignUpConditions', 'GroupSignUpNotificationRequest', 'GroupSignUpNotificationResult', 'GroupSignupConditions', 'GroupStatistics', 'GroupStatisticsMembersVariant1Value', 'GroupStatus', 'GroupType', 'GroupTypeChangeUpdate', 'GroupTypeCreate', 'GroupTypeMeta', 'GroupWikiCategoryPagesItem', 'GroupWikiCategoryPagesItemCategory', 'GroupWikiCategoryPagesItemCategoryPermissions', 'GroupedGroups', 'GroupedGroupsGroupedGroupsValue', 'GrowPath', 'GrowPathCreate', 'GrowPathUpdate', 'HistoryBeforeAfterValue', 'HistoryEntry', 'HistoryLink', 'HtmlTemplate', 'HtmlTemplateAssetUpload', 'HtmlTemplateCreate', 'HtmlTemplateInfo', 'HtmlTemplateUpdate', 'Image', 'ImageImageOption', 'ImageImageOptionCrop', 'ImageImageOptionFocus', 'ImageMetadataUpdateResult', 'ImageUpdate', 'InternalEventPermissions', 'InternalEventRights', 'InternalEventServiceGroupRights', 'InternalEventServiceRights', 'InternalGroupPermissions', 'InternalGroupPermissionsChurchdb', 'InternalGroupPermissionsChurchservice', 'InternalGroupPermissionsFinance', 'InternalPersonPermissions', 'InternalPersonPermissionsChurchdb', 'InternalPersonPermissionsChurchservice', 'Job', 'JobConfigurationReturn', 'JobGroupStatus', 'JobGroupStatusJobs', 'JobLogCreate', 'JobLogEntry', 'JobStatusUpdate', 'LabelCreate', 'LabelTotals', 'LabelTotalsIgnoreAddress', 'LabelTotalsOnlyCompleteAddress', 'LabelTotalsRequest', 'Language', 'LegacyFileMetadata', 'LinkingOpenGraph', 'LinkingOpenGraphData', 'LockedPermission', 'LockedPermissionChange', 'LockedPermissionState', 'LockedPermissionUpdate', 'Log', 'LoginCreate', 'LoginCredentials', 'LoginResult', 'LoginTokenResult', 'LoginTotpVerify', 'MarkdownRequest', 'MarkdownRequestOptions', 'MarkdownRequestSourcesItem', 'MarkdownRequestSourcesItemOptions', 'MeetingRequest', 'MeetingRequestCandidate', 'MeetingRequestCreate', 'MeetingRequestIcsReply', 'MeetingRequestInvitee', 'MeetingRequestInviter', 'MeetingRequestPerson', 'MeetingRequestUpdate', 'MeetingTemplate', 'MeetingTemplateCreate', 'MeetingTemplateField', 'MeetingTemplateMeta', 'MemberPreview', 'MemberPreviewRole', 'MembershipAutomation', 'MembershipAutomationControl', 'MembershipAutomationCreate', 'MembershipAutomationDefaultValue', 'MembershipAutomationDefinition', 'MembershipAutomationDefinitionScope', 'MembershipAutomationKeepEffect', 'MembershipAutomationMembershipState', 'MembershipAutomationMigration', 'MembershipAutomationMigrationWarning', 'MembershipAutomationRule', 'MembershipAutomationRuleWhenAbsentVariant2', 'MembershipAutomationRun', 'MembershipAutomationRunSample', 'MembershipAutomationRunSummary', 'MembershipAutomationStatusPolicy', 'MembershipAutomationStatusPolicyByRoleValueVariant1Variant2', 'MembershipAutomationStatusPolicyByRoleValueVariant1Variant3', 'MembershipAutomationStatusPolicyByRoleValueVariant2', 'MembershipAutomationValues', 'MembershipCreate', 'MembershipUpdate', 'MetaDataCreatedId', 'MetaDataEntityId', 'MetaDataEntityPerson', 'MetaDataPersonId', 'MovementSuggestion', 'MovementSuggestionUpdate', 'MovementSuggestionsUpdate', 'NewsletterIntegrationGroupMapping', 'NewsletterIntegrationGroupMappingCreate', 'NewsletterIntegrationListOption', 'NewsletterIntegrationOptions', 'NewsletterOptInData', 'NewsletterOptInList', 'NewsletterOptInPerson', 'NewsletterOptInStatus', 'Note', 'NoteCreate', 'NoteDomainObjectLink', 'NoteLinks', 'NoteMetadata', 'NoteMetadataCreatedPersonVariant2', 'NoteUpdate', 'OAuthClient', 'OAuthClientCreate', 'OAuthClientCreated', 'OAuthClientUpdate', 'OpenGraphActor', 'OpenGraphAlbum', 'OpenGraphArticle', 'OpenGraphAudio', 'OpenGraphBook', 'OpenGraphImage', 'OpenGraphMusic', 'OpenGraphProfile', 'OpenGraphSong', 'OpenGraphVideo', 'OpenMeetingRequest', 'PasswordResetCreate', 'PasswordResetSessionCreate', 'PatchGroupsGroupIdMembersAutomationBody', 'PatchGroupsIdBody', 'PatchPersonsIdBody', 'PatchPersonsIdBodyPrivacyPolicyAgreement', 'PatchPersonsPersonidMergeDuplicateidData', 'PatchSecuritylevelsIdBody', 'PatchSecuritylevelsIdResponse', 'Permission', 'PermissionAssignmentGroup', 'PermissionAssignmentGroupType', 'PermissionAssignmentHigherTarget', 'PermissionAssignmentPerson', 'PermissionAssignmentStatus', 'PermissionAssignmentSummary', 'PermissionAssignmentSummaryAssignments', 'PermissionAssignmentTarget', 'PermissionAssignmentTargetReference', 'PermissionAssignmentTargetStatistics', 'PermissionBulkChange', 'PermissionDefinition', 'PermissionDefinitionModule', 'PermissionDefinitionSelection', 'PermissionDelete', 'PermissionModification', 'PermissionPersonSelection', 'PermissionPersonSummaryEntry', 'PermissionPersonSummarySelection', 'PermissionPersonWithOrigins', 'PermissionPersonWithOriginsOriginsItemVariant1', 'PermissionPersonWithOriginsOriginsItemVariant2', 'PermissionPersonWithOriginsOriginsItemVariant3', 'PermissionPersonWithOriginsOriginsItemVariant4', 'PermissionPersonWithOriginsOriginsItemVariant5', 'PermissionPersonWithOriginsOriginsItemVariant6', 'PermissionPersonWithOriginsOriginsItemVariant7', 'PermissionPersons', 'PermissionPersonsMeta', 'PermissionReplace', 'PermissionUpdate', 'PermissionWithOrigins', 'Person', 'PersonDuplicate', 'PersonEmail', 'PersonEmailsItem', 'PersonInformationExport', 'PersonMasterData', 'PersonMergeGroupDiff', 'PersonMergeGroupsDiff', 'PersonMergeInfo', 'PersonMergePersonDiff', 'PersonPasswordUpdate', 'PersonPostStatistics', 'PersonPrivacyPolicy', 'PersonPrivacyPolicyAgreement', 'PersonPrivacyPolicyChildResult', 'PersonPrivacyPolicyChildUpdate', 'PersonPrivacyPolicyOwner', 'PersonPrivacyPolicyRelationshipsItem', 'PersonPrivacyPolicyRelationshipsItemRelationshipType', 'PersonPrivacyPolicyUpdate', 'PersonProperties', 'PersonRelationship', 'PersonServiceRequestUpdate', 'PersonSetting', 'PersonSettingUpdate', 'PersonTwoFactorEnabled', 'PersonTwoFactorForce', 'PersonTwoFactorForceUpdate', 'PersonTwoFactorVerify', 'PersonUpdateable', 'PlaceholderItem', 'PlaceholderItemItemsItem', 'PlaceholderMenuGroup', 'PollForNewsResult', 'PossibleEventPerson', 'PossiblePostGroup', 'Post', 'PostActionsBody', 'PostCaptchaBody', 'PostCaptchaResponse', 'PostCcliAuthorizationData', 'PostComment', 'PostCommentCreate', 'PostCommentReaction', 'PostCommentReactionCreate', 'PostCreate', 'PostDonationReceiptAccessTokenBody', 'PostEventsIdAgendaPrintBody', 'PostEventsIdAgendaPrintData', 'PostEventsIdCancelBody', 'PostExternalloginsSamlMetadataParseData', 'PostFeatureusageBody', 'PostFinanceBillsElectronicInvoiceInspectBody', 'PostFinanceDonatorsDonatorCoupleIdReceiptsDeliveryBody', 'PostFinanceEubpSubmissionsIdGenerateData', 'PostGroupsBody', 'PostGroupsGroupIdMeetingsMeetingIdMembersMissingBody', 'PostGroupsGroupIdMembersAutomationRunsBody', 'PostGroupsIdMeetingsBody', 'PostImageMeta', 'PostInstallationSyncOidcBody', 'PostInstallationSyncOidcData', 'PostInstance', 'PostLabelsData', 'PostLoginTwofactorSetupActivateData', 'PostMarkdownCheckBody', 'PostMarkdownCheckData', 'PostMarkdownCheckDataReasonItem', 'PostNpsBody', 'PostNpsResponse', 'PostPermissionsAssignmentTargetsHigherLevelsQueryBody', 'PostPermissionsAssignmentTargetsPersonSummaryQueryBody', 'PostPermissionsAssignmentTargetsPersonSummaryQueryData', 'PostPermissionsAssignmentTargetsPersonSummaryQueryDataTargetsItem', 'PostPermissionsBulkBody', 'PostPermissionsPromoteBody', 'PostPersonsBody', 'PostPersonsPersonIdArchiveBody', 'PostPersonsPersonIdRelationshipsBody', 'PostPersonsPropertiesBody', 'PostProbesBody', 'PostPublicgroupsGroupIdMailToLeadersData', 'PostPublicgroupsGroupIdSignupResponse', 'PostPublicgroupsGroupIdTokenDataVariant2', 'PostPublicgroupsSignupConfirmConfirmationTokenData', 'PostQueuesQueueData', 'PostReaction', 'PostResetPasswordData', 'PostSecuritylevelsIdBody', 'PostSecuritylevelsIdResponse', 'PostSimulateBody', 'PostSongsSongIdArrangementsArrangementIdFilesCcliBodyVariant1', 'PostSongsSongIdArrangementsArrangementIdFilesCcliBodyVariant2', 'PostSongsSongIdArrangementsArrangementIdFilesCcliBodyVariant3', 'PostSummarySubscriptionOptions', 'PostTriggersBody', 'PostTwofactorTotpData', 'PostUpdate', 'Printer', 'Probe', 'ProbeInvocation', 'ProbeLogicalExpression', 'ProbeMembershipGroupTraversalExpression', 'ProbeMembershipTraversalExpression', 'ProbeMembershipTraversalExpressionData', 'ProbeRelationshipTraversalExpression', 'ProbeRelationshipTraversalExpressionData', 'ProbeTraversalExpression', 'ProbeTraversalExpressionData', 'Profile', 'ProfileAddressUpdate', 'ProfileGroupsItem', 'ProfileServicesItem', 'ProfileSignUpGroupVariant1', 'ProfileTagsItem', 'ProfileTeamItem', 'ProfileUpdate', 'ProfileUpdateDenominationVariant2', 'ProfileUpdateServicesItem', 'ProfileUpdateTeamItem', 'ProfileUpdateTeamItemPerson', 'PublicGroup', 'PublicGroupAddress', 'PublicGroupDeprecated', 'PublicGroupDetail', 'PublicGroupFormField', 'PublicGroupFormFieldOptionsItem', 'PublicGroupFormResult', 'PublicGroupFormResultSignUpPersonsItem', 'PublicGroupFormResultSignUpPersonsItemFormDataItem', 'PublicGroupInformation', 'PublicGroupLeaderMailCreate', 'PublicGroupPossibleRequesters', 'PublicGroupSettings', 'PublicGroupSignOutRequest', 'PublicGroupSignUpPersonsItem', 'PublicGroupSignoutData', 'PublicGroupSignupCreate', 'PublicGroupSignupCreateFormsItem', 'PublicGroupSignupCreateFormsItemFormItem', 'PublicGroupToken', 'PublicGroupTokenCreate', 'PublicRelationGroupHomepage', 'PublicRelationTag', 'PublicRelationsMasterData', 'PutConfigRequest', 'PutDynamicgroupsIdRulesetResponse', 'PutGroupsGroupIdMeetingsMeetingIdBody', 'PutGroupsGroupIdMembersAutomationControlsPersonIdBody', 'PutGroupsGroupIdMembersPersonIdData', 'PutGroupsGroupIdMembersPersonIdDataT0', 'PutPermissionsLockedData', 'PutPostsSeenBody', 'PutTagsDomainTypeDomainIdBody', 'Registration', 'RegistrationConfig', 'RegistrationConfigAdmin', 'RegistrationConfigCampusesItem', 'RegistrationConfigFieldsItem', 'RegistrationConfigFieldsItemField', 'RegistrationConfigUpdate', 'RegistrationConfigUpdateCampusesItem', 'RegistrationConfigUpdateFieldsItem', 'RegistrationConfirm', 'RegistrationConvert', 'RegistrationConvertFormData', 'RegistrationCreate', 'RegistrationPossibleMatchesItem', 'RelationshipType', 'RelationshipTypeCreate', 'RelationshipTypeUpdate', 'RepeatCalculationBase', 'RepeatCalculationCreate', 'RepeatCalculationOccurrence', 'RepeatCalculationOccurrenceCalculated', 'Report', 'ReportAnswer', 'ReportCreate', 'ReportCreateReporter', 'ReportObjectPost', 'ReportObjectPostComment', 'ResolvedDomainObject', 'Resource', 'ResourceCreate', 'ResourceMasterData', 'ResourceStatistics', 'ResourceType', 'ResourceTypeCreate', 'ResourceTypeUpdate', 'ResourceUpdate', 'Role', 'RoleCreate', 'RosterICalSetting', 'Routine', 'RoutineActionValidation', 'RoutineCreate', 'RoutineCreateDomainContext', 'RoutineRun', 'RoutineRunBulkUpdate', 'RoutineRunUpdate', 'RoutineStepRepeat', 'RoutineStepRepeatActionData', 'RoutineStepUpdateRepeat', 'RoutineStepUpdateWithoutRepeat', 'RoutineStepWithoutRepeat', 'RoutineTrigger', 'RoutineUpdate', 'RssFeed', 'SamlIdpMetadataDescriptor', 'SamlMetadataEndpoint', 'SamlMetadataParseCreate', 'SecurityLevel', 'Service', 'ServiceCandidate', 'ServiceCandidateAssignment', 'ServiceCandidateAssignmentEventService', 'ServiceCandidateScoreHint', 'ServiceCreate', 'ServiceExchangeCandidate', 'ServiceExchangeEvent', 'ServiceExchangePerson', 'ServiceExchangeRequest', 'ServiceExchangeRequestCreate', 'ServiceExchangeRequestMeta', 'ServiceGroup', 'ServiceGroupCreate', 'ServiceGroupPersonPreference', 'ServiceGroupPersonPreferenceModifiedPerson', 'ServiceGroupUpdate', 'ServiceRequest', 'ServiceRequestAnswer', 'ServiceRequestEvent', 'ServiceRequestPermissions', 'ServiceRequestUndoCreate', 'ServiceRequestUndoResult', 'ServiceRequestUpdate', 'ServiceUpdate', 'Sex', 'SexCreate', 'SexUpdate', 'SimpleAppointment', 'SimpleWikiPage', 'SimpleWikiPageDeprecated', 'SimpleWikiPagePermissions', 'Song', 'SongCategory', 'SongCategoryCreate', 'SongCategoryUpdate', 'SongCreate', 'SongDeprecated', 'SongSource', 'SongSourceCreate', 'SongSourceUpdate', 'SongUpdate', 'SongUsage', 'SplitTransaction', 'SplitTransactionChildCreate', 'SplitTransactionCreate', 'SplitTransactionStornoCreate', 'SplitTransactionUpdate', 'SsoLogin', 'StartStopChat', 'StatementMovement', 'StatementMovementUpdate', 'StatementStatistics', 'Status', 'StatusCreate', 'StatusUpdate', 'StoredAddress', 'StoredAddressDeprecated', 'SubscriptionGroup', 'SubscriptionGroupMeta', 'SubscriptionGroupMetaCreatedPerson', 'SubscriptionLegacyMeetingRequests', 'SubscriptionLegacyServiceRequests', 'SubscriptionMeetingRequests', 'SubscriptionPost', 'SubscriptionPostSummary', 'SubscriptionPostSummaryOptions', 'SubscriptionPublicChannel', 'SubscriptionResource', 'SubscriptionServiceRequests', 'SubscriptionUpdate', 'SumBalanceReportCreate', 'SyncAdapter', 'SyncAdapterCreate', 'SyncAdapterUpdate', 'SyncConflictCreate', 'SyncConflictData', 'SyncConflictDataCreate', 'SyncConflictUpdate', 'SyncConflicts', 'SyncEntityMapping', 'SyncEntityMappingCreate', 'SyncEntityMappingUpdate', 'SyncExecutionBehavior', 'SyncExecutionBehaviorCreate', 'SyncExecutionBehaviorDelete', 'SyncExecutionBehaviorLink', 'SyncExecutionBehaviorUpdate', 'SyncExecutionCounts', 'SyncExecutionCreate', 'SyncExecutionDetails', 'SyncExecutionDetailsFilterValue', 'SyncExecutionDetailsSystemES', 'SyncExecutionMapping', 'SyncExecutionProperty', 'SyncExecutionSummary', 'SyncExternalSystemTestCreate', 'SyncFieldMappingEntries', 'SyncFieldMappingEntryCreate', 'SyncFieldMappingUpdate', 'SyncJobConfigurationCreate', 'SyncJobConfigurationUpdate', 'SyncJobFilter', 'SyncJobFilterCreate', 'SyncJobFilters', 'SyncJobFiltersUpdate', 'SyncJobProperties', 'SyncJobPropertiesUpdate', 'SyncJobProperty', 'SyncJobPropertyCreate', 'SyncJobPropertyLists', 'SyncLog', 'SyncLogCreate', 'SyncLogCreateChangesItem', 'SyncLogJob', 'SyncLogJobExternalSystem', 'SyncLogsCreate', 'SyncLogsPersisted', 'Tag', 'TagAssignmentCreate', 'TagCreate', 'TagUpdate', 'TagWithCount', 'TargetGroup', 'TargetGroupCreate', 'TaxRate', 'TaxRateCreate', 'TaxRateUpdate', 'TaxType', 'TaxTypeCreate', 'TaxTypeUpdate', 'Transaction', 'TransactionBatchFilter', 'TransactionBatchResult', 'TransactionBatchUpdate', 'TransactionBatchUpdateChangeset', 'TransactionBulkCreateItem', 'TransactionCreate', 'TransactionDeprecated', 'TransactionPermissions', 'TransactionPurpose', 'TransactionPurposeCreate', 'TransactionPurposeUpdate', 'TransactionStornoCreate', 'TransactionSummaryCostCenter', 'TransactionSummaryCostCenterPeriods', 'TransactionSummaryCostCenterPeriodsEndDate', 'TransactionSummaryCostCenterSummary', 'TransactionSummaryCreditDebit', 'TransactionSummaryCreditDebitSummary', 'TransactionSummaryCreditDebitSummaryAccountsItem', 'TransactionSummaryDonation', 'TransactionSummaryDonationSummary', 'TransactionSummaryDonationSummaryDonatorsItem', 'TransactionUpdate', 'Translation', 'TranslationKey', 'TranslationKeyUpdate', 'TurnoverReportCreate', 'TwoFactorLoginResult', 'TwoFactorSetupActivate', 'TwoFactorSetupSecret', 'UserRule', 'UserRuleCreate', 'UserRulesUpdate', 'WebsiteDataCalendar', 'WebsiteDataCreate', 'WebsiteDataPerson', 'WebsiteDataPersonDomainData', 'WebsiteDataPostsInGroup', 'WebsiteDataPostsInGroupDomainData', 'WebsiteDataStaff', 'WebsiteDataWithoutInclude', 'Weekday', 'WidgetActionAllBirthdaysAll', 'WidgetActionAppointmentsAll', 'WidgetActionDataAppointment', 'WidgetActionDataBooking', 'WidgetActionDataEvent', 'WidgetActionDataGroup', 'WidgetActionDataPerson', 'WidgetActionDataPostExternal', 'WidgetActionDataPostInternal', 'WidgetActionDataResource', 'WidgetActionDataUrl', 'WidgetActionExchangeRequestsAll', 'WidgetActionFavoriteGroupsAll', 'WidgetActionGeneralUrl', 'WidgetActionGroupMeetingAll', 'WidgetActionMyBookingsAll', 'WidgetActionMyGroupsAll', 'WidgetActionMyResourcesAll', 'WidgetActionPostsAll', 'WidgetActionServiceRequestsAll', 'WidgetActionSongsToLearnAll', 'WidgetActionUpcomingServicesAll', 'WidgetAvatar', 'WidgetCommon', 'WidgetCommonItem', 'WidgetCommonItemDetails', 'WidgetCount', 'WidgetDate', 'WidgetDateFilterVariant1', 'WidgetDateFilterVariant1OptionsItem', 'WidgetDateItem', 'WidgetDateItemDetails', 'WidgetDateItemInfosItem', 'WidgetDateWidgetSettings', 'WidgetDetail', 'WidgetDetailItem', 'WidgetDetailItemRowEntry', 'WidgetDetailRowDomainObjects', 'WidgetDetailRowInfoLine', 'WidgetDetailRowPrimary', 'WidgetDetailRowProperties', 'WidgetDetailRowPropertiesPropertiesItem', 'WidgetDetailRowStatus', 'WidgetDetailRowStatusStatusItem', 'WidgetDetailRowTopLine', 'WidgetDomainObject', 'WidgetDomainObjectItem', 'WidgetDomainObjectItemDetails', 'WidgetDomainObjectItemInfosItem', 'WidgetGroupingOption', 'WidgetHidden', 'WidgetInfoItem', 'WidgetInfoList', 'WidgetInfoSubItem', 'WidgetItemActionAppointmentDetails', 'WidgetItemActionBirthdayDetails', 'WidgetItemActionBookingDetails', 'WidgetItemActionEventAgenda', 'WidgetItemActionEventDetails', 'WidgetItemActionEventfactDetails', 'WidgetItemActionExchangeRequests', 'WidgetItemActionGroupDetails', 'WidgetItemActionMyResourcesDetails', 'WidgetItemActionPostDetails', 'WidgetItemActionServiceRequests', 'WidgetItemActionSongsToLearnDetails', 'WidgetPost', 'WidgetPostItem', 'WidgetPostItemDetails', 'WidgetSettingsCommon', 'WidgetTopLine', 'WikiCategory', 'WikiCategoryCreate', 'WikiCategoryUpdate', 'WikiPage', 'WikiPageCreate', 'WikiPageUpdate', 'WikiSearchResult']
 
 
 class Absence(CTModel):
@@ -767,6 +767,7 @@ class Agenda(CTModel):
     event_ids: _t.Optional[_t.List[int]] = Field(default=None, validation_alias='eventIds', serialization_alias='eventIds')
     """
     Linked event IDs visible to the current user. Events the user cannot view are omitted. Always present for event agendas, possibly empty; omitted for templates.
+    Since ChurchTools 3.139.0.
     """
     event_start_position: int = Field(validation_alias='eventStartPosition', serialization_alias='eventStartPosition')
     """
@@ -1081,17 +1082,23 @@ class AgendaMailCreate(CTModel):
     confirmed_dispatch_recipient_count: _t.Optional[int] = Field(default=None, validation_alias='confirmedDispatchRecipientCount', serialization_alias='confirmedDispatchRecipientCount')
     """
     Intended recipient count confirmed by the sender, excluding a sender-only copy. If the count no longer matches the deliverable recipients, nothing is queued.
+    Since ChurchTools 3.140.0.
     """
     confirmed_dispatch_recipient_ids: _t.Optional[_t.List[int]] = Field(default=None, validation_alias='confirmedDispatchRecipientIds', serialization_alias='confirmedDispatchRecipientIds')
     """
     IDs of the deliverable recipients shown to the sender, excluding a sender-only copy. If the set changes, nothing is queued.
+    Since ChurchTools 3.140.0.
     """
     confirmed_dispatch_recipient_token: _t.Optional[str] = Field(default=None, validation_alias='confirmedDispatchRecipientToken', serialization_alias='confirmedDispatchRecipientToken')
     """
     Confirmation token returned by the event email preview. If the deliverable intended recipients change, nothing is queued, even when their count stays the same.
+    Since ChurchTools 3.140.0.
     """
     dispatch_notice: _t.Optional[bool] = Field(default=None, validation_alias='dispatchNotice', serialization_alias='dispatchNotice', deprecated=True)
-    """Ignored. Event emails do not include a dispatch notice."""
+    """
+    Ignored. Event emails do not include a dispatch notice.
+    Since ChurchTools 3.140.0.
+    """
     event_ids: _t.List[int] = Field(validation_alias='eventIds', serialization_alias='eventIds')
     """
     Events used to resolve participating recipients and message links. Every supplied event must be visible to the sender. Events are not required to share an agenda.
@@ -2346,6 +2353,7 @@ class Bill(CTModel):
     is_valid_electronic_invoice: _t.Optional[bool] = Field(default=None, validation_alias='isValidElectronicInvoice', serialization_alias='isValidElectronicInvoice')
     """
     Server classification of the receipt: true for an accepted electronic invoice (including warnings), false for an ordinary receipt, and null for legacy or unclassified receipts.
+    Since ChurchTools 3.140.0.
     """
     meta: MetaDataEntityId
     split_transaction_id: _t.Optional[int] = Field(default=None, validation_alias='splitTransactionId', serialization_alias='splitTransactionId')
@@ -2752,8 +2760,11 @@ class BookingConflict(CTModel):
     end_date: _dt.datetime = Field(validation_alias='endDate', serialization_alias='endDate')
     is_anonymized: bool = Field(validation_alias='isAnonymized', serialization_alias='isAnonymized')
     """True when title is replaced by the translated unknown-appointment label."""
-    quantity: int
-    """Number of resource units reserved by the conflicting booking."""
+    quantity: _t.Optional[int] = Field(default=None)
+    """
+    Number of resource units reserved by the conflicting booking.
+    Since ChurchTools 3.140.0.
+    """
     start_date: _dt.datetime = Field(validation_alias='startDate', serialization_alias='startDate')
     status_id: _t.Union[_t.Literal[1, 2, 3], int] = Field(validation_alias='statusId', serialization_alias='statusId')
     """
@@ -3045,6 +3056,41 @@ class BulkEventServiceAssignmentCreate(CTModel):
     service_id: int = Field(validation_alias='serviceId', serialization_alias='serviceId')
     """Service-definition ID."""
 
+class BulkFollowUpActionCreate(CTModel):
+    """
+    For `create-follow-up`. Supply exactly one of `dueDate` or `duration`; `duration` must contain a supported day, month, or year count. `actionContext.groupId` is the originating group.
+    Removed in ChurchTools 3.140.0.
+    """
+    color: _t.Optional[_t.Union[_t.Literal['accent', 'amber', 'basic', 'blue', 'constructive', 'critical', 'cyan', 'destructive', 'emerald', 'error', 'fuchsia', 'gray', 'green', 'indigo', 'info', 'lime', 'magic', 'orange', 'pink', 'purple', 'red', 'rose', 'sky', 'success', 'teal', 'violet', 'warning', 'yellow'], str]] = Field(default=None)
+    """
+    Allowed values: `accent`, `amber`, `basic`, `blue`, `constructive`, `critical`, `cyan`, `destructive`, `emerald`, `error`, `fuchsia`, `gray`, `green`, `indigo`, `info`, `lime`, `magic`, `orange`, `pink`, `purple`, `red`, `rose`, `sky`, `success`, `teal`, `violet`, `warning`, `yellow`.
+    """
+    continuation_type: _t.Union[_t.Literal['immediately', 'when-completed'], str] = Field(validation_alias='continuationType', serialization_alias='continuationType')
+    """Allowed values: `immediately`, `when-completed`."""
+    description: _t.Optional[str] = Field(default=None)
+    due_date: _t.Optional[_dt.date] = Field(default=None, validation_alias='dueDate', serialization_alias='dueDate')
+    """Exactly one of `dueDate` or `duration` must be specified."""
+    duration: _t.Optional[BulkFollowUpActionCreateDuration] = Field(default=None)
+    """
+    Exactly one of `dueDate` or `duration` must be specified. Within `duration`, at least one of `numDays`, `numMonths`, or `numYears` must be specified.
+    """
+    icon: _t.Optional[str] = Field(default=None)
+    success_group_id: _t.Optional[int] = Field(default=None, validation_alias='successGroupId', serialization_alias='successGroupId')
+    success_group_member_status: _t.Optional[_t.Union[_t.Literal['active', 'requested', 'to_delete', 'waiting'], str]] = Field(default=None, validation_alias='successGroupMemberStatus', serialization_alias='successGroupMemberStatus')
+    """Allowed values: `active`, `requested`, `to_delete`, `waiting`."""
+    success_group_of_group_type_id: _t.Optional[int] = Field(default=None, validation_alias='successGroupOfGroupTypeId', serialization_alias='successGroupOfGroupTypeId')
+    success_role_id: _t.Optional[int] = Field(default=None, validation_alias='successRoleId', serialization_alias='successRoleId')
+    title: str
+
+class BulkFollowUpActionCreateDuration(CTModel):
+    """
+    Exactly one of `dueDate` or `duration` must be specified. Within `duration`, at least one of `numDays`, `numMonths`, or `numYears` must be specified.
+    Removed in ChurchTools 3.140.0.
+    """
+    num_days: _t.Optional[int] = Field(default=None, validation_alias='numDays', serialization_alias='numDays')
+    num_months: _t.Optional[int] = Field(default=None, validation_alias='numMonths', serialization_alias='numMonths')
+    num_years: _t.Optional[int] = Field(default=None, validation_alias='numYears', serialization_alias='numYears')
+
 class BulkGroupAddParentGroupUpdate(CTModel):
     """`group`/`addParentGroup`: Applies the setting to each selected group."""
     parent_group_id: int = Field(validation_alias='parentGroupId', serialization_alias='parentGroupId')
@@ -3145,11 +3191,15 @@ class BulkInfos(CTModel):
     """
     Allowed IDs in original order, with duplicates retained and identifiers normalized by the selected action.
     """
-    missing_input: _t.List[str] = Field(validation_alias='missingInput', serialization_alias='missingInput')
-    """Request field paths that must be supplied before checking targets."""
-    status: _t.Union[_t.Literal['allowed', 'denied', 'needsInput'], str]
+    missing_input: _t.Optional[_t.List[str]] = Field(default=None, validation_alias='missingInput', serialization_alias='missingInput')
+    """
+    Request field paths that must be supplied before checking targets.
+    Since ChurchTools 3.140.0.
+    """
+    status: _t.Optional[_t.Union[_t.Literal['allowed', 'denied', 'needsInput'], str]] = Field(default=None)
     """
     Missing input takes precedence; allowed requires at least one checked target.
+    Since ChurchTools 3.140.0.
     Allowed values: `allowed`, `denied`, `needsInput`.
     """
 
@@ -3258,6 +3308,22 @@ class BulkJobQueued(CTModel):
     """
     Number of queued chunks, not number of affected objects. Normally up to 50 IDs per chunk; group/delete uses up to 5.
     """
+
+class BulkMemberEmailActionCreate(CTModel):
+    """
+    Payload for `send-member-email`.
+    Removed in ChurchTools 3.140.0.
+    """
+    add_sign_out_url: _t.Optional[bool] = Field(default=None, validation_alias='addSignOutUrl', serialization_alias='addSignOutUrl')
+    """Include a sign-out URL when available."""
+    attachment_ids: _t.Optional[_t.List[int]] = Field(default=None, validation_alias='attachmentIds', serialization_alias='attachmentIds')
+    body: _t.Optional[str] = Field(default=None)
+    """Email body."""
+    sender_id: _t.Optional[int] = Field(default=None, validation_alias='senderId', serialization_alias='senderId')
+    """Optional sender person ID."""
+    subject: str
+    template_id: _t.Optional[int] = Field(default=None, validation_alias='templateId', serialization_alias='templateId')
+    """Optional global template ID."""
 
 class BulkMembershipActionCreate(CTModel):
     """
@@ -3941,6 +4007,7 @@ class CheckinPerson(CTModel):
     latitude_loose: _t.Optional[_t.Union[float, str]] = Field(default=None, validation_alias='latitudeLoose', serialization_alias='latitudeLoose')
     """
     Coordinate transitioning to numeric values. Legacy responses may contain strings, including an empty string for missing coordinates.
+    Since ChurchTools 3.139.0.
     """
     longitude: _t.Optional[_t.Union[float, str]] = Field(default=None)
     """
@@ -3949,6 +4016,7 @@ class CheckinPerson(CTModel):
     longitude_loose: _t.Optional[_t.Union[float, str]] = Field(default=None, validation_alias='longitudeLoose', serialization_alias='longitudeLoose')
     """
     Coordinate transitioning to numeric values. Legacy responses may contain strings, including an empty string for missing coordinates.
+    Since ChurchTools 3.139.0.
     """
 
 class CheckinPersonCreate(CTModel):
@@ -4006,7 +4074,9 @@ class CheckinPersonDataCreate(CTModel):
     last_name: str = Field(validation_alias='lastName', serialization_alias='lastName')
     """Required nonblank surname, trimmed before use."""
     latitude: _t.Optional[_t.Union[float, str]] = Field(default=None)
+    """Since ChurchTools 3.139.0."""
     longitude: _t.Optional[_t.Union[float, str]] = Field(default=None)
+    """Since ChurchTools 3.139.0."""
     mobile: _t.Optional[str] = Field(default=None)
     nationality_id: _t.Optional[int] = Field(default=None, validation_alias='nationalityId', serialization_alias='nationalityId')
     nickname: _t.Optional[str] = Field(default=None)
@@ -4084,8 +4154,12 @@ class Client(CTModel):
     datev_consultant_number: _t.Optional[str] = Field(default=None, validation_alias='datevConsultantNumber', serialization_alias='datevConsultantNumber')
     """Stored DATEV identifier as a string or null."""
     donation_receipt_tax_office_confirmed_date: _t.Optional[_dt.date] = Field(default=None, validation_alias='donationReceiptTaxOfficeConfirmedDate', serialization_alias='donationReceiptTaxOfficeConfirmedDate')
+    """Since ChurchTools 3.140.0."""
     donation_receipt_tax_office_confirmed_pid: _t.Optional[int] = Field(default=None, validation_alias='donationReceiptTaxOfficeConfirmedPid', serialization_alias='donationReceiptTaxOfficeConfirmedPid')
-    """Person who confirmed the tax-office notification."""
+    """
+    Person who confirmed the tax-office notification.
+    Since ChurchTools 3.140.0.
+    """
     email: _t.Optional[str] = Field(default=None)
     """
     Optional valid email address. Use null or omit to clear it; an empty string is not accepted.
@@ -4140,6 +4214,55 @@ class ClientCreate(CTModel):
     donation_receipt_tax_office_confirmed: _t.Optional[bool] = Field(default=None, validation_alias='donationReceiptTaxOfficeConfirmed', serialization_alias='donationReceiptTaxOfficeConfirmed')
     """
     Revoke the tax-office confirmation. Confirmation is only possible through the dedicated endpoint. Omission preserves the current confirmation on update.
+    Since ChurchTools 3.140.0.
+    """
+    email: _t.Optional[str] = Field(default=None)
+    """
+    Optional valid email address. Use null or omit to clear it; an empty string is not accepted.
+    """
+    eubp_business_name: _t.Optional[str] = Field(default=None, validation_alias='eubpBusinessName', serialization_alias='eubpBusinessName')
+    """
+    Employer name used for electronically supported employer audits (euBP). Omitted or null clears it.
+    """
+    eubp_business_number: _t.Optional[str] = Field(default=None, validation_alias='eubpBusinessNumber', serialization_alias='eubpBusinessNumber')
+    """
+    German employer business number for euBP: eight digits with a valid checksum. The first three digits must not be 000 or 100–110. Omitted or null clears it; empty string is rejected.
+    """
+    name: str
+    """Trimmed client name, unique across finance clients."""
+    phone: _t.Optional[str] = Field(default=None)
+    """
+    Optional contact information. Omitted or null clears it, including on update. These values are not trimmed by the controller.
+    """
+    postal_code: _t.Optional[str] = Field(default=None, validation_alias='postalCode', serialization_alias='postalCode')
+    """
+    Optional contact information. Omitted or null clears it, including on update. These values are not trimmed by the controller.
+    """
+    sort_key: int = Field(validation_alias='sortKey', serialization_alias='sortKey')
+    """Ascending display order. Required for creation and update."""
+    street: _t.Optional[str] = Field(default=None)
+    """
+    Optional contact information. Omitted or null clears it, including on update. These values are not trimmed by the controller.
+    """
+    treasurer_id: _t.Optional[int] = Field(default=None, validation_alias='treasurerId', serialization_alias='treasurerId')
+    """Optional person ID of the treasurer. Omitted or null clears the assignment."""
+
+class ClientUpdate(CTModel):
+    """
+    Replacement finance-client data. name and sortKey are required; omitted optional fields are cleared, including contact, DATEV and euBP fields.
+    Removed in ChurchTools 3.140.0.
+    """
+    city: _t.Optional[str] = Field(default=None)
+    """
+    Optional contact information. Omitted or null clears it, including on update. These values are not trimmed by the controller.
+    """
+    datev_client_number: _t.Optional[_t.Union[str, float]] = Field(default=None, validation_alias='datevClientNumber', serialization_alias='datevClientNumber')
+    """
+    Optional numeric DATEV client identifier. Numeric strings or numbers are accepted and stored as strings. Empty string is also accepted; omission or null clears it.
+    """
+    datev_consultant_number: _t.Optional[_t.Union[str, float]] = Field(default=None, validation_alias='datevConsultantNumber', serialization_alias='datevConsultantNumber')
+    """
+    Optional numeric DATEV consultant identifier. Numeric strings or numbers are accepted and stored as strings. Empty string is also accepted; omission or null clears it.
     """
     email: _t.Optional[str] = Field(default=None)
     """
@@ -4445,7 +4568,10 @@ class Config(CTModel):
     evangelische_termine_url: _t.Optional[str] = Field(default=None)
     evangelische_termine_vid: _t.Optional[str] = Field(default=None)
     feature_advent_search: _t.Optional[bool] = Field(default=None)
-    """Enables the Advent sheep search for the German interface."""
+    """
+    Enables the Advent sheep search for the German interface.
+    Since ChurchTools 3.139.0.
+    """
     feature_appointment_search: _t.Optional[bool] = Field(default=None)
     feature_automation: _t.Optional[_t.Union[_t.Literal['0', '1'], str]] = Field(default=None)
     """
@@ -4475,7 +4601,10 @@ class Config(CTModel):
     Allowed values: `0`, `1`.
     """
     feature_guest_post_summary: _t.Optional[bool] = Field(default=None)
-    """Enables post summary emails and related settings for group members without an account."""
+    """
+    Enables post summary emails and related settings for group members without an account.
+    Since ChurchTools 3.140.0.
+    """
     feature_markdown_group: _t.Optional[bool] = Field(default=None, deprecated=True)
     """Deprecated compatibility flag that is always true."""
     feature_mobile_groups: _t.Optional[_t.Union[_t.Literal['0', '1'], str]] = Field(default=None)
@@ -4488,12 +4617,14 @@ class Config(CTModel):
     feature_newsfeed_seen: _t.Optional[bool] = Field(default=None)
     """
     Enables unseen-post badges and excludes seen posts from summary emails. Seen tracking is always active.
+    Since ChurchTools 3.139.0.
     """
     feature_org_chart_groups: _t.Optional[str] = Field(default=None)
     feature_permission_new: _t.Optional[bool] = Field(default=None)
     feature_person_duplicate_identifiers: _t.Optional[bool] = Field(default=None)
     """
     Enables configurable person fields for additional duplicate suggestions and matching identifiers in comparison cards. Name-based detection and mobile layout improvements remain available independently.
+    Since ChurchTools 3.140.0.
     """
     feature_posts: _t.Optional[_t.Union[_t.Literal['0', '1'], str]] = Field(default=None)
     """
@@ -4501,10 +4632,15 @@ class Config(CTModel):
     Allowed values: `0`, `1`.
     """
     feature_probe_automations: _t.Optional[bool] = Field(default=None)
+    """Since ChurchTools 3.140.0."""
     feature_probe_filters: _t.Optional[bool] = Field(default=None)
+    """Since ChurchTools 3.140.0."""
     feature_probe_routines: _t.Optional[bool] = Field(default=None)
+    """Since ChurchTools 3.140.0."""
     feature_resource_quantity: _t.Optional[bool] = Field(default=None)
+    """Since ChurchTools 3.139.0."""
     feature_resource_settings: _t.Optional[bool] = Field(default=None)
+    """Since ChurchTools 3.139.0."""
     feature_resources_app: _t.Optional[_t.Union[_t.Literal['0', '1'], str]] = Field(default=None)
     """
     This is a string that can only be true or false.
@@ -4652,6 +4788,7 @@ class Config(CTModel):
     person_duplicate_name_matching_enabled: _t.Optional[bool] = Field(default=None)
     """
     Includes name-based duplicate suggestions alongside matching person fields. Only effective when `feature_person_duplicate_identifiers` is enabled. Marked duplicate relationships are unaffected.
+    Since ChurchTools 3.140.0.
     """
     post_active: _t.Optional[bool] = Field(default=None)
     post_edit_time_limited: _t.Optional[bool] = Field(default=None)
@@ -4660,7 +4797,10 @@ class Config(CTModel):
     """Allowed values: `all`, `featured_groups`, `my_groups`."""
     post_email_summary_default_weekdays: _t.Optional[str] = Field(default=None)
     post_email_summary_without_account: _t.Optional[bool] = Field(default=None)
-    """Installation default for post summaries sent to people without a ChurchTools account."""
+    """
+    Installation default for post summaries sent to people without a ChurchTools account.
+    Since ChurchTools 3.140.0.
+    """
     post_featured_groups: _t.Optional[str] = Field(default=None)
     post_inmenu: _t.Optional[bool] = Field(default=None)
     post_name: _t.Optional[str] = Field(default=None)
@@ -4677,7 +4817,10 @@ class Config(CTModel):
     privacy_policy_fields_mandatory_api: _t.Optional[bool] = Field(default=None)
     privacy_policy_internal: _t.Optional[bool] = Field(default=None)
     privacy_policy_minimum_age: _t.Optional[int] = Field(default=None)
-    """Minimum age for self-registration and independent privacy consent."""
+    """
+    Minimum age for self-registration and independent privacy consent.
+    Since ChurchTools 3.140.0.
+    """
     privacy_policy_relationships: _t.Optional[str] = Field(default=None)
     profile: _t.Optional[str] = Field(default=None)
     public_channel_registry: _t.Optional[str] = Field(default=None)
@@ -4732,6 +4875,14 @@ class Config(CTModel):
     welcome: _t.Optional[str] = Field(default=None)
     welcome_subtext: _t.Optional[str] = Field(default=None)
     wget_path: _t.Optional[str] = Field(default=None)
+    feature_old_group_module: _t.Optional[bool] = Field(default=None, deprecated=True)
+    """Removed in ChurchTools 3.139.0; only older servers send or read it."""
+    feature_eubp: _t.Optional[bool] = Field(default=None, deprecated=True)
+    """Removed in ChurchTools 3.140.0; only older servers send or read it."""
+    feature_finance_donators_datatable: _t.Optional[bool] = Field(default=None, deprecated=True)
+    """Removed in ChurchTools 3.140.0; only older servers send or read it."""
+    feature_person_probe_filter: _t.Optional[bool] = Field(default=None, deprecated=True)
+    """Removed in ChurchTools 3.140.0; only older servers send or read it."""
 
 class ContactLabel(CTModel):
     """
@@ -4991,9 +5142,10 @@ class DbField(CTModel):
     """
     is_active: bool = Field(validation_alias='isActive', serialization_alias='isActive')
     """Whether the field is enabled for normal use."""
-    is_available_in_duplicate_merge: bool = Field(validation_alias='isAvailableInDuplicateMerge', serialization_alias='isAvailableInDuplicateMerge')
+    is_available_in_duplicate_merge: _t.Optional[bool] = Field(default=None, validation_alias='isAvailableInDuplicateMerge', serialization_alias='isAvailableInDuplicateMerge')
     """
     Uses a person text, textarea or number field for automatic duplicate detection. Equal nonempty values in any configured field match regardless of names or differences in other fields. Missing or differing values do not prevent matches based on similar names.
+    Since ChurchTools 3.140.0.
     """
     is_available_in_routines: bool = Field(validation_alias='isAvailableInRoutines', serialization_alias='isAvailableInRoutines')
     """Whether routines may use this field."""
@@ -5080,6 +5232,7 @@ class DbFieldCreate(CTModel):
     is_available_in_duplicate_merge: _t.Optional[bool] = Field(default=None, validation_alias='isAvailableInDuplicateMerge', serialization_alias='isAvailableInDuplicateMerge')
     """
     Enables automatic duplicate detection using this field. May only be enabled for person fields of type text, textarea or number. Defaults to false on creation; updates preserve the existing setting when omitted.
+    Since ChurchTools 3.140.0.
     """
     is_available_in_routines: _t.Optional[bool] = Field(default=None, validation_alias='isAvailableInRoutines', serialization_alias='isAvailableInRoutines')
     """Whether routines may use this field."""
@@ -5123,10 +5276,12 @@ class DbFieldOption(CTModel):
     is_deletable: _t.Optional[bool] = Field(default=None, validation_alias='isDeletable', serialization_alias='isDeletable')
     """
     Whether a privacy agreement option can be deleted if it has no blocking references. Omitted for options without this flag.
+    Since ChurchTools 3.140.0.
     """
     is_name_editable: _t.Optional[bool] = Field(default=None, validation_alias='isNameEditable', serialization_alias='isNameEditable')
     """
     `false` for built-in consent recorder options whose names cannot be changed. Omitted for other options.
+    Since ChurchTools 3.140.0.
     """
     name: _t.Optional[str] = Field(default=None)
     sort_key: _t.Optional[int] = Field(default=None, validation_alias='sortKey', serialization_alias='sortKey')
@@ -5199,6 +5354,7 @@ class DbFieldUpdate(CTModel):
     is_available_in_duplicate_merge: _t.Optional[bool] = Field(default=None, validation_alias='isAvailableInDuplicateMerge', serialization_alias='isAvailableInDuplicateMerge')
     """
     Enables automatic duplicate detection using this field. May only be enabled for person fields of type text, textarea or number. Defaults to false on creation; updates preserve the existing setting when omitted.
+    Since ChurchTools 3.140.0.
     """
     is_available_in_routines: _t.Optional[bool] = Field(default=None, validation_alias='isAvailableInRoutines', serialization_alias='isAvailableInRoutines')
     """Whether routines may use this field."""
@@ -5945,11 +6101,15 @@ class DonationReceipt(CTModel):
     """Download URL of the cover letter PDF, possibly a temporary watermarked copy."""
     donator_id: int = Field(validation_alias='donatorId', serialization_alias='donatorId')
     donator_spouse_id: _t.Optional[int] = Field(default=None, validation_alias='donatorSpouseId', serialization_alias='donatorSpouseId')
-    email_approved: bool = Field(validation_alias='emailApproved', serialization_alias='emailApproved')
-    """Signature approval for email captured at creation, independent of later template changes."""
+    email_approved: _t.Optional[bool] = Field(default=None, validation_alias='emailApproved', serialization_alias='emailApproved')
+    """
+    Signature approval for email captured at creation, independent of later template changes.
+    Since ChurchTools 3.140.0.
+    """
     sent_date: OptionalDateTime = Field(default=None, validation_alias='sentDate', serialization_alias='sentDate')
     """
     Last email dispatch of this document; emailed documents are excluded from batch downloads.
+    Since ChurchTools 3.140.0.
     """
     type_: _t.Union[_t.Literal['DRAFT', 'DUPLICATE', 'ORIGINAL'], str] = Field(validation_alias='type', serialization_alias='type')
     """
@@ -5970,7 +6130,9 @@ class DonationReceiptCreate(CTModel):
     accounting_period_id: int
     """Accounting period for the requested donor or pair."""
     donation_receipt_attachment_template_id: _t.Optional[str] = Field(default=None)
+    """Since ChurchTools 3.140.0."""
     donation_receipt_letter_template_id: _t.Optional[str] = Field(default=None)
+    """Since ChurchTools 3.140.0."""
     type_: _t.Optional[_t.Union[_t.Literal['DRAFT', 'DUPLICATE', 'ORIGINAL'], str]] = Field(default=None, validation_alias='type', serialization_alias='type')
     """
     DRAFT creates temporary PDFs, ORIGINAL creates persistent files, and DUPLICATE marks a copy. On reads this parameter chooses watermarking, not which stored record is selected.
@@ -6021,6 +6183,7 @@ class DonationReceiptsCreate(CTModel):
     donator_couple_ids: _t.Optional[_t.List[str]] = Field(default=None)
     """
     Limit creation to these donor households in the period. An empty selection never queues the entire period.
+    Since ChurchTools 3.140.0.
     """
 
 class Donator(CTModel):
@@ -6032,25 +6195,46 @@ class Donator(CTModel):
     count: int
     """Total number of donations in the specified accounting period."""
     donation_receipt_access_locked: _t.Optional[bool] = Field(default=None, validation_alias='donationReceiptAccessLocked', serialization_alias='donationReceiptAccessLocked')
-    """Recipient access locked after three incorrect postcode attempts."""
+    """
+    Recipient access locked after three incorrect postcode attempts.
+    Since ChurchTools 3.140.0.
+    """
     donation_receipt_created_date: OptionalDateTime = Field(default=None, validation_alias='donationReceiptCreatedDate', serialization_alias='donationReceiptCreatedDate')
     """Creation timestamp of the selected stored receipt, or null if no receipt exists."""
-    donation_receipt_email_approved: bool = Field(validation_alias='donationReceiptEmailApproved', serialization_alias='donationReceiptEmailApproved')
-    """Signature approval captured when the stored receipt was generated."""
+    donation_receipt_email_approved: _t.Optional[bool] = Field(default=None, validation_alias='donationReceiptEmailApproved', serialization_alias='donationReceiptEmailApproved')
+    """
+    Signature approval captured when the stored receipt was generated.
+    Since ChurchTools 3.140.0.
+    """
     donation_receipt_paper_delivery_date: OptionalDateTime = Field(default=None, validation_alias='donationReceiptPaperDeliveryDate', serialization_alias='donationReceiptPaperDeliveryDate')
-    """A timestamp in Zulu time format, e.g. '2022-10-19T12:00:00Z'"""
+    """
+    A timestamp in Zulu time format, e.g. '2022-10-19T12:00:00Z'
+    Since ChurchTools 3.140.0.
+    """
     donation_receipt_recipient_email: _t.Optional[str] = Field(default=None, validation_alias='donationReceiptRecipientEmail', serialization_alias='donationReceiptRecipientEmail')
-    """Address used for the latest email dispatch."""
+    """
+    Address used for the latest email dispatch.
+    Since ChurchTools 3.140.0.
+    """
     donation_receipt_retrieved_date: OptionalDateTime = Field(default=None, validation_alias='donationReceiptRetrievedDate', serialization_alias='donationReceiptRetrievedDate')
-    """A timestamp in Zulu time format, e.g. '2022-10-19T12:00:00Z'"""
+    """
+    A timestamp in Zulu time format, e.g. '2022-10-19T12:00:00Z'
+    Since ChurchTools 3.140.0.
+    """
     donation_receipt_sent_date: OptionalDateTime = Field(default=None, validation_alias='donationReceiptSentDate', serialization_alias='donationReceiptSentDate')
-    """A timestamp in Zulu time format, e.g. '2022-10-19T12:00:00Z'"""
+    """
+    A timestamp in Zulu time format, e.g. '2022-10-19T12:00:00Z'
+    Since ChurchTools 3.140.0.
+    """
     has_all_donator_data: bool = Field(validation_alias='hasAllDonatorData', serialization_alias='hasAllDonatorData')
     """Indicator if all necessary data for a donation receipt is available."""
     has_donation_receipt: bool = Field(validation_alias='hasDonationReceipt', serialization_alias='hasDonationReceipt')
     """Indicator if a donation receipt is available."""
     has_donation_receipt_email: _t.Optional[bool] = Field(default=None, validation_alias='hasDonationReceiptEmail', serialization_alias='hasDonationReceiptEmail')
-    """At least one donor in this household currently has a valid email address."""
+    """
+    At least one donor in this household currently has a valid email address.
+    Since ChurchTools 3.140.0.
+    """
     has_donator_data: DonatorHasDonatorData = Field(validation_alias='hasDonatorData', serialization_alias='hasDonatorData')
     """
     Presence of first name, last name, street, postcode and city for the single donor or, for a pair, the person with the smaller ID. These are presence flags, not validated addresses.
@@ -6509,10 +6693,14 @@ class EmailPreview(CTModel):
     Flat rendering result; no data wrapper. The subject property is present only when the request included subject.
     """
     dispatch_notice_recipient_count: _t.Optional[int] = Field(default=None, validation_alias='dispatchNoticeRecipientCount', serialization_alias='dispatchNoticeRecipientCount')
-    """Intended recipient count resolved for an event email preview."""
+    """
+    Intended recipient count resolved for an event email preview.
+    Since ChurchTools 3.140.0.
+    """
     dispatch_notice_recipient_token: _t.Optional[str] = Field(default=None, validation_alias='dispatchNoticeRecipientToken', serialization_alias='dispatchNoticeRecipientToken')
     """
     Opaque confirmation token for the deliverable intended recipients of an event email preview.
+    Since ChurchTools 3.140.0.
     """
     html: str
     """Rendered email preview HTML"""
@@ -6538,10 +6726,12 @@ class EmailPreviewCreate(CTModel):
     dispatch_notice_recipient_count: _t.Optional[int] = Field(default=None, validation_alias='dispatchNoticeRecipientCount', serialization_alias='dispatchNoticeRecipientCount')
     """
     Render a dispatch notice for at least two intended recipients when the installation's marketing footer is disabled. Exclude sender-only copies from the count.
+    Since ChurchTools 3.140.0.
     """
     event_dispatch_notice: _t.Optional[EmailPreviewCreateEventDispatchNotice] = Field(default=None, validation_alias='eventDispatchNotice', serialization_alias='eventDispatchNotice')
     """
     Resolve event email recipients using the same visibility and email checks as an event send with a confirmed recipient count. Takes precedence over dispatchNoticeRecipientCount.
+    Since ChurchTools 3.140.0.
     """
     person_id: int = Field(validation_alias='personId', serialization_alias='personId')
     """ID of the person used to render person placeholders"""
@@ -7043,17 +7233,23 @@ class EventMailCreate(CTModel):
     confirmed_dispatch_recipient_count: _t.Optional[int] = Field(default=None, validation_alias='confirmedDispatchRecipientCount', serialization_alias='confirmedDispatchRecipientCount')
     """
     Intended recipient count confirmed by the sender, excluding a sender-only copy. If the count no longer matches the deliverable recipients, nothing is queued.
+    Since ChurchTools 3.140.0.
     """
     confirmed_dispatch_recipient_ids: _t.Optional[_t.List[int]] = Field(default=None, validation_alias='confirmedDispatchRecipientIds', serialization_alias='confirmedDispatchRecipientIds')
     """
     IDs of the deliverable recipients shown to the sender, excluding a sender-only copy. If the set changes, nothing is queued.
+    Since ChurchTools 3.140.0.
     """
     confirmed_dispatch_recipient_token: _t.Optional[str] = Field(default=None, validation_alias='confirmedDispatchRecipientToken', serialization_alias='confirmedDispatchRecipientToken')
     """
     Confirmation token returned by the event email preview. If the deliverable intended recipients change, nothing is queued, even when their count stays the same.
+    Since ChurchTools 3.140.0.
     """
     dispatch_notice: _t.Optional[bool] = Field(default=None, validation_alias='dispatchNotice', serialization_alias='dispatchNotice', deprecated=True)
-    """Ignored. Event emails do not include a dispatch notice."""
+    """
+    Ignored. Event emails do not include a dispatch notice.
+    Since ChurchTools 3.140.0.
+    """
     event_ids: _t.List[int] = Field(validation_alias='eventIds', serialization_alias='eventIds')
     """
     Events used to resolve participating recipients and message links. Every supplied event must be visible to the sender. Events are not required to share an agenda.
@@ -8477,7 +8673,10 @@ class GetConfigResponse(CTModel):
     evangelische_termine_url: _t.Optional[str] = Field(default=None)
     evangelische_termine_vid: _t.Optional[str] = Field(default=None)
     feature_advent_search: _t.Optional[bool] = Field(default=None)
-    """Enables the Advent sheep search for the German interface."""
+    """
+    Enables the Advent sheep search for the German interface.
+    Since ChurchTools 3.139.0.
+    """
     feature_appointment_search: _t.Optional[bool] = Field(default=None)
     feature_automation: _t.Optional[_t.Union[_t.Literal['0', '1'], str]] = Field(default=None)
     """
@@ -8507,7 +8706,10 @@ class GetConfigResponse(CTModel):
     Allowed values: `0`, `1`.
     """
     feature_guest_post_summary: _t.Optional[bool] = Field(default=None)
-    """Enables post summary emails and related settings for group members without an account."""
+    """
+    Enables post summary emails and related settings for group members without an account.
+    Since ChurchTools 3.140.0.
+    """
     feature_markdown_group: _t.Optional[bool] = Field(default=None, deprecated=True)
     """Deprecated compatibility flag that is always true."""
     feature_mobile_groups: _t.Optional[_t.Union[_t.Literal['0', '1'], str]] = Field(default=None)
@@ -8520,12 +8722,14 @@ class GetConfigResponse(CTModel):
     feature_newsfeed_seen: _t.Optional[bool] = Field(default=None)
     """
     Enables unseen-post badges and excludes seen posts from summary emails. Seen tracking is always active.
+    Since ChurchTools 3.139.0.
     """
     feature_org_chart_groups: _t.Optional[str] = Field(default=None)
     feature_permission_new: _t.Optional[bool] = Field(default=None)
     feature_person_duplicate_identifiers: _t.Optional[bool] = Field(default=None)
     """
     Enables configurable person fields for additional duplicate suggestions and matching identifiers in comparison cards. Name-based detection and mobile layout improvements remain available independently.
+    Since ChurchTools 3.140.0.
     """
     feature_posts: _t.Optional[_t.Union[_t.Literal['0', '1'], str]] = Field(default=None)
     """
@@ -8533,10 +8737,15 @@ class GetConfigResponse(CTModel):
     Allowed values: `0`, `1`.
     """
     feature_probe_automations: _t.Optional[bool] = Field(default=None)
+    """Since ChurchTools 3.140.0."""
     feature_probe_filters: _t.Optional[bool] = Field(default=None)
+    """Since ChurchTools 3.140.0."""
     feature_probe_routines: _t.Optional[bool] = Field(default=None)
+    """Since ChurchTools 3.140.0."""
     feature_resource_quantity: _t.Optional[bool] = Field(default=None)
+    """Since ChurchTools 3.139.0."""
     feature_resource_settings: _t.Optional[bool] = Field(default=None)
+    """Since ChurchTools 3.139.0."""
     feature_resources_app: _t.Optional[_t.Union[_t.Literal['0', '1'], str]] = Field(default=None)
     """
     This is a string that can only be true or false.
@@ -8684,6 +8893,7 @@ class GetConfigResponse(CTModel):
     person_duplicate_name_matching_enabled: _t.Optional[bool] = Field(default=None)
     """
     Includes name-based duplicate suggestions alongside matching person fields. Only effective when `feature_person_duplicate_identifiers` is enabled. Marked duplicate relationships are unaffected.
+    Since ChurchTools 3.140.0.
     """
     post_active: _t.Optional[bool] = Field(default=None)
     post_edit_time_limited: _t.Optional[bool] = Field(default=None)
@@ -8692,7 +8902,10 @@ class GetConfigResponse(CTModel):
     """Allowed values: `all`, `featured_groups`, `my_groups`."""
     post_email_summary_default_weekdays: _t.Optional[str] = Field(default=None)
     post_email_summary_without_account: _t.Optional[bool] = Field(default=None)
-    """Installation default for post summaries sent to people without a ChurchTools account."""
+    """
+    Installation default for post summaries sent to people without a ChurchTools account.
+    Since ChurchTools 3.140.0.
+    """
     post_featured_groups: _t.Optional[str] = Field(default=None)
     post_inmenu: _t.Optional[bool] = Field(default=None)
     post_name: _t.Optional[str] = Field(default=None)
@@ -8709,7 +8922,10 @@ class GetConfigResponse(CTModel):
     privacy_policy_fields_mandatory_api: _t.Optional[bool] = Field(default=None)
     privacy_policy_internal: _t.Optional[bool] = Field(default=None)
     privacy_policy_minimum_age: _t.Optional[int] = Field(default=None)
-    """Minimum age for self-registration and independent privacy consent."""
+    """
+    Minimum age for self-registration and independent privacy consent.
+    Since ChurchTools 3.140.0.
+    """
     privacy_policy_relationships: _t.Optional[str] = Field(default=None)
     profile: _t.Optional[str] = Field(default=None)
     public_channel_registry: _t.Optional[str] = Field(default=None)
@@ -8763,6 +8979,14 @@ class GetConfigResponse(CTModel):
     welcome: _t.Optional[str] = Field(default=None)
     welcome_subtext: _t.Optional[str] = Field(default=None)
     wget_path: _t.Optional[str] = Field(default=None)
+    feature_old_group_module: _t.Optional[bool] = Field(default=None, deprecated=True)
+    """Removed in ChurchTools 3.139.0; only older servers send or read it."""
+    feature_eubp: _t.Optional[bool] = Field(default=None, deprecated=True)
+    """Removed in ChurchTools 3.140.0; only older servers send or read it."""
+    feature_finance_donators_datatable: _t.Optional[bool] = Field(default=None, deprecated=True)
+    """Removed in ChurchTools 3.140.0; only older servers send or read it."""
+    feature_person_probe_filter: _t.Optional[bool] = Field(default=None, deprecated=True)
+    """Removed in ChurchTools 3.140.0; only older servers send or read it."""
 
 class GetConfigResponseLicenseSettings(CTModel):
     """"""
@@ -9067,9 +9291,9 @@ class GetSecuritylevelsIdResponse(CTModel):
     """"""
     id: int
     name: str
-    sort_key: int = Field(validation_alias='sortKey', serialization_alias='sortKey')
+    sort_key: _t.Optional[int] = Field(default=None, validation_alias='sortKey', serialization_alias='sortKey')
     sortkey: _t.Optional[int] = Field(default=None, deprecated=True)
-    data: SecurityLevel
+    data: _t.Optional[SecurityLevel] = Field(default=None)
 
 class GetSyncExternalsystemsIdFieldmappingsDomaintypeNosuggestionsDataVariant1(CTModel):
     """"""
@@ -10153,9 +10377,10 @@ class GroupMemberFieldPersonDbField(CTModel):
     """
     is_active: bool = Field(validation_alias='isActive', serialization_alias='isActive')
     """Whether the field is enabled for normal use."""
-    is_available_in_duplicate_merge: bool = Field(validation_alias='isAvailableInDuplicateMerge', serialization_alias='isAvailableInDuplicateMerge')
+    is_available_in_duplicate_merge: _t.Optional[bool] = Field(default=None, validation_alias='isAvailableInDuplicateMerge', serialization_alias='isAvailableInDuplicateMerge')
     """
     Uses a person text, textarea or number field for automatic duplicate detection. Equal nonempty values in any configured field match regardless of names or differences in other fields. Missing or differing values do not prevent matches based on similar names.
+    Since ChurchTools 3.140.0.
     """
     is_available_in_routines: bool = Field(validation_alias='isAvailableInRoutines', serialization_alias='isAvailableInRoutines')
     """Whether routines may use this field."""
@@ -10672,6 +10897,7 @@ class GroupSettings(CTModel):
     default_post_summary_without_account: _t.Optional[bool] = Field(default=None, validation_alias='defaultPostSummaryWithoutAccount', serialization_alias='defaultPostSummaryWithoutAccount')
     """
     Whether to send this group's post summaries to people without a ChurchTools account. `null` inherits the installation default.
+    Since ChurchTools 3.140.0.
     """
     default_post_visibility: _t.Union[_t.Literal['group_intern', 'group_visible'], str] = Field(validation_alias='defaultPostVisibility', serialization_alias='defaultPostVisibility')
     """Allowed values: `group_intern`, `group_visible`."""
@@ -11148,8 +11374,11 @@ class HtmlTemplate(CTModel):
     """
     name: str
     """Display name of the HTML template."""
-    content_version: int = Field(validation_alias='contentVersion', serialization_alias='contentVersion')
-    """Version of the cover letter content used for signature confirmation."""
+    content_version: _t.Optional[int] = Field(default=None, validation_alias='contentVersion', serialization_alias='contentVersion')
+    """
+    Version of the cover letter content used for signature confirmation.
+    Since ChurchTools 3.140.0.
+    """
     html_file_id: _t.Optional[int] = Field(default=None, validation_alias='htmlFileId', serialization_alias='htmlFileId')
     """ID of the stored HTML content file, or `null` if no HTML content is stored."""
     id: int
@@ -11164,6 +11393,7 @@ class HtmlTemplate(CTModel):
     signature_type: _t.Optional[_t.Union[_t.Literal['inserted', 'manual'], str]] = Field(default=None, validation_alias='signatureType', serialization_alias='signatureType')
     """
     Confirmed signature type for this cover letter version; null means unconfirmed or not a cover letter.
+    Since ChurchTools 3.140.0.
     Allowed values: `inserted`, `manual`.
     """
 
@@ -11224,6 +11454,7 @@ class HtmlTemplateUpdate(CTModel):
     content_version: _t.Optional[int] = Field(default=None, validation_alias='contentVersion', serialization_alias='contentVersion')
     """
     Expected current version when confirming signatureType. A stale version returns 409. Content changes reset the signature decision; metadata changes do not.
+    Since ChurchTools 3.140.0.
     """
     html: _t.Optional[str] = Field(default=None)
     """
@@ -11248,19 +11479,32 @@ class HtmlTemplateUpdate(CTModel):
     signature_type: _t.Optional[_t.Union[_t.Literal['inserted', 'manual'], str]] = Field(default=None, validation_alias='signatureType', serialization_alias='signatureType')
     """
     Confirms the signature of a donation-receipt-letter template. Requires contentVersion and cannot accompany content changes.
+    Since ChurchTools 3.140.0.
     Allowed values: `inserted`, `manual`.
     """
 
 class Image(CTModel):
     """Public image attribution, AI disclosure and alternative text."""
-    ai_generated: bool = Field(validation_alias='aiGenerated', serialization_alias='aiGenerated')
-    """Whether the image was generated with AI."""
+    ai_generated: _t.Optional[bool] = Field(default=None, validation_alias='aiGenerated', serialization_alias='aiGenerated')
+    """
+    Whether the image was generated with AI.
+    Since ChurchTools 3.139.0.
+    """
     annotation: _t.Optional[str] = Field(default=None)
-    """Image credit or attribution."""
+    """
+    Image credit or attribution.
+    Since ChurchTools 3.139.0.
+    """
     annotation_link: _t.Optional[str] = Field(default=None, validation_alias='annotationLink', serialization_alias='annotationLink')
-    """Attribution link."""
+    """
+    Attribution link.
+    Since ChurchTools 3.139.0.
+    """
     description: _t.Optional[str] = Field(default=None)
-    """Alternative text describing the image for screen readers."""
+    """
+    Alternative text describing the image for screen readers.
+    Since ChurchTools 3.139.0.
+    """
     additional_infos: _t.List[str] = Field(validation_alias='additionalInfos', serialization_alias='additionalInfos')
     domain_id: str = Field(validation_alias='domainId', serialization_alias='domainId')
     domain_type: str = Field(validation_alias='domainType', serialization_alias='domainType')
@@ -13158,6 +13402,7 @@ class PatchGroupsIdBody(CTModel):
     default_post_summary_without_account: _t.Optional[bool] = Field(default=None, validation_alias='defaultPostSummaryWithoutAccount', serialization_alias='defaultPostSummaryWithoutAccount')
     """
     Whether to send this group's post summaries to people without a ChurchTools account. `null` inherits the installation default.
+    Since ChurchTools 3.140.0.
     """
     group_type_id: _t.Optional[int] = Field(default=None, validation_alias='groupTypeId', serialization_alias='groupTypeId')
     start_date: OptionalDateTime = Field(default=None, validation_alias='startDate', serialization_alias='startDate')
@@ -13204,7 +13449,9 @@ class PatchPersonsIdBody(CTModel):
     job: _t.Optional[str] = Field(default=None)
     last_name: _t.Optional[str] = Field(default=None, validation_alias='lastName', serialization_alias='lastName')
     latitude: _t.Optional[_t.Union[float, str]] = Field(default=None)
+    """Since ChurchTools 3.139.0."""
     longitude: _t.Optional[_t.Union[float, str]] = Field(default=None)
+    """Since ChurchTools 3.139.0."""
     mobile: _t.Optional[str] = Field(default=None)
     nationality_id: _t.Optional[int] = Field(default=None, validation_alias='nationalityId', serialization_alias='nationalityId')
     nickname: _t.Optional[str] = Field(default=None)
@@ -13246,12 +13493,20 @@ class PatchPersonsPersonidMergeDuplicateidData(CTModel):
 class PatchSecuritylevelsIdBody(CTModel):
     """"""
     expected_name: _t.Optional[str] = Field(default=None, validation_alias='expectedName', serialization_alias='expectedName')
-    """Original name from the loaded level; a mismatch rejects the request with 409."""
+    """
+    Original name from the loaded level; a mismatch rejects the request with 409.
+    Since ChurchTools 3.138.3.
+    """
     forcereorder: _t.Optional[bool] = Field(default=None, deprecated=True)
     """Ignored; changes to the hierarchy are always rejected."""
     name: _t.Optional[str] = Field(default=None)
     newid: _t.Optional[int] = Field(default=None)
     """A free ID between 1 and 99997 that preserves the hierarchy."""
+
+class PatchSecuritylevelsIdResponse(CTModel):
+    """Removed in ChurchTools 3.139.0."""
+    id: int
+    name: str
 
 class Permission(CTModel):
     """
@@ -13364,6 +13619,7 @@ class PermissionAssignmentTarget(CTModel):
     statistics: _t.Optional[PermissionAssignmentTargetStatistics] = Field(default=None)
     """
     Distinct active global permission IDs. Direct counts stored grants; authorized counts effective grants. Direct and indirect can overlap. Cleanup counts permissions with at least one safely removable redundant direct selection. Propagated assignments are not cleanup candidates.
+    Since ChurchTools 3.139.0.
     """
 
 class PermissionAssignmentTargetReference(CTModel):
@@ -13410,9 +13666,10 @@ class PermissionDefinition(CTModel):
     """
     Currently the same translated text as name; no separate explanatory description is supplied.
     """
-    is_publicly_assignable: bool = Field(validation_alias='isPubliclyAssignable', serialization_alias='isPubliclyAssignable')
+    is_publicly_assignable: _t.Optional[bool] = Field(default=None, validation_alias='isPubliclyAssignable', serialization_alias='isPubliclyAssignable')
     """
     Whether this permission can be assigned to everyone (person -1), including signed-in and anonymous users. Assignments of other permissions to this target are rejected with 403; existing assignments can still be removed.
+    Since ChurchTools 3.139.0.
     """
     key: str
     """Permission key within its module"""
@@ -13466,12 +13723,17 @@ class PermissionDelete(CTModel):
 
 class PermissionModification(CTModel):
     """"""
-    created_date: _dt.datetime = Field(validation_alias='createdDate', serialization_alias='createdDate')
+    created_date: OptionalDateTime = Field(default=None, validation_alias='createdDate', serialization_alias='createdDate')
+    """
+    A timestamp in Zulu time format, e.g. '2022-10-19T12:00:00Z'
+    Since ChurchTools 3.139.0.
+    """
+    created_person: _t.Optional[MetaDataPersonId] = Field(default=None, validation_alias='createdPerson', serialization_alias='createdPerson')
+    """Since ChurchTools 3.139.0."""
+    modified_date: OptionalDateTime = Field(default=None, validation_alias='modifiedDate', serialization_alias='modifiedDate')
     """A timestamp in Zulu time format, e.g. '2022-10-19T12:00:00Z'"""
-    created_person: MetaDataPersonId = Field(validation_alias='createdPerson', serialization_alias='createdPerson')
-    modified_date: _dt.datetime = Field(validation_alias='modifiedDate', serialization_alias='modifiedDate')
-    """A timestamp in Zulu time format, e.g. '2022-10-19T12:00:00Z'"""
-    modified_person: MetaDataPersonId = Field(validation_alias='modifiedPerson', serialization_alias='modifiedPerson')
+    modified_person: _t.Optional[MetaDataPersonId] = Field(default=None, validation_alias='modifiedPerson', serialization_alias='modifiedPerson')
+    """Since ChurchTools 3.139.0."""
     modified_pid: _t.Optional[int] = Field(default=None, validation_alias='modifiedPid', serialization_alias='modifiedPid', deprecated=True)
     """Use `modifiedPerson.id` instead."""
 
@@ -13518,6 +13780,7 @@ class PermissionPersonWithOriginsOriginsItemVariant1(CTModel):
     contributes_unrestricted: _t.Optional[bool] = Field(default=None, validation_alias='contributesUnrestricted', serialization_alias='contributesUnrestricted')
     """
     This source contributes unrestricted indirect coverage after revocations. Unlike unrestricted, this describes its remaining contribution, not the original assignment.
+    Since ChurchTools 3.139.0.
     """
     revoked_by_group_role_id: _t.Optional[int] = Field(default=None, validation_alias='revokedByGroupRoleId', serialization_alias='revokedByGroupRoleId')
     """
@@ -13526,6 +13789,7 @@ class PermissionPersonWithOriginsOriginsItemVariant1(CTModel):
     unrestricted: _t.Optional[bool] = Field(default=None)
     """
     This source has an explicit unrestricted (-1) assignment. This is provenance, not an assertion that its remaining contribution is unrestricted after revocations; use value and indirectValue.
+    Since ChurchTools 3.139.0.
     """
     value: _t.Union[bool, int, _t.List[int]]
     """
@@ -13539,6 +13803,7 @@ class PermissionPersonWithOriginsOriginsItemVariant2(CTModel):
     contributes_unrestricted: _t.Optional[bool] = Field(default=None, validation_alias='contributesUnrestricted', serialization_alias='contributesUnrestricted')
     """
     This source contributes unrestricted indirect coverage after revocations. Unlike unrestricted, this describes its remaining contribution, not the original assignment.
+    Since ChurchTools 3.139.0.
     """
     revoked_by_group_role_id: _t.Optional[int] = Field(default=None, validation_alias='revokedByGroupRoleId', serialization_alias='revokedByGroupRoleId')
     """
@@ -13547,6 +13812,7 @@ class PermissionPersonWithOriginsOriginsItemVariant2(CTModel):
     unrestricted: _t.Optional[bool] = Field(default=None)
     """
     This source has an explicit unrestricted (-1) assignment. This is provenance, not an assertion that its remaining contribution is unrestricted after revocations; use value and indirectValue.
+    Since ChurchTools 3.139.0.
     """
     value: _t.Union[bool, int, _t.List[int]]
     """
@@ -13560,6 +13826,7 @@ class PermissionPersonWithOriginsOriginsItemVariant3(CTModel):
     contributes_unrestricted: _t.Optional[bool] = Field(default=None, validation_alias='contributesUnrestricted', serialization_alias='contributesUnrestricted')
     """
     This source contributes unrestricted indirect coverage after revocations. Unlike unrestricted, this describes its remaining contribution, not the original assignment.
+    Since ChurchTools 3.139.0.
     """
     revoked_by_group_role_id: _t.Optional[int] = Field(default=None, validation_alias='revokedByGroupRoleId', serialization_alias='revokedByGroupRoleId')
     """
@@ -13568,6 +13835,7 @@ class PermissionPersonWithOriginsOriginsItemVariant3(CTModel):
     unrestricted: _t.Optional[bool] = Field(default=None)
     """
     This source has an explicit unrestricted (-1) assignment. This is provenance, not an assertion that its remaining contribution is unrestricted after revocations; use value and indirectValue.
+    Since ChurchTools 3.139.0.
     """
     value: _t.Union[bool, int, _t.List[int]]
     """
@@ -13581,6 +13849,7 @@ class PermissionPersonWithOriginsOriginsItemVariant4(CTModel):
     contributes_unrestricted: _t.Optional[bool] = Field(default=None, validation_alias='contributesUnrestricted', serialization_alias='contributesUnrestricted')
     """
     This source contributes unrestricted indirect coverage after revocations. Unlike unrestricted, this describes its remaining contribution, not the original assignment.
+    Since ChurchTools 3.139.0.
     """
     revoked_by_group_role_id: _t.Optional[int] = Field(default=None, validation_alias='revokedByGroupRoleId', serialization_alias='revokedByGroupRoleId')
     """
@@ -13589,6 +13858,7 @@ class PermissionPersonWithOriginsOriginsItemVariant4(CTModel):
     unrestricted: _t.Optional[bool] = Field(default=None)
     """
     This source has an explicit unrestricted (-1) assignment. This is provenance, not an assertion that its remaining contribution is unrestricted after revocations; use value and indirectValue.
+    Since ChurchTools 3.139.0.
     """
     value: _t.Union[bool, int, _t.List[int]]
     """
@@ -13604,6 +13874,7 @@ class PermissionPersonWithOriginsOriginsItemVariant5(CTModel):
     contributes_unrestricted: _t.Optional[bool] = Field(default=None, validation_alias='contributesUnrestricted', serialization_alias='contributesUnrestricted')
     """
     This source contributes unrestricted indirect coverage after revocations. Unlike unrestricted, this describes its remaining contribution, not the original assignment.
+    Since ChurchTools 3.139.0.
     """
     revoked_by_group_role_id: _t.Optional[int] = Field(default=None, validation_alias='revokedByGroupRoleId', serialization_alias='revokedByGroupRoleId')
     """
@@ -13612,6 +13883,7 @@ class PermissionPersonWithOriginsOriginsItemVariant5(CTModel):
     unrestricted: _t.Optional[bool] = Field(default=None)
     """
     This source has an explicit unrestricted (-1) assignment. This is provenance, not an assertion that its remaining contribution is unrestricted after revocations; use value and indirectValue.
+    Since ChurchTools 3.139.0.
     """
     value: _t.Union[bool, int, _t.List[int]]
     """
@@ -13627,6 +13899,7 @@ class PermissionPersonWithOriginsOriginsItemVariant6(CTModel):
     contributes_unrestricted: _t.Optional[bool] = Field(default=None, validation_alias='contributesUnrestricted', serialization_alias='contributesUnrestricted')
     """
     This source contributes unrestricted indirect coverage after revocations. Unlike unrestricted, this describes its remaining contribution, not the original assignment.
+    Since ChurchTools 3.139.0.
     """
     revoked_by_group_role_id: _t.Optional[int] = Field(default=None, validation_alias='revokedByGroupRoleId', serialization_alias='revokedByGroupRoleId')
     """
@@ -13635,6 +13908,7 @@ class PermissionPersonWithOriginsOriginsItemVariant6(CTModel):
     unrestricted: _t.Optional[bool] = Field(default=None)
     """
     This source has an explicit unrestricted (-1) assignment. This is provenance, not an assertion that its remaining contribution is unrestricted after revocations; use value and indirectValue.
+    Since ChurchTools 3.139.0.
     """
     value: _t.Union[bool, int, _t.List[int]]
     """
@@ -13658,6 +13932,7 @@ class PermissionPersonWithOriginsOriginsItemVariant7(CTModel):
     contributes_unrestricted: _t.Optional[bool] = Field(default=None, validation_alias='contributesUnrestricted', serialization_alias='contributesUnrestricted')
     """
     This source contributes unrestricted indirect coverage after revocations. Unlike unrestricted, this describes its remaining contribution, not the original assignment.
+    Since ChurchTools 3.139.0.
     """
     revoked_by_group_role_id: _t.Optional[int] = Field(default=None, validation_alias='revokedByGroupRoleId', serialization_alias='revokedByGroupRoleId')
     """
@@ -13666,6 +13941,7 @@ class PermissionPersonWithOriginsOriginsItemVariant7(CTModel):
     unrestricted: _t.Optional[bool] = Field(default=None)
     """
     This source has an explicit unrestricted (-1) assignment. This is provenance, not an assertion that its remaining contribution is unrestricted after revocations; use value and indirectValue.
+    Since ChurchTools 3.139.0.
     """
     value: _t.Union[bool, int, _t.List[int]]
     """
@@ -13766,6 +14042,7 @@ class PermissionWithOrigins(CTModel):
     direct_value: _t.Optional[_t.Union[bool, int, _t.List[int]]] = Field(default=None, validation_alias='directValue', serialization_alias='directValue')
     """
     Stored direct configuration, independent of effectiveness. Explicit unrestricted assignments retain -1 rather than expanding to current options. Returned by global person and group-role origins.
+    Since ChurchTools 3.139.0.
     """
     effective_value: _t.Union[bool, int, _t.List[int]] = Field(validation_alias='effectiveValue', serialization_alias='effectiveValue')
     """
@@ -13774,6 +14051,7 @@ class PermissionWithOrigins(CTModel):
     indirect_value: _t.Optional[_t.Union[bool, int, _t.List[int]]] = Field(default=None, validation_alias='indirectValue', serialization_alias='indirectValue')
     """
     Combined non-revoked upstream contributions, excluding this owner. Intact explicit unrestricted assignments retain -1. When a source also has stored revokes or revoked contributions, its value follows the canonical authorization calculator without restoring explicit -1 provenance; cleanup of a direct -1 is conservatively excluded for that source. Maximum-level values use the highest inherited level.
+    Since ChurchTools 3.139.0.
     """
     module: str
     """Module the permission belongs to"""
@@ -13781,6 +14059,7 @@ class PermissionWithOrigins(CTModel):
     redundant_data_ids: _t.Optional[_t.List[_t.Optional[int]]] = Field(default=None, validation_alias='redundantDataIds', serialization_alias='redundantDataIds')
     """
     Safely removable redundant direct selections. Null identifies a boolean assignment. A finite selection never makes an explicit -1 redundant; maximum-level redundancy requires at least the direct level. Propagated assignments are excluded.
+    Since ChurchTools 3.139.0.
     """
 
 class Person(CTModel):
@@ -13973,9 +14252,10 @@ class PersonMergeInfo(CTModel):
     """"""
     groups_diff: PersonMergeGroupsDiff = Field(validation_alias='groupsDiff', serialization_alias='groupsDiff')
     person_diff: _t.List[PersonMergePersonDiff] = Field(validation_alias='personDiff', serialization_alias='personDiff')
-    sync_conflict_source_ids: _t.List[int] = Field(validation_alias='syncConflictSourceIds', serialization_alias='syncConflictSourceIds')
+    sync_conflict_source_ids: _t.Optional[_t.List[int]] = Field(default=None, validation_alias='syncConflictSourceIds', serialization_alias='syncConflictSourceIds')
     """
     External connection IDs for which both persons are linked to different external records. These conflicts prevent merging.
+    Since ChurchTools 3.139.0.
     """
 
 class PersonMergePersonDiff(CTModel):
@@ -14303,7 +14583,9 @@ class PersonUpdateable(CTModel):
     job: _t.Optional[str] = Field(default=None)
     last_name: _t.Optional[str] = Field(default=None, validation_alias='lastName', serialization_alias='lastName')
     latitude: _t.Optional[_t.Union[float, str]] = Field(default=None)
+    """Since ChurchTools 3.139.0."""
     longitude: _t.Optional[_t.Union[float, str]] = Field(default=None)
+    """Since ChurchTools 3.139.0."""
     mobile: _t.Optional[str] = Field(default=None)
     nationality_id: _t.Optional[int] = Field(default=None, validation_alias='nationalityId', serialization_alias='nationalityId')
     nickname: _t.Optional[str] = Field(default=None)
@@ -14461,6 +14743,7 @@ class Post(CTModel):
     has_seen: _t.Optional[bool] = Field(default=None, validation_alias='hasSeen', serialization_alias='hasSeen')
     """
     Whether the current person has seen this local post. Returned with include[]=hasSeen; null for anonymous requests. Edits do not reset this state. Not provided for external posts.
+    Since ChurchTools 3.139.0.
     """
     id: int
     images: _t.List[str]
@@ -14664,14 +14947,26 @@ class PostImageMeta(CTModel):
     """
     Public image metadata included with the post, also for anonymous readers who may view it. External posts use false/null when metadata is unavailable.
     """
-    ai_generated: bool = Field(validation_alias='aiGenerated', serialization_alias='aiGenerated')
-    """Whether the image was generated with AI."""
+    ai_generated: _t.Optional[bool] = Field(default=None, validation_alias='aiGenerated', serialization_alias='aiGenerated')
+    """
+    Whether the image was generated with AI.
+    Since ChurchTools 3.139.0.
+    """
     annotation: _t.Optional[str] = Field(default=None)
-    """Image credit or attribution."""
+    """
+    Image credit or attribution.
+    Since ChurchTools 3.139.0.
+    """
     annotation_link: _t.Optional[str] = Field(default=None, validation_alias='annotationLink', serialization_alias='annotationLink')
-    """Attribution link."""
+    """
+    Attribution link.
+    Since ChurchTools 3.139.0.
+    """
     description: _t.Optional[str] = Field(default=None)
-    """Alternative text describing the image for screen readers."""
+    """
+    Alternative text describing the image for screen readers.
+    Since ChurchTools 3.139.0.
+    """
     aspect_ratio: _t.Optional[float] = Field(default=None, validation_alias='aspectRatio', serialization_alias='aspectRatio')
     """Image width divided by height, if known."""
     image_url: str = Field(validation_alias='imageUrl', serialization_alias='imageUrl')
@@ -14771,8 +15066,11 @@ class PostPermissionsAssignmentTargetsPersonSummaryQueryDataTargetsItem(CTModel)
     Allowed values: `group_role`, `group_type_role`, `person`, `status`.
     """
     person_count: int = Field(validation_alias='personCount', serialization_alias='personCount')
-    preview_person_ids: _t.List[int] = Field(validation_alias='previewPersonIds', serialization_alias='previewPersonIds')
-    """Up to three reached person IDs in ascending numeric order"""
+    preview_person_ids: _t.Optional[_t.List[int]] = Field(default=None, validation_alias='previewPersonIds', serialization_alias='previewPersonIds')
+    """
+    Up to three reached person IDs in ascending numeric order
+    Since ChurchTools 3.140.0.
+    """
 
 class PostPermissionsBulkBody(CTModel):
     """"""
@@ -14826,7 +15124,9 @@ class PostPersonsBody(CTModel):
     job: _t.Optional[str] = Field(default=None)
     last_name: _t.Optional[str] = Field(default=None, validation_alias='lastName', serialization_alias='lastName')
     latitude: _t.Optional[_t.Union[float, str]] = Field(default=None)
+    """Since ChurchTools 3.139.0."""
     longitude: _t.Optional[_t.Union[float, str]] = Field(default=None)
+    """Since ChurchTools 3.139.0."""
     mobile: _t.Optional[str] = Field(default=None)
     nationality_id: _t.Optional[int] = Field(default=None, validation_alias='nationalityId', serialization_alias='nationalityId')
     nickname: _t.Optional[str] = Field(default=None)
@@ -14942,6 +15242,12 @@ class PostSecuritylevelsIdBody(CTModel):
     """"""
     name: _t.Optional[str] = Field(default=None)
 
+class PostSecuritylevelsIdResponse(CTModel):
+    """Removed in ChurchTools 3.139.0."""
+    id: int
+    name: str
+    sort_key: int = Field(validation_alias='sortKey', serialization_alias='sortKey')
+
 class PostSimulateBody(CTModel):
     """"""
     person_id: int = Field(validation_alias='personId', serialization_alias='personId')
@@ -15038,9 +15344,15 @@ class ProbeInvocation(CTModel):
     Probe-specific configuration. probe-group-membership requires exactly one selector: groupId, groupTypeId, or allGroups: true. It accepts optional groupStatusId to restrict the source group's status, independently of groupMemberStatus. Group-domain probes can be evaluated directly on groups or in membership-group traversal conditions. probe-group-hierarchy requires ancestorGroupId and accepts inclusive minDepth (default 1) and maxDepth (unbounded when omitted). Depth 0 includes the ancestor itself. Relationships are resolved at evaluation time without pruning inactive intermediate groups. The ancestor must be visible; inaccessible groups yield unknown. probe-group-field accepts groupStatusId or groupTypeId with scalar comparisons, campusId or groupCategoryId with eq or any-of, and name with eq, neq, or contains. probe-group-tags accepts any-of, all-of, or none-of with a nonempty list of unique positive integer group tagIds. Unreadable tag assignments yield unknown, including under negation. probe-group-meeting-attendance requires group visibility and the same meeting-management permission as the group meetings API. For `probe-person-field`, use a configured person DB field key or `id`, `lastLogin`, `isArchived`, `isDeceased`, `emails`, `imageUrl`, or `familyImageUrl` as `fieldKey`. `lastLogin` and both avatar fields support `empty` and `not-empty` only; `lastLogin` yields unknown without "administer persons" permission. `emails` compares all stored addresses case-insensitively: `eq` and `contains` require at least one matching address, while `neq` and `not-contains` require none. It also supports `empty` and `not-empty`. `id` supports numeric comparisons, `any-of`, and `none-of`. Unknown keys, internal properties without a person field definition, and group-only fields are rejected, including in traversal conditions. Inactive configured fields remain valid but yield unknown; `hideInFrontend` does not restrict API filtering. For person and membership fields, `any-of` and `none-of` apply to choice fields; `all-of` requires every listed option in a multiselect but allows additional selections. These operators take 1 to 100 scalar values. String comparisons are exact; mixed scalar types use loose equality. `departmentIds` supports these set operators and `empty` and `not-empty`. An empty department collection matches `none-of`, but not `any-of` or `all-of`. For `probe-person-tags`, provide `operator` (`any-of`, `all-of`, or `none-of`) and a nonempty list of unique positive integer `tagIds`. Hidden tag assignments yield unknown, including under `none-of`. For probe-person-radius, provide latitude (-90 to 90), longitude (-180 to 180), radiusKm (a finite positive number), and operator (lte for within or on the radius, gt for outside). Distance uses a 6371 km Earth radius. Missing or inaccessible exact coordinates yield unknown. Optional centerLabel is a display label of at most 500 characters and does not affect evaluation. For probe-person-donations, provide operator (gt, gte, lt, or lte), amount (nonnegative integer cents), period (month, quarter, or year), and year (integer 1900 to 9999, or current for the year at execution). Month requires month (1 to 12); quarter requires quarter (1 to 4). Calendar windows use document dates, including the first day and excluding the first day of the following period. Optional mode is total (default) or single. Total compares net donations, subtracting refunds; persons without donations have a zero total. Single matches if at least one positive individual donation meets the comparison; refunds and persons without donations never match. Both modes exclude storno transactions and their originals. Joint donations count in full for both named donors. Requires full view or edit access to every accounting period overlapping the window, across all clients. Cost-center-only access is insufficient. Missing or incomplete accounting-period coverage, gaps within the window, or insufficient access cause 403, also under logical negation. Probe discovery hides this probe unless at least one accounting period is fully accessible.
     """
     description: _t.Optional[str] = Field(default=None)
-    """User-authored note explaining why the condition is used."""
+    """
+    User-authored note explaining why the condition is used.
+    Since ChurchTools 3.140.0.
+    """
     label: _t.Optional[str] = Field(default=None)
-    """User-authored name for the condition or block."""
+    """
+    User-authored name for the condition or block.
+    Since ChurchTools 3.140.0.
+    """
     probe: _t.Union[_t.Literal['probe-group-field', 'probe-group-hierarchy', 'probe-group-meeting-attendance', 'probe-group-membership', 'probe-group-membership-field', 'probe-group-tags', 'probe-person-donations', 'probe-person-field', 'probe-person-radius', 'probe-person-tags'], str]
     """
     Allowed values: `probe-group-field`, `probe-group-hierarchy`, `probe-group-meeting-attendance`, `probe-group-membership`, `probe-group-membership-field`, `probe-group-tags`, `probe-person-donations`, `probe-person-field`, `probe-person-radius`, `probe-person-tags`.
@@ -15055,9 +15367,15 @@ class ProbeLogicalExpression(CTModel):
     Nested expressions. The `not` operator requires exactly one child; all other operators accept between one and 20 children. Entries have the same shape as ProbeExpression, but are documented without a recursive $ref because some OpenAPI tooling cannot resolve recursive schemas.
     """
     description: _t.Optional[str] = Field(default=None)
-    """User-authored note explaining why the condition is used."""
+    """
+    User-authored note explaining why the condition is used.
+    Since ChurchTools 3.140.0.
+    """
     label: _t.Optional[str] = Field(default=None)
-    """User-authored name for the condition or block."""
+    """
+    User-authored name for the condition or block.
+    Since ChurchTools 3.140.0.
+    """
     operator: _t.Union[_t.Literal['and', 'not', 'or', 'xor'], str]
     """Allowed values: `and`, `not`, `or`, `xor`."""
 
@@ -15081,9 +15399,15 @@ class ProbeMembershipTraversalExpression(CTModel):
     """
     data: ProbeMembershipTraversalExpressionData
     description: _t.Optional[str] = Field(default=None)
-    """User-authored note explaining why the condition is used."""
+    """
+    User-authored note explaining why the condition is used.
+    Since ChurchTools 3.140.0.
+    """
     label: _t.Optional[str] = Field(default=None)
-    """User-authored name for the condition or block."""
+    """
+    User-authored name for the condition or block.
+    Since ChurchTools 3.140.0.
+    """
     quantifier: str
     traversal: str
     where: _t.Optional[StrMap[_t.Any]] = Field(default=None)
@@ -15092,11 +15416,15 @@ class ProbeMembershipTraversalExpression(CTModel):
 class ProbeMembershipTraversalExpressionData(CTModel):
     """"""
     all_groups: _t.Optional[bool] = Field(default=None, validation_alias='allGroups', serialization_alias='allGroups')
+    """Since ChurchTools 3.140.0."""
     group_id: _t.Optional[int] = Field(default=None, validation_alias='groupId', serialization_alias='groupId')
     group_member_status: _t.Optional[_t.Union[_t.Literal['active', 'requested', 'to_delete', 'waiting'], str]] = Field(default=None, validation_alias='groupMemberStatus', serialization_alias='groupMemberStatus')
     """Allowed values: `active`, `requested`, `to_delete`, `waiting`."""
     group_status_id: _t.Optional[int] = Field(default=None, validation_alias='groupStatusId', serialization_alias='groupStatusId')
-    """Existing group-status ID; does not restrict membership status."""
+    """
+    Existing group-status ID; does not restrict membership status.
+    Since ChurchTools 3.140.0.
+    """
     group_type_id: _t.Optional[int] = Field(default=None, validation_alias='groupTypeId', serialization_alias='groupTypeId')
     group_type_role_id: _t.Optional[int] = Field(default=None, validation_alias='groupTypeRoleId', serialization_alias='groupTypeRoleId')
 
@@ -15106,9 +15434,15 @@ class ProbeRelationshipTraversalExpression(CTModel):
     """
     data: ProbeRelationshipTraversalExpressionData
     description: _t.Optional[str] = Field(default=None)
-    """User-authored note explaining why the condition is used."""
+    """
+    User-authored note explaining why the condition is used.
+    Since ChurchTools 3.140.0.
+    """
     label: _t.Optional[str] = Field(default=None)
-    """User-authored name for the condition or block."""
+    """
+    User-authored name for the condition or block.
+    Since ChurchTools 3.140.0.
+    """
     quantifier: str
     traversal: str
     where: _t.Optional[StrMap[_t.Any]] = Field(default=None)
@@ -15118,6 +15452,25 @@ class ProbeRelationshipTraversalExpression(CTModel):
 
 class ProbeRelationshipTraversalExpressionData(CTModel):
     """"""
+    direction: _t.Union[_t.Literal['person-a-to-person-b', 'person-b-to-person-a'], str]
+    """Allowed values: `person-a-to-person-b`, `person-b-to-person-a`."""
+    relationship_type_id: int = Field(validation_alias='relationshipTypeId', serialization_alias='relationshipTypeId')
+
+class ProbeTraversalExpression(CTModel):
+    """
+    Matches each source person with any visible related target person. If `where` is supplied, at least one visible target must also match that nested expression.
+    Removed in ChurchTools 3.139.0.
+    """
+    data: ProbeTraversalExpressionData
+    quantifier: str
+    traversal: str
+    where: _t.Optional[StrMap[_t.Any]] = Field(default=None)
+    """
+    Optional nested expression that must match a related person. It has the same shape as ProbeExpression, but is documented without a recursive $ref because some OpenAPI tooling cannot resolve recursive schemas.
+    """
+
+class ProbeTraversalExpressionData(CTModel):
+    """Removed in ChurchTools 3.139.0."""
     direction: _t.Union[_t.Literal['person-a-to-person-b', 'person-b-to-person-a'], str]
     """Allowed values: `person-a-to-person-b`, `person-b-to-person-a`."""
     relationship_type_id: int = Field(validation_alias='relationshipTypeId', serialization_alias='relationshipTypeId')
@@ -15144,7 +15497,10 @@ class Profile(CTModel):
     """
     logo: _t.Optional[DomainObjectFile] = Field(default=None)
     member_profile_guids: _t.Optional[_t.List[str]] = Field(default=None, validation_alias='memberProfileGuids', serialization_alias='memberProfileGuids')
-    """Church or campus profile GUIDs assigned to this network profile."""
+    """
+    Church or campus profile GUIDs assigned to this network profile.
+    Since ChurchTools 3.140.0.
+    """
     meta: MetaDataEntityId
     name: str
     name_translated: str = Field(validation_alias='nameTranslated', serialization_alias='nameTranslated')
@@ -15232,7 +15588,10 @@ class ProfileUpdate(CTModel):
     """List of group IDs shown on the profile."""
     is_published: _t.Optional[bool] = Field(default=None, validation_alias='isPublished', serialization_alias='isPublished')
     member_profile_guids: _t.Optional[_t.List[str]] = Field(default=None, validation_alias='memberProfileGuids', serialization_alias='memberProfileGuids')
-    """Church or campus profile GUIDs assigned to this network profile."""
+    """
+    Church or campus profile GUIDs assigned to this network profile.
+    Since ChurchTools 3.140.0.
+    """
     name: str
     phone: _t.Optional[str] = Field(default=None)
     services: _t.Optional[_t.List[ProfileUpdateServicesItem]] = Field(default=None)
@@ -15799,7 +16158,9 @@ class PutConfigRequest(CTModel):
     churchdb_birthdaylist_station: _t.Optional[str] = Field(default=None)
     churchdb_birthdaylist_status: _t.Optional[str] = Field(default=None)
     churchdb_cleverreach_client_id: _t.Optional[str] = Field(default=None)
+    """Since ChurchTools 3.139.0."""
     churchdb_cleverreach_client_secret: _t.Optional[str] = Field(default=None)
+    """Since ChurchTools 3.139.0."""
     churchdb_cleverreach_connected: _t.Optional[_t.Union[bool, _t.Union[_t.Literal['false', 'true'], str]]] = Field(default=None)
     """Allowed values: `false`, `true`."""
     churchdb_emailseparator: _t.Optional[str] = Field(default=None)
@@ -15891,6 +16252,7 @@ class PutConfigRequest(CTModel):
     person_duplicate_name_matching_enabled: _t.Optional[bool] = Field(default=None)
     """
     Includes name-based duplicate suggestions alongside matching person fields. Only effective when `feature_person_duplicate_identifiers` is enabled. Marked duplicate relationships are unaffected.
+    Since ChurchTools 3.140.0.
     """
     post_active: _t.Optional[bool] = Field(default=None)
     post_edit_time_limited: _t.Optional[bool] = Field(default=None)
@@ -15899,7 +16261,10 @@ class PutConfigRequest(CTModel):
     """Allowed values: `all`, `featured_groups`, `my_groups`."""
     post_email_summary_default_weekdays: _t.Optional[str] = Field(default=None)
     post_email_summary_without_account: _t.Optional[bool] = Field(default=None)
-    """Installation default for post summaries sent to people without a ChurchTools account."""
+    """
+    Installation default for post summaries sent to people without a ChurchTools account.
+    Since ChurchTools 3.140.0.
+    """
     post_featured_groups: _t.Optional[str] = Field(default=None)
     post_inmenu: _t.Optional[bool] = Field(default=None)
     post_name: _t.Optional[str] = Field(default=None)
@@ -15913,7 +16278,10 @@ class PutConfigRequest(CTModel):
     privacy_policy_fields_mandatory_api: _t.Optional[bool] = Field(default=None)
     privacy_policy_internal: _t.Optional[bool] = Field(default=None)
     privacy_policy_minimum_age: _t.Optional[int] = Field(default=None)
-    """Minimum age for self-registration and independent privacy consent."""
+    """
+    Minimum age for self-registration and independent privacy consent.
+    Since ChurchTools 3.140.0.
+    """
     rss_widget_link: _t.Optional[str] = Field(default=None)
     send_data_security_mails: _t.Optional[bool] = Field(default=None)
     show_remember_me: _t.Optional[bool] = Field(default=None)
@@ -16190,9 +16558,10 @@ class RegistrationConfigFieldsItemField(CTModel):
     """
     is_active: bool = Field(validation_alias='isActive', serialization_alias='isActive')
     """Whether the field is enabled for normal use."""
-    is_available_in_duplicate_merge: bool = Field(validation_alias='isAvailableInDuplicateMerge', serialization_alias='isAvailableInDuplicateMerge')
+    is_available_in_duplicate_merge: _t.Optional[bool] = Field(default=None, validation_alias='isAvailableInDuplicateMerge', serialization_alias='isAvailableInDuplicateMerge')
     """
     Uses a person text, textarea or number field for automatic duplicate detection. Equal nonempty values in any configured field match regardless of names or differences in other fields. Missing or differing values do not prevent matches based on similar names.
+    Since ChurchTools 3.140.0.
     """
     is_available_in_routines: bool = Field(validation_alias='isAvailableInRoutines', serialization_alias='isAvailableInRoutines')
     """Whether routines may use this field."""
@@ -16878,9 +17247,10 @@ class Routine(CTModel):
     """
     Root steps in sort order, with children nested on their parent steps. Empty child arrays are omitted by the serializer.
     """
-    trigger_key: _t.Union[_t.Literal['group-membership-updated'], str] = Field(validation_alias='triggerKey', serialization_alias='triggerKey')
+    trigger_key: _t.Optional[_t.Union[_t.Literal['group-membership-updated'], str]] = Field(default=None, validation_alias='triggerKey', serialization_alias='triggerKey')
     """
     Registered trigger that starts this routine.
+    Since ChurchTools 3.139.0.
     Allowed values: `group-membership-updated`.
     """
 
@@ -16910,6 +17280,7 @@ class RoutineCreate(CTModel):
     trigger_key: _t.Optional[_t.Union[_t.Literal['group-membership-updated'], str]] = Field(default=None, validation_alias='triggerKey', serialization_alias='triggerKey')
     """
     Registered trigger whose domain type must match domainType. May be omitted while the selected domain type has exactly one trigger.
+    Since ChurchTools 3.139.0.
     Allowed values: `group-membership-updated`.
     """
 
@@ -17755,6 +18126,7 @@ class Song(CTModel):
     usage: _t.Optional[_t.List[SongUsage]] = Field(default=None)
     """
     Included only with include=usage. Occurrences from the first day of the month 11 months ago up to, but not including, the first day of next month, in the application timezone. Includes scheduled uses later this month. Sorted by date, event ID and arrangement ID. Each arrangement is counted once per event, even if repeated in its agenda. Items hidden for that event are excluded. An empty array means no usage in this window.
+    Since ChurchTools 3.139.0.
     """
 
 class SongCategory(CTModel):

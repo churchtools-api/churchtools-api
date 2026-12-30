@@ -26,6 +26,7 @@ from ._errors import (
     Forbidden,
     InvalidArgument,
     NotFound,
+    NotSupported,
     RedirectError,
     ResponseTooLarge,
     ServerError,
@@ -41,6 +42,15 @@ try:
     __version__ = _metadata.version("churchtools-api-rs")
 except _metadata.PackageNotFoundError:  # pragma: no cover - not installed (e.g. plain source tree)
     __version__ = "0.0.0"
+
+
+class ServerVersion(_t.NamedTuple):
+    """ChurchTools version of a server, see `Client.server_version`."""
+
+    version: str
+    """E.g. `"3.139.0"`."""
+    build: _t.Optional[str]
+    """Build number, e.g. `"32955"`."""
 
 
 class Client(Resources):
@@ -144,6 +154,16 @@ class Client(Resources):
     def api_url(self) -> str:
         return self._core.api_url
 
+    def server_version(self) -> ServerVersion:
+        """The ChurchTools version of the server.
+
+        Asks the server once (`GET /info`, which needs no login) and remembers the
+        answer. Compare it with `API_VERSION`, the version the client was generated
+        from: an older server lacks what was added since (calling it raises
+        `NotSupported`), a newer one may offer more than the client knows.
+        """
+        return ServerVersion(*self._core.server_version())
+
     def __repr__(self) -> str:
         return f"Client({self.api_url!r})"
 
@@ -162,10 +182,12 @@ __all__ = [
     "Forbidden",
     "InvalidArgument",
     "NotFound",
+    "NotSupported",
     "Paginator",
     "RedirectError",
     "ResponseTooLarge",
     "ServerError",
+    "ServerVersion",
     "Timeout",
     "TransportError",
     "Unauthorized",

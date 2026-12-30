@@ -887,6 +887,7 @@ impl<'a> AgendaTemplatesItemsResource<'a> {
     /// `PATCH /agendatemplates/{agendaId}/items/{itemId}`
     ///
     /// Partially updates or moves one item in an unlocked agenda template. Omitted fields and, without a position reference, item order are preserved. Requires a super administrator or "edit agenda templates" for the template calendar.
+    /// Since ChurchTools 3.139.0.
     ///
     /// Use [`Self::patch_with`] to pass query parameters.
     ///
@@ -917,11 +918,12 @@ impl<'a> AgendaTemplatesItemsResource<'a> {
     /// `PATCH /agendatemplates/{agendaId}/items/{itemId}`
     ///
     /// Partially updates or moves one item in an unlocked agenda template. Omitted fields and, without a position reference, item order are preserved. Requires a super administrator or "edit agenda templates" for the template calendar.
+    /// Since ChurchTools 3.139.0.
     pub fn patch_with(&self, agenda_id: impl Display, item_id: impl Display, query: &PatchAgendatemplatesAgendaIdItemsItemIdQuery, body: &models::AgendaItemPatch) -> Result<serde_json::Value> {
         let path = format!("/agendatemplates/{}/items/{}", seg(agenda_id), seg(item_id));
         let query: Query = query.to_query();
         let body = serde_json::to_value(body).expect("request body serializes");
-        self.client.request_data(Method::Patch, &path, &query, Some(&body))
+        self.client.request_data(Method::Patch, &path, &query, Some(&body)).map_err(|e| self.client.explain(e, "3.139.0", "3.138.3"))
     }
 
     /// Update agenda template item
@@ -1415,7 +1417,7 @@ impl<'a> BulkJobsResource<'a> {
     ///     ..Default::default()
     /// };
     /// let bulk_job = client.bulk_jobs().infos("group", "setMaxMembers", &body)?;
-    /// println!("{}", bulk_job.status);
+    /// println!("{:?}", bulk_job.status);
     /// # Ok(())
     /// # }
     /// ```
@@ -1690,6 +1692,7 @@ impl<'a> CalendarsResource<'a> {
     /// `POST /calendars/{calendarId}/ics-import`
     ///
     /// Import appointments from an uploaded ICS file into the specified calendar.
+    /// Since ChurchTools 3.140.0.
     ///
     /// # Example
     ///
@@ -1708,7 +1711,7 @@ impl<'a> CalendarsResource<'a> {
         let path = format!("/calendars/{}/ics-import", seg(calendar_id));
         let query: Query = Query::new();
         let form: Query = Query::new();
-        let bytes = self.client.request_multipart(Method::Post, &path, &query, &form, "file", std::slice::from_ref(file))?;
+        let bytes = self.client.request_multipart(Method::Post, &path, &query, &form, "file", std::slice::from_ref(file)).map_err(|e| self.client.explain(e, "3.140.0", "3.139.0"))?;
         crate::decode_data(&bytes)
     }
 
@@ -2724,6 +2727,7 @@ impl<'a> CcliResource<'a> {
     /// `POST /ccli/authorization`
     ///
     /// Returns the SongSelect authorization URL.
+    /// Since ChurchTools 3.139.0.
     ///
     /// # Example
     ///
@@ -2740,7 +2744,7 @@ impl<'a> CcliResource<'a> {
     pub fn authorization(&self) -> Result<models::PostCcliAuthorizationData> {
         let path = "/ccli/authorization".to_owned();
         let query: Query = Query::new();
-        self.client.request_data(Method::Post, &path, &query, None)
+        self.client.request_data(Method::Post, &path, &query, None).map_err(|e| self.client.explain(e, "3.139.0", "3.138.3"))
     }
 
     /// Disconnect CCLI
@@ -2748,6 +2752,7 @@ impl<'a> CcliResource<'a> {
     /// `DELETE /ccli/connection`
     ///
     /// Disables the stored CCLI tokens.
+    /// Since ChurchTools 3.139.0.
     ///
     /// # Example
     ///
@@ -2763,7 +2768,7 @@ impl<'a> CcliResource<'a> {
     pub fn delete_connection(&self) -> Result<()> {
         let path = "/ccli/connection".to_owned();
         let query: Query = Query::new();
-        self.client.request(Method::Delete, &path, &query, None).map(|_| ())
+        self.client.request(Method::Delete, &path, &query, None).map_err(|e| self.client.explain(e, "3.139.0", "3.138.3")).map(|_| ())
     }
 
 }
@@ -2780,6 +2785,7 @@ impl<'a> CcliSongsResource<'a> {
     /// `GET /ccli/songs/{songNumber}`
     ///
     /// Returns normalized SongSelect metadata. Requires "use ccli" permission.
+    /// Since ChurchTools 3.139.0.
     ///
     /// # Example
     ///
@@ -2796,7 +2802,7 @@ impl<'a> CcliSongsResource<'a> {
     pub fn get(&self, song_number: impl Display) -> Result<models::CCLISong> {
         let path = format!("/ccli/songs/{}", seg(song_number));
         let query: Query = Query::new();
-        self.client.request_data(Method::Get, &path, &query, None)
+        self.client.request_data(Method::Get, &path, &query, None).map_err(|e| self.client.explain(e, "3.139.0", "3.138.3"))
     }
 
     /// Search CCLI songs
@@ -2804,6 +2810,7 @@ impl<'a> CcliSongsResource<'a> {
     /// `GET /ccli/songs`
     ///
     /// Searches SongSelect. Legacy connections paginate only the first 100 results; their total reflects that limited result set.
+    /// Since ChurchTools 3.139.0.
     ///
     /// # Example
     ///
@@ -2825,7 +2832,7 @@ impl<'a> CcliSongsResource<'a> {
     pub fn list(&self, query: &GetCcliSongsQuery) -> Result<Vec<models::CCLISong>> {
         let path = "/ccli/songs".to_owned();
         let query: Query = query.to_query();
-        self.client.collect_pages(&path, query)
+        self.client.collect_pages(&path, query).map_err(|e| self.client.explain(e, "3.139.0", "3.138.3"))
     }
 
     /// Search CCLI songs
@@ -2834,7 +2841,7 @@ impl<'a> CcliSongsResource<'a> {
     /// Breaking off early saves the remaining requests.
     pub fn list_iter(&self, query: &GetCcliSongsQuery) -> Items<models::CCLISong> {
         let path = "/ccli/songs".to_owned();
-        self.client.items(&path, query.to_query())
+        self.client.items(&path, query.to_query()).since("3.139.0", "3.138.3")
     }
 
 }
@@ -3902,6 +3909,7 @@ impl<'a> DonationReceiptAccessResource<'a> {
     /// `POST /donation-receipt-access/{token}`
     ///
     /// An existing account requires its matching fully authenticated session. Otherwise verifies the current postcode and grants only this receipt to the anonymous session. The third incorrect postcode locks access until the community explicitly unlocks it. Records retrieval only after successful authorization.
+    /// Since ChurchTools 3.140.0.
     ///
     /// # Example
     ///
@@ -3923,7 +3931,7 @@ impl<'a> DonationReceiptAccessResource<'a> {
         let path = format!("/donation-receipt-access/{}", seg(token));
         let query: Query = Query::new();
         let body = serde_json::to_value(body).expect("request body serializes");
-        self.client.request_data(Method::Post, &path, &query, Some(&body))
+        self.client.request_data(Method::Post, &path, &query, Some(&body)).map_err(|e| self.client.explain(e, "3.140.0", "3.139.0"))
     }
 
     /// Check the access path for a personal receipt link
@@ -3931,6 +3939,7 @@ impl<'a> DonationReceiptAccessResource<'a> {
     /// `GET /donation-receipt-access/{token}`
     ///
     /// Does not grant access, disclose document contents or record retrieval.
+    /// Since ChurchTools 3.140.0.
     ///
     /// # Example
     ///
@@ -3947,7 +3956,7 @@ impl<'a> DonationReceiptAccessResource<'a> {
     pub fn get(&self, token: impl Display) -> Result<models::DonationReceiptAccess> {
         let path = format!("/donation-receipt-access/{}", seg(token));
         let query: Query = Query::new();
-        self.client.request_data(Method::Get, &path, &query, None)
+        self.client.request_data(Method::Get, &path, &query, None).map_err(|e| self.client.explain(e, "3.140.0", "3.139.0"))
     }
 
     /// Retrieve the authorized recipient's combined PDF
@@ -3955,6 +3964,7 @@ impl<'a> DonationReceiptAccessResource<'a> {
     /// `GET /donation-receipt-access/{token}/pdf`
     ///
     /// Rechecks the exact token and account or anonymous receipt grant on every request. Returns only this recipient's cover letter and attachment. Responses are private and not cached.
+    /// Since ChurchTools 3.140.0.
     ///
     /// Use [`Self::get_pdf_with`] to pass query parameters.
     ///
@@ -3981,10 +3991,11 @@ impl<'a> DonationReceiptAccessResource<'a> {
     /// `GET /donation-receipt-access/{token}/pdf`
     ///
     /// Rechecks the exact token and account or anonymous receipt grant on every request. Returns only this recipient's cover letter and attachment. Responses are private and not cached.
+    /// Since ChurchTools 3.140.0.
     pub fn get_pdf_with(&self, token: impl Display, query: &GetDonationReceiptAccessTokenPdfQuery) -> Result<Vec<u8>> {
         let path = format!("/donation-receipt-access/{}/pdf", seg(token));
         let query: Query = query.to_query();
-        self.client.request(Method::Get, &path, &query, None)
+        self.client.request(Method::Get, &path, &query, None).map_err(|e| self.client.explain(e, "3.140.0", "3.139.0"))
     }
 
 }
@@ -4476,6 +4487,7 @@ impl<'a> EventsResource<'a> {
     /// `POST /events/{eventId}/cancel`
     ///
     /// Cancels the service-planning event without deleting it or its calendar appointment. Already cancelled events remain unchanged and do not send notifications again. Requires event administration access, the "edit events" permission for the event calendar, or a corresponding internal group permission.
+    /// Since ChurchTools 3.139.0.
     ///
     /// # Example
     ///
@@ -4496,7 +4508,7 @@ impl<'a> EventsResource<'a> {
         let path = format!("/events/{}/cancel", seg(event_id));
         let query: Query = Query::new();
         let body = serde_json::to_value(body).expect("request body serializes");
-        self.client.request(Method::Post, &path, &query, Some(&body)).map(|_| ())
+        self.client.request(Method::Post, &path, &query, Some(&body)).map_err(|e| self.client.explain(e, "3.139.0", "3.138.3")).map(|_| ())
     }
 
     /// Start or stop an event chat
@@ -4695,6 +4707,7 @@ impl<'a> EventsResource<'a> {
     /// `GET /events/{serviceId}/candidates`
     ///
     /// Returns an unpaginated, deduplicated list of persons from active, non-hidden memberships in groups connected to the service. If connected tags exist, a matching tag is also required. Archived or deceased persons are excluded and hidden-person visibility is respected. With no connected groups, the result is empty.
+    /// Since ChurchTools 3.139.0.
     ///
     /// # Example
     ///
@@ -4712,7 +4725,7 @@ impl<'a> EventsResource<'a> {
     pub fn list_candidates(&self, service_id: impl Display) -> Result<Vec<models::ServiceCandidate>> {
         let path = format!("/events/{}/candidates", seg(service_id));
         let query: Query = Query::new();
-        self.client.request_data(Method::Get, &path, &query, None)
+        self.client.request_data(Method::Get, &path, &query, None).map_err(|e| self.client.explain(e, "3.139.0", "3.138.3"))
     }
 
     /// Get all possible persons for a service
@@ -4746,6 +4759,7 @@ impl<'a> EventsResource<'a> {
     /// `PATCH /events/{eventId}`
     ///
     /// Updates only the supplied event description or administrators, and can reopen an event with isCanceled=false. Omitted properties remain unchanged. It cannot cancel an event or update service assignments or the calendar appointment. Use POST /events/{eventId}/cancel to cancel with optional notifications. Changing the administrator set additionally requires the "edit masterdata" permission for service planning; other changes require event administration access, the "edit events" permission for the event calendar, or a corresponding internal group permission.
+    /// Since ChurchTools 3.139.0.
     ///
     /// # Example
     ///
@@ -4767,7 +4781,7 @@ impl<'a> EventsResource<'a> {
         let path = format!("/events/{}", seg(event_id));
         let query: Query = Query::new();
         let body = serde_json::to_value(body).expect("request body serializes");
-        self.client.request_data(Method::Patch, &path, &query, Some(&body))
+        self.client.request_data(Method::Patch, &path, &query, Some(&body)).map_err(|e| self.client.explain(e, "3.139.0", "3.138.3"))
     }
 
     /// Send an email to selected event recipients
@@ -5010,6 +5024,7 @@ impl<'a> EventsAgendaResource<'a> {
     /// `POST /events/{eventId}/agenda/print`
     ///
     /// Generates a PDF of the agenda and returns a protected download URL. By default, items hidden for this event and service groups the current user cannot view are omitted. For an integrated agenda, all linked event start-time columns and their visible items can optionally be included. The generated file is deleted after one day.
+    /// Since ChurchTools 3.139.0.
     ///
     /// # Example
     ///
@@ -5031,7 +5046,7 @@ impl<'a> EventsAgendaResource<'a> {
         let path = format!("/events/{}/agenda/print", seg(event_id));
         let query: Query = Query::new();
         let body = serde_json::to_value(body).expect("request body serializes");
-        self.client.request_data(Method::Post, &path, &query, Some(&body))
+        self.client.request_data(Method::Post, &path, &query, Some(&body)).map_err(|e| self.client.explain(e, "3.139.0", "3.138.3"))
     }
 
     /// Unlock a shared agenda
@@ -5201,6 +5216,7 @@ impl<'a> EventsAgendaItemsResource<'a> {
     /// `PATCH /events/{eventId}/agenda/items/{itemId}`
     ///
     /// Partially updates or moves one item within the event's shared agenda. Omitted fields and, without a position reference, item order are preserved. Requires agenda editing access for the event. The agenda must be unlocked.
+    /// Since ChurchTools 3.139.0.
     ///
     /// Use [`Self::patch_with`] to pass query parameters.
     ///
@@ -5231,11 +5247,12 @@ impl<'a> EventsAgendaItemsResource<'a> {
     /// `PATCH /events/{eventId}/agenda/items/{itemId}`
     ///
     /// Partially updates or moves one item within the event's shared agenda. Omitted fields and, without a position reference, item order are preserved. Requires agenda editing access for the event. The agenda must be unlocked.
+    /// Since ChurchTools 3.139.0.
     pub fn patch_with(&self, event_id: impl Display, item_id: impl Display, query: &PatchEventsEventIdAgendaItemsItemIdQuery, body: &models::AgendaItemPatch) -> Result<serde_json::Value> {
         let path = format!("/events/{}/agenda/items/{}", seg(event_id), seg(item_id));
         let query: Query = query.to_query();
         let body = serde_json::to_value(body).expect("request body serializes");
-        self.client.request_data(Method::Patch, &path, &query, Some(&body))
+        self.client.request_data(Method::Patch, &path, &query, Some(&body)).map_err(|e| self.client.explain(e, "3.139.0", "3.138.3"))
     }
 
     /// Show an agenda item for one event
@@ -5836,6 +5853,7 @@ impl<'a> EventsServicesResource<'a> {
     /// `GET /events/{eventId}/services/{serviceId}/candidates`
     ///
     /// Returns an unpaginated list of persons from active, visible-role memberships in groups connected to this reusable service role, narrowed by connected tags when present. Archived or deceased persons are excluded and hidden-person visibility is respected. Without permission to assign other persons, only the current user can appear. With no connected groups the list is empty.
+    /// Since ChurchTools 3.139.0.
     ///
     /// # Example
     ///
@@ -5853,7 +5871,7 @@ impl<'a> EventsServicesResource<'a> {
     pub fn list_candidates(&self, event_id: impl Display, service_id: impl Display) -> Result<Vec<models::PossibleEventPerson>> {
         let path = format!("/events/{}/services/{}/candidates", seg(event_id), seg(service_id));
         let query: Query = Query::new();
-        self.client.request_data(Method::Get, &path, &query, None)
+        self.client.request_data(Method::Get, &path, &query, None).map_err(|e| self.client.explain(e, "3.139.0", "3.138.3"))
     }
 
     /// Get service candidates with planning hints
@@ -8930,6 +8948,7 @@ impl<'a> FinanceBillsResource<'a> {
     /// `GET /finance/bills/{id}/electronic-invoice`
     ///
     /// Extracts normalized textual data from a stored electronic invoice after checking the same bill-view permission as the supporting document. XML invoices and embedded ZUGFeRD XML are parsed and validated against their format schema. Returns null for an ordinary PDF supporting document. Schema errors are included in the returned invoice for display.
+    /// Since ChurchTools 3.140.0.
     ///
     /// # Example
     ///
@@ -8946,7 +8965,7 @@ impl<'a> FinanceBillsResource<'a> {
     pub fn get_electronic_invoice(&self, id: impl Display) -> Result<Option<models::ElectronicInvoice>> {
         let path = format!("/finance/bills/{}/electronic-invoice", seg(id));
         let query: Query = Query::new();
-        self.client.request_data(Method::Get, &path, &query, None)
+        self.client.request_data(Method::Get, &path, &query, None).map_err(|e| self.client.explain(e, "3.140.0", "3.139.0"))
     }
 
     /// Update bill
@@ -8993,6 +9012,7 @@ impl<'a> FinanceBillsElectronicInvoiceResource<'a> {
     /// `POST /finance/bills/electronic-invoice/inspect`
     ///
     /// Extracts and validates an electronic invoice from a temporary supporting-document upload before its bill is stored. The upload must still belong to the current user. Returns null for an ordinary PDF. Recognized invoices with schema errors are returned with their errors for preview, but cannot be stored as bills.
+    /// Since ChurchTools 3.140.0.
     ///
     /// # Example
     ///
@@ -9014,7 +9034,7 @@ impl<'a> FinanceBillsElectronicInvoiceResource<'a> {
         let path = "/finance/bills/electronic-invoice/inspect".to_owned();
         let query: Query = Query::new();
         let body = serde_json::to_value(body).expect("request body serializes");
-        self.client.request_data(Method::Post, &path, &query, Some(&body))
+        self.client.request_data(Method::Post, &path, &query, Some(&body)).map_err(|e| self.client.explain(e, "3.140.0", "3.139.0"))
     }
 
 }
@@ -9200,6 +9220,7 @@ impl<'a> FinanceClientsResource<'a> {
     /// `POST /finance/clients/{id}/donation-receipt-tax-office-confirmation`
     ///
     /// Requires finance "edit masterdata". Records the current person and date once; repeated confirmation preserves them.
+    /// Since ChurchTools 3.140.0.
     ///
     /// # Example
     ///
@@ -9216,7 +9237,7 @@ impl<'a> FinanceClientsResource<'a> {
     pub fn confirm_tax_office(&self, id: impl Display) -> Result<models::Client> {
         let path = format!("/finance/clients/{}/donation-receipt-tax-office-confirmation", seg(id));
         let query: Query = Query::new();
-        self.client.request_data(Method::Post, &path, &query, None)
+        self.client.request_data(Method::Post, &path, &query, None).map_err(|e| self.client.explain(e, "3.140.0", "3.139.0"))
     }
 
     /// Create new client
@@ -9339,6 +9360,7 @@ impl<'a> FinanceClientsResource<'a> {
     /// `DELETE /finance/clients/{id}/donation-receipt-tax-office-confirmation`
     ///
     /// Requires finance "edit masterdata". Clears the confirmation date and person.
+    /// Since ChurchTools 3.140.0.
     ///
     /// # Example
     ///
@@ -9355,7 +9377,7 @@ impl<'a> FinanceClientsResource<'a> {
     pub fn revoke_tax_office(&self, id: impl Display) -> Result<models::Client> {
         let path = format!("/finance/clients/{}/donation-receipt-tax-office-confirmation", seg(id));
         let query: Query = Query::new();
-        self.client.request_data(Method::Delete, &path, &query, None)
+        self.client.request_data(Method::Delete, &path, &query, None).map_err(|e| self.client.explain(e, "3.140.0", "3.139.0"))
     }
 
     /// Update client
@@ -9854,6 +9876,7 @@ impl<'a> FinanceDonatorsReceiptsResource<'a> {
     /// `POST /finance/donators/{donatorCoupleId}/receipts/delivery`
     ///
     /// Requires both viewing and editing the accounting period. Postal delivery can only be recorded before email dispatch.
+    /// Since ChurchTools 3.140.0.
     ///
     /// # Example
     ///
@@ -9875,7 +9898,7 @@ impl<'a> FinanceDonatorsReceiptsResource<'a> {
         let path = format!("/finance/donators/{}/receipts/delivery", seg(donator_couple_id));
         let query: Query = Query::new();
         let body = serde_json::to_value(body).expect("request body serializes");
-        self.client.request(Method::Post, &path, &query, Some(&body)).map(|_| ())
+        self.client.request(Method::Post, &path, &query, Some(&body)).map_err(|e| self.client.explain(e, "3.140.0", "3.139.0")).map(|_| ())
     }
 
     /// Preview the standard donation receipt email
@@ -9883,6 +9906,7 @@ impl<'a> FinanceDonatorsReceiptsResource<'a> {
     /// `GET /finance/donators/{donatorCoupleId}/receipts/delivery-preview`
     ///
     /// Requires both viewing and editing the accounting period. Does not create or rotate a personal link.
+    /// Since ChurchTools 3.140.0.
     ///
     /// # Example
     ///
@@ -9903,7 +9927,7 @@ impl<'a> FinanceDonatorsReceiptsResource<'a> {
     pub fn get_delivery_preview(&self, donator_couple_id: impl Display, query: &GetFinanceDonatorsDonatorCoupleIdReceiptsDeliveryPreviewQuery) -> Result<models::DonationReceiptDeliveryPreview> {
         let path = format!("/finance/donators/{}/receipts/delivery-preview", seg(donator_couple_id));
         let query: Query = query.to_query();
-        self.client.request_data(Method::Get, &path, &query, None)
+        self.client.request_data(Method::Get, &path, &query, None).map_err(|e| self.client.explain(e, "3.140.0", "3.139.0"))
     }
 
     /// Preview the donation receipt email with or without a recipient
@@ -9911,6 +9935,7 @@ impl<'a> FinanceDonatorsReceiptsResource<'a> {
     /// `GET /finance/donators/{donatorCoupleId}/receipts/email-preview`
     ///
     /// Requires both viewing and editing the accounting period. Renders the email even without a valid recipient. Does not create or rotate a personal link.
+    /// Since ChurchTools 3.140.0.
     ///
     /// # Example
     ///
@@ -9931,7 +9956,7 @@ impl<'a> FinanceDonatorsReceiptsResource<'a> {
     pub fn get_email_preview(&self, donator_couple_id: impl Display, query: &GetFinanceDonatorsDonatorCoupleIdReceiptsEmailPreviewQuery) -> Result<models::DonationReceiptEmailPreview> {
         let path = format!("/finance/donators/{}/receipts/email-preview", seg(donator_couple_id));
         let query: Query = query.to_query();
-        self.client.request_data(Method::Get, &path, &query, None)
+        self.client.request_data(Method::Get, &path, &query, None).map_err(|e| self.client.explain(e, "3.140.0", "3.139.0"))
     }
 
     /// Create or reuse a receipt and send its personal link
@@ -9939,6 +9964,7 @@ impl<'a> FinanceDonatorsReceiptsResource<'a> {
     /// `POST /finance/donators/{donatorCoupleId}/receipts/send`
     ///
     /// Requires viewing and editing the accounting period and a confirmed client tax-office notification. Reuses the archived, email-approved original or creates it with the selected templates. Queues a personal link without attachments, records the recipient and invalidates previous links.
+    /// Since ChurchTools 3.140.0.
     ///
     /// # Example
     ///
@@ -9959,7 +9985,7 @@ impl<'a> FinanceDonatorsReceiptsResource<'a> {
         let path = format!("/finance/donators/{}/receipts/send", seg(donator_couple_id));
         let query: Query = Query::new();
         let body = serde_json::to_value(body).expect("request body serializes");
-        self.client.request(Method::Post, &path, &query, Some(&body)).map(|_| ())
+        self.client.request(Method::Post, &path, &query, Some(&body)).map_err(|e| self.client.explain(e, "3.140.0", "3.139.0")).map(|_| ())
     }
 
 }
@@ -15590,6 +15616,7 @@ impl<'a> GroupsMembersAutomationResource<'a> {
     /// `POST /groups/{groupId}/members/automation`
     ///
     /// Creates an automation with revision 1 and status `disabled`. A target group can have only one automation, including disabled or retired ones. Converted definitions with warnings require `definition.migration.acknowledged` to be `true`.
+    /// Since ChurchTools 3.140.0.
     ///
     /// # Example
     ///
@@ -15632,7 +15659,7 @@ impl<'a> GroupsMembersAutomationResource<'a> {
         let path = format!("/groups/{}/members/automation", seg(group_id));
         let query: Query = Query::new();
         let body = serde_json::to_value(body).expect("request body serializes");
-        self.client.request_data(Method::Post, &path, &query, Some(&body))
+        self.client.request_data(Method::Post, &path, &query, Some(&body)).map_err(|e| self.client.explain(e, "3.140.0", "3.139.0"))
     }
 
     /// Get a membership automation
@@ -15640,6 +15667,7 @@ impl<'a> GroupsMembersAutomationResource<'a> {
     /// `GET /groups/{groupId}/members/automation`
     ///
     /// Returns the definition, lifecycle status and current revision.
+    /// Since ChurchTools 3.140.0.
     ///
     /// # Example
     ///
@@ -15656,7 +15684,7 @@ impl<'a> GroupsMembersAutomationResource<'a> {
     pub fn get(&self, group_id: impl Display) -> Result<models::MembershipAutomation> {
         let path = format!("/groups/{}/members/automation", seg(group_id));
         let query: Query = Query::new();
-        self.client.request_data(Method::Get, &path, &query, None)
+        self.client.request_data(Method::Get, &path, &query, None).map_err(|e| self.client.explain(e, "3.140.0", "3.139.0"))
     }
 
     /// Preview conversion of legacy automatic membership without saving
@@ -15664,6 +15692,7 @@ impl<'a> GroupsMembersAutomationResource<'a> {
     /// `GET /groups/{groupId}/members/automation/migration-preview`
     ///
     /// Converts the target group's single supported legacy ChurchQuery rule into an unsaved definition. Recognised semantic differences return structured warnings, also retained in `definition.migration` with `acknowledged=false`. Review and acknowledge them before saving. Unsupported configurations return a null definition and diagnostic issues, never a partial conversion. Does not create an automation or run, change memberships or ownership, or switch engines. Requires the probe automation feature flag and superadmin access.
+    /// Since ChurchTools 3.140.0.
     ///
     /// # Example
     ///
@@ -15680,7 +15709,7 @@ impl<'a> GroupsMembersAutomationResource<'a> {
     pub fn get_migration_preview(&self, group_id: impl Display) -> Result<models::GetGroupsGroupIdMembersAutomationMigrationPreviewData> {
         let path = format!("/groups/{}/members/automation/migration-preview", seg(group_id));
         let query: Query = Query::new();
-        self.client.request_data(Method::Get, &path, &query, None)
+        self.client.request_data(Method::Get, &path, &query, None).map_err(|e| self.client.explain(e, "3.140.0", "3.139.0"))
     }
 
     /// Update or activate a membership automation
@@ -15688,6 +15717,7 @@ impl<'a> GroupsMembersAutomationResource<'a> {
     /// `PATCH /groups/{groupId}/members/automation`
     ///
     /// Requires the current revision and increments it after updating. The target group is immutable. Activation requires legacy automatic membership to be disabled for the target group. New migration warnings require explicit acknowledgement. Previously saved migration notes are retained when omitted from the replacement definition.
+    /// Since ChurchTools 3.140.0.
     ///
     /// # Example
     ///
@@ -15709,7 +15739,7 @@ impl<'a> GroupsMembersAutomationResource<'a> {
         let path = format!("/groups/{}/members/automation", seg(group_id));
         let query: Query = Query::new();
         let body = serde_json::to_value(body).expect("request body serializes");
-        self.client.request_data(Method::Patch, &path, &query, Some(&body))
+        self.client.request_data(Method::Patch, &path, &query, Some(&body)).map_err(|e| self.client.explain(e, "3.140.0", "3.139.0"))
     }
 
 }
@@ -15726,6 +15756,7 @@ impl<'a> GroupsMembersAutomationControlsResource<'a> {
     /// `GET /groups/{groupId}/members/automation/controls`
     ///
     /// Returns ownership records ordered by descending ID, including persistent exclusions.
+    /// Since ChurchTools 3.140.0.
     ///
     /// Use [`Self::list_with`] to pass query parameters.
     ///
@@ -15753,10 +15784,11 @@ impl<'a> GroupsMembersAutomationControlsResource<'a> {
     /// `GET /groups/{groupId}/members/automation/controls`
     ///
     /// Returns ownership records ordered by descending ID, including persistent exclusions.
+    /// Since ChurchTools 3.140.0.
     pub fn list_with(&self, group_id: impl Display, query: &GetGroupsGroupIdMembersAutomationControlsQuery) -> Result<Vec<models::MembershipAutomationControl>> {
         let path = format!("/groups/{}/members/automation/controls", seg(group_id));
         let query: Query = query.to_query();
-        self.client.collect_pages(&path, query)
+        self.client.collect_pages(&path, query).map_err(|e| self.client.explain(e, "3.140.0", "3.139.0"))
     }
 
     /// List membership automation controls
@@ -15765,7 +15797,7 @@ impl<'a> GroupsMembersAutomationControlsResource<'a> {
     /// Breaking off early saves the remaining requests.
     pub fn list_iter(&self, group_id: impl Display, query: &GetGroupsGroupIdMembersAutomationControlsQuery) -> Items<models::MembershipAutomationControl> {
         let path = format!("/groups/{}/members/automation/controls", seg(group_id));
-        self.client.items(&path, query.to_query())
+        self.client.items(&path, query.to_query()).since("3.140.0", "3.139.0")
     }
 
     /// Adopt, exclude or resume management for a person
@@ -15773,6 +15805,7 @@ impl<'a> GroupsMembersAutomationControlsResource<'a> {
     /// `PUT /groups/{groupId}/members/automation/controls/{personId}`
     ///
     /// `adopt` takes ownership of an existing membership. `exclude` persists an exclusion even without a membership, preventing later automatic changes. `resume` requires a control and re-enables management, linking any current membership. These actions do not modify the membership itself. Existing manual memberships are otherwise preserved by automation runs.
+    /// Since ChurchTools 3.140.0.
     ///
     /// # Example
     ///
@@ -15794,7 +15827,7 @@ impl<'a> GroupsMembersAutomationControlsResource<'a> {
         let path = format!("/groups/{}/members/automation/controls/{}", seg(group_id), seg(person_id));
         let query: Query = Query::new();
         let body = serde_json::to_value(body).expect("request body serializes");
-        self.client.request_data(Method::Put, &path, &query, Some(&body))
+        self.client.request_data(Method::Put, &path, &query, Some(&body)).map_err(|e| self.client.explain(e, "3.140.0", "3.139.0"))
     }
 
 }
@@ -15811,6 +15844,7 @@ impl<'a> GroupsMembersAutomationRunsResource<'a> {
     /// `POST /groups/{groupId}/members/automation/runs`
     ///
     /// Preview and apply share the evaluator and change planner. Preview does not change memberships or ownership. Apply requires an active automation; retired automations cannot run. Without personIds, all non-system persons are considered. Unknown decisions preserve current membership. The response contains a terminal run status, including failures. Earlier committed chunks may survive cancellation or failure; inspect summary and rerun safely from the beginning after resolving the cause.
+    /// Since ChurchTools 3.140.0.
     ///
     /// # Example
     ///
@@ -15833,7 +15867,7 @@ impl<'a> GroupsMembersAutomationRunsResource<'a> {
         let path = format!("/groups/{}/members/automation/runs", seg(group_id));
         let query: Query = Query::new();
         let body = serde_json::to_value(body).expect("request body serializes");
-        self.client.request_data(Method::Post, &path, &query, Some(&body))
+        self.client.request_data(Method::Post, &path, &query, Some(&body)).map_err(|e| self.client.explain(e, "3.140.0", "3.139.0"))
     }
 
     /// Get a membership automation run
@@ -15841,6 +15875,7 @@ impl<'a> GroupsMembersAutomationRunsResource<'a> {
     /// `GET /groups/{groupId}/members/automation/runs/{runId}`
     ///
     /// Returns the definition snapshot, status and bounded summary of this run.
+    /// Since ChurchTools 3.140.0.
     ///
     /// # Example
     ///
@@ -15857,7 +15892,7 @@ impl<'a> GroupsMembersAutomationRunsResource<'a> {
     pub fn get(&self, group_id: impl Display, run_id: impl Display) -> Result<models::MembershipAutomationRun> {
         let path = format!("/groups/{}/members/automation/runs/{}", seg(group_id), seg(run_id));
         let query: Query = Query::new();
-        self.client.request_data(Method::Get, &path, &query, None)
+        self.client.request_data(Method::Get, &path, &query, None).map_err(|e| self.client.explain(e, "3.140.0", "3.139.0"))
     }
 
     /// List runs of a membership automation
@@ -15865,6 +15900,7 @@ impl<'a> GroupsMembersAutomationRunsResource<'a> {
     /// `GET /groups/{groupId}/members/automation/runs`
     ///
     /// Returns runs ordered by descending ID.
+    /// Since ChurchTools 3.140.0.
     ///
     /// Use [`Self::list_with`] to pass query parameters.
     ///
@@ -15892,10 +15928,11 @@ impl<'a> GroupsMembersAutomationRunsResource<'a> {
     /// `GET /groups/{groupId}/members/automation/runs`
     ///
     /// Returns runs ordered by descending ID.
+    /// Since ChurchTools 3.140.0.
     pub fn list_with(&self, group_id: impl Display, query: &GetGroupsGroupIdMembersAutomationRunsQuery) -> Result<Vec<models::MembershipAutomationRun>> {
         let path = format!("/groups/{}/members/automation/runs", seg(group_id));
         let query: Query = query.to_query();
-        self.client.collect_pages(&path, query)
+        self.client.collect_pages(&path, query).map_err(|e| self.client.explain(e, "3.140.0", "3.139.0"))
     }
 
     /// List runs of a membership automation
@@ -15904,7 +15941,7 @@ impl<'a> GroupsMembersAutomationRunsResource<'a> {
     /// Breaking off early saves the remaining requests.
     pub fn list_iter(&self, group_id: impl Display, query: &GetGroupsGroupIdMembersAutomationRunsQuery) -> Items<models::MembershipAutomationRun> {
         let path = format!("/groups/{}/members/automation/runs", seg(group_id));
-        self.client.items(&path, query.to_query())
+        self.client.items(&path, query.to_query()).since("3.140.0", "3.139.0")
     }
 
 }
@@ -17673,6 +17710,7 @@ impl<'a> LogsResource<'a> {
     /// `GET /logs/domain-types`
     ///
     /// Returns distinct nonempty technical domain types present in visible logs, alphabetically ordered. Requires "view logfile" permission and applies the same hidden-person visibility rules as `/logs`. Log level `0` is excluded. Discovery is not restricted by pagination or date.
+    /// Since ChurchTools 3.140.0.
     ///
     /// # Example
     ///
@@ -17690,7 +17728,7 @@ impl<'a> LogsResource<'a> {
     pub fn list_domain_types(&self) -> Result<Vec<String>> {
         let path = "/logs/domain-types".to_owned();
         let query: Query = Query::new();
-        self.client.request_data(Method::Get, &path, &query, None)
+        self.client.request_data(Method::Get, &path, &query, None).map_err(|e| self.client.explain(e, "3.140.0", "3.139.0"))
     }
 
 }
@@ -18449,6 +18487,7 @@ impl<'a> PermissionsResource<'a> {
     /// `GET /permissions/overview`
     ///
     /// Requires "administer persons" in `churchcore`. Returns up to three targets per category, ranked by distinct permission keys descending, with domain ID as a stable tie-breaker. Totals count all authorized targets, not just the preview. Persons must have a direct grant and their counts include effective indirect global permissions. Group roles include their role-template grants, minus matching revocations. Public permissions are direct grants for person -1. Multiple selections and direct/deep assignments of the same key count once.
+    /// Since ChurchTools 3.139.0.
     ///
     /// # Example
     ///
@@ -18465,7 +18504,7 @@ impl<'a> PermissionsResource<'a> {
     pub fn get_overview(&self) -> Result<models::GetPermissionsOverviewData> {
         let path = "/permissions/overview".to_owned();
         let query: Query = Query::new();
-        self.client.request_data(Method::Get, &path, &query, None)
+        self.client.request_data(Method::Get, &path, &query, None).map_err(|e| self.client.explain(e, "3.139.0", "3.138.3"))
     }
 
     /// List permissions for a domain object
@@ -18583,6 +18622,7 @@ impl<'a> PermissionsResource<'a> {
     /// `POST /permissions/promote`
     ///
     /// Promotes one selected global permission grant to a target that must be a higher assignment target for every source. Atomically adds the grant while preserving the target's other selections, and removes only selected direct source grants newly covered indirectly. Revocations, other selections and deep grants are retained. For maximum-level permissions, only the exact selected stored level is removed if covered; other lower levels are retained. Requires "administer persons" in churchcore and authority to change the affected assignments; locked-permission restrictions apply. Any failure leaves all assignments unchanged.
+    /// Since ChurchTools 3.139.0.
     ///
     /// # Example
     ///
@@ -18613,7 +18653,7 @@ impl<'a> PermissionsResource<'a> {
         let path = "/permissions/promote".to_owned();
         let query: Query = Query::new();
         let body = serde_json::to_value(body).expect("request body serializes");
-        self.client.request(Method::Post, &path, &query, Some(&body)).map(|_| ())
+        self.client.request(Method::Post, &path, &query, Some(&body)).map_err(|e| self.client.explain(e, "3.139.0", "3.138.3")).map(|_| ())
     }
 
     /// Save a raw permission assignment
@@ -18740,6 +18780,7 @@ impl<'a> PermissionsAssignmentTargetsHigherLevelsResource<'a> {
     /// `POST /permissions/assignment-targets/higher-levels/query`
     ///
     /// Requires "administer persons" in churchcore. Returns deduplicated higher assignment targets with indexes into the input sources. For persons, these are effective direct-membership group roles, their group-type role templates, and the current status. System users do not inherit status permissions. Archived persons have no higher targets. A concrete group role has its associated group-type role template as its higher target; statuses and group-type role templates have none.
+    /// Since ChurchTools 3.139.0.
     ///
     /// # Example
     ///
@@ -18766,7 +18807,7 @@ impl<'a> PermissionsAssignmentTargetsHigherLevelsResource<'a> {
         let path = "/permissions/assignment-targets/higher-levels/query".to_owned();
         let query: Query = Query::new();
         let body = serde_json::to_value(body).expect("request body serializes");
-        self.client.request_data(Method::Post, &path, &query, Some(&body))
+        self.client.request_data(Method::Post, &path, &query, Some(&body)).map_err(|e| self.client.explain(e, "3.139.0", "3.138.3"))
     }
 
 }
@@ -18783,6 +18824,7 @@ impl<'a> PermissionsAssignmentTargetsPersonSummaryResource<'a> {
     /// `POST /permissions/assignment-targets/person-summary/query`
     ///
     /// Requires "administer persons" in churchcore. Counts distinct active, non-archived persons reached by each target and by the union of all targets. Memberships must be active; groups must be non-archived and have the permissions feature enabled. System users are excluded from status reach. Results retain input order and duplicate targets. These counts describe target reach, not newly granted concrete permissions.
+    /// Since ChurchTools 3.139.0.
     ///
     /// # Example
     ///
@@ -18808,7 +18850,7 @@ impl<'a> PermissionsAssignmentTargetsPersonSummaryResource<'a> {
         let path = "/permissions/assignment-targets/person-summary/query".to_owned();
         let query: Query = Query::new();
         let body = serde_json::to_value(body).expect("request body serializes");
-        self.client.request_data(Method::Post, &path, &query, Some(&body))
+        self.client.request_data(Method::Post, &path, &query, Some(&body)).map_err(|e| self.client.explain(e, "3.139.0", "3.138.3"))
     }
 
 }
@@ -19188,6 +19230,7 @@ impl<'a> PermissionsOriginsGlobalResource<'a> {
     /// `GET /permissions/origins/global/{domainType}/{domainId}`
     ///
     /// Requires "administer persons" in churchcore. Combines the target's direct global grants with the public-user baseline from person `-1`. Includes directValue, indirectValue and redundantDataIds from the shared assignment metadata calculation. Group-type-role origins have no groupId when explaining the template itself. Group-internal permissions and parent-group inheritance are excluded. Unknown targets have no origins.
+    /// Since ChurchTools 3.139.0.
     ///
     /// # Example
     ///
@@ -19204,7 +19247,7 @@ impl<'a> PermissionsOriginsGlobalResource<'a> {
     pub fn get(&self, domain_type: impl Display, domain_id: impl Display) -> Result<models::GetPermissionsOriginsGlobalDomainTypeDomainIdData> {
         let path = format!("/permissions/origins/global/{}/{}", seg(domain_type), seg(domain_id));
         let query: Query = Query::new();
-        self.client.request_data(Method::Get, &path, &query, None)
+        self.client.request_data(Method::Get, &path, &query, None).map_err(|e| self.client.explain(e, "3.139.0", "3.138.3"))
     }
 
 }
@@ -19221,6 +19264,7 @@ impl<'a> PermissionsOriginsGlobalGroupRolesResource<'a> {
     /// `GET /permissions/origins/global/group-roles/{groupRoleId}`
     ///
     /// Requires "administer persons" in churchcore. Combines direct role grants and the group-type role template with allowed revocations applied, plus the public-user baseline from person `-1`. Includes directValue, indirectValue and redundantDataIds, using the same calculation as assignment-target statistics. Unknown IDs return an empty permissions array. Deep grants describe propagation, not upstream inheritance. Roles of archived groups retain inspectable configuration and template inheritance.
+    /// Since ChurchTools 3.139.0.
     ///
     /// # Example
     ///
@@ -19237,7 +19281,7 @@ impl<'a> PermissionsOriginsGlobalGroupRolesResource<'a> {
     pub fn get(&self, group_role_id: impl Display) -> Result<models::GetPermissionsOriginsGlobalGroupRolesGroupRoleIdData> {
         let path = format!("/permissions/origins/global/group-roles/{}", seg(group_role_id));
         let query: Query = Query::new();
-        self.client.request_data(Method::Get, &path, &query, None)
+        self.client.request_data(Method::Get, &path, &query, None).map_err(|e| self.client.explain(e, "3.139.0", "3.138.3"))
     }
 
 }
@@ -20049,6 +20093,7 @@ impl<'a> PersonsResource<'a> {
     /// `POST /persons/{personId}/activate`
     ///
     /// Enables the person's account. Requires "simulate persons" permission and visibility of the person. Does not restore credentials or permissions removed by deactivation. Records the status change in person history; an already active account produces no additional history entry.
+    /// Since ChurchTools 3.139.0.
     ///
     /// # Example
     ///
@@ -20064,7 +20109,7 @@ impl<'a> PersonsResource<'a> {
     pub fn activate(&self, person_id: impl Display) -> Result<()> {
         let path = format!("/persons/{}/activate", seg(person_id));
         let query: Query = Query::new();
-        self.client.request(Method::Post, &path, &query, None).map(|_| ())
+        self.client.request(Method::Post, &path, &query, None).map_err(|e| self.client.explain(e, "3.139.0", "3.138.3")).map(|_| ())
     }
 
     /// Archive a person
@@ -20142,6 +20187,7 @@ impl<'a> PersonsResource<'a> {
     /// `POST /persons/{personId}/deactivate`
     ///
     /// Disables the person's account, removes their individual permissions and password, invalidates sessions, and revokes login tokens and login links. Requires "simulate persons" permission and visibility of the person. Super administrators cannot be deactivated. Records the status change in person history; an already inactive account is cleaned up again without an additional history entry. This does not archive the person.
+    /// Since ChurchTools 3.139.0.
     ///
     /// # Example
     ///
@@ -20157,7 +20203,7 @@ impl<'a> PersonsResource<'a> {
     pub fn deactivate(&self, person_id: impl Display) -> Result<()> {
         let path = format!("/persons/{}/deactivate", seg(person_id));
         let query: Query = Query::new();
-        self.client.request(Method::Post, &path, &query, None).map(|_| ())
+        self.client.request(Method::Post, &path, &query, None).map_err(|e| self.client.explain(e, "3.139.0", "3.138.3")).map(|_| ())
     }
 
     /// Delete person
@@ -20343,6 +20389,7 @@ impl<'a> PersonsResource<'a> {
     /// `GET /persons/{personId}/consentstatus`
     ///
     /// Returns the authenticated person's persisted consent status independently of general person-field visibility. Only that person may read it, even for administrators; simulation is forbidden. No birthday, consent dates, or relationship data are exposed. A missing stored consent is explicitly false. Clients must not infer acceptance from missing fields or from an unavailable endpoint on older servers. This endpoint must be deployed before clients require this contract.
+    /// Since ChurchTools 3.139.0.
     ///
     /// # Example
     ///
@@ -20359,7 +20406,7 @@ impl<'a> PersonsResource<'a> {
     pub fn get_consentstatus(&self, person_id: impl Display) -> Result<models::GetPersonsPersonIdConsentstatusData> {
         let path = format!("/persons/{}/consentstatus", seg(person_id));
         let query: Query = Query::new();
-        self.client.request_data(Method::Get, &path, &query, None)
+        self.client.request_data(Method::Get, &path, &query, None).map_err(|e| self.client.explain(e, "3.139.0", "3.138.3"))
     }
 
     /// Generate a personal data sheet PDF
@@ -20875,6 +20922,7 @@ impl<'a> PersonsResource<'a> {
     /// `POST /persons/{personId}/unarchive`
     ///
     /// Restores a person from the archive. Requires "push/pull archive" permission and visibility of the person. Super administrators cannot be restored. Records the change in person history. An already unarchived person is a successful no-op. Account activation is unchanged.
+    /// Since ChurchTools 3.139.0.
     ///
     /// # Example
     ///
@@ -20890,7 +20938,7 @@ impl<'a> PersonsResource<'a> {
     pub fn unarchive(&self, person_id: impl Display) -> Result<()> {
         let path = format!("/persons/{}/unarchive", seg(person_id));
         let query: Query = Query::new();
-        self.client.request(Method::Post, &path, &query, None).map(|_| ())
+        self.client.request(Method::Post, &path, &query, None).map_err(|e| self.client.explain(e, "3.139.0", "3.138.3")).map(|_| ())
     }
 
     /// Accept the current person's confidentiality agreement
@@ -22923,6 +22971,7 @@ impl<'a> PostsResource<'a> {
     /// `PUT /posts/seen`
     ///
     /// Marks local posts as seen by the authenticated person. Repeated requests preserve the first seen timestamp. All posts must be visible to the caller, published, unexpired and unbanned; otherwise no markers are written. Does not mark posts as read for other people or track external posts.
+    /// Since ChurchTools 3.139.0.
     ///
     /// # Example
     ///
@@ -22943,7 +22992,7 @@ impl<'a> PostsResource<'a> {
         let path = "/posts/seen".to_owned();
         let query: Query = Query::new();
         let body = serde_json::to_value(body).expect("request body serializes");
-        self.client.request(Method::Put, &path, &query, Some(&body)).map(|_| ())
+        self.client.request(Method::Put, &path, &query, Some(&body)).map_err(|e| self.client.explain(e, "3.139.0", "3.138.3")).map(|_| ())
     }
 
 }
@@ -24363,6 +24412,7 @@ impl<'a> ResetPasswordResource<'a> {
     /// `POST /reset-password/session`
     ///
     /// Exchanges a valid password-reset token for a restricted session and invalidates the token. The session can then set the new password through PUT /persons/{personId}/password.
+    /// Since ChurchTools 3.139.0.
     ///
     /// # Example
     ///
@@ -24383,7 +24433,7 @@ impl<'a> ResetPasswordResource<'a> {
         let path = "/reset-password/session".to_owned();
         let query: Query = Query::new();
         let body = serde_json::to_value(body).expect("request body serializes");
-        self.client.request(Method::Post, &path, &query, Some(&body)).map(|_| ())
+        self.client.request(Method::Post, &path, &query, Some(&body)).map_err(|e| self.client.explain(e, "3.139.0", "3.138.3")).map(|_| ())
     }
 
 }
@@ -25427,6 +25477,7 @@ impl<'a> SecurityLevelsResource<'a> {
     /// `POST /securitylevels/renumber`
     ///
     /// Renumbers security levels atomically to create gaps for inserting new levels, preserving their relative order. Updates internal security-level references and permissions. External integrations must refresh stored security-level IDs after this operation. Requires "edit masterdata" in "churchdb". Returns `403` without changing data if group-member-field thresholds or security-level grants reference unknown levels. Valid sentinel values remain unchanged, including grants stored as `-1` for unrestricted access.
+    /// Since ChurchTools 3.138.3.
     ///
     /// # Example
     ///
@@ -25442,7 +25493,7 @@ impl<'a> SecurityLevelsResource<'a> {
     pub fn renumber(&self) -> Result<()> {
         let path = "/securitylevels/renumber".to_owned();
         let query: Query = Query::new();
-        self.client.request(Method::Post, &path, &query, None).map(|_| ())
+        self.client.request(Method::Post, &path, &query, None).map_err(|e| self.client.explain(e, "3.138.3", "3.138.1")).map(|_| ())
     }
 
 }
@@ -26441,6 +26492,7 @@ impl<'a> SongsArrangementsFilesResource<'a> {
     /// `POST /songs/{songId}/arrangements/{arrangementId}/files/ccli`
     ///
     /// Imports SongSelect content using the song's stored CCLI number. Requires "use ccli" and "edit songcategory" permission for the song's category. `lyrics` creates both `.txt` and `.sng` files; `chordSheet` creates a PDF; `chordPro` creates a `.chordpro` file.
+    /// Since ChurchTools 3.139.0.
     ///
     /// # Example
     ///
@@ -26462,7 +26514,7 @@ impl<'a> SongsArrangementsFilesResource<'a> {
         let path = format!("/songs/{}/arrangements/{}/files/ccli", seg(song_id), seg(arrangement_id));
         let query: Query = Query::new();
         let body = serde_json::to_value(body).expect("request body serializes");
-        self.client.request_data(Method::Post, &path, &query, Some(&body))
+        self.client.request_data(Method::Post, &path, &query, Some(&body)).map_err(|e| self.client.explain(e, "3.139.0", "3.138.3"))
     }
 
     /// Create a transposed arrangement audio file
@@ -28804,6 +28856,7 @@ impl<'a> TagsResource<'a> {
     /// `PUT /tags/{domainType}/{domainId}`
     ///
     /// Atomically replaces the object's entire tag selection with existing tags from the same domain. An empty list removes all assignments, retaining the tags themselves. Duplicate IDs, including mixed integer and string representations of the same ID, reject the entire request with 400. Unknown tag IDs or IDs from another domain reject the entire request with 400. A missing target object returns 404. Requires the domain's tag-view and assignment rights for the target, not tag administration rights. Returns the saved tags sorted by name. Concurrent replacements are not serialized per object; clients must coordinate concurrent edits.
+    /// Since ChurchTools 3.140.0.
     ///
     /// # Example
     ///
@@ -28826,7 +28879,7 @@ impl<'a> TagsResource<'a> {
         let path = format!("/tags/{}/{}", seg(domain_type), seg(domain_id));
         let query: Query = Query::new();
         let body = serde_json::to_value(body).expect("request body serializes");
-        self.client.request_data(Method::Put, &path, &query, Some(&body))
+        self.client.request_data(Method::Put, &path, &query, Some(&body)).map_err(|e| self.client.explain(e, "3.140.0", "3.139.0"))
     }
 
     /// Replace tag properties
@@ -29036,6 +29089,7 @@ impl<'a> TriggersResource<'a> {
     /// `POST /triggers`
     ///
     /// Returns the registered routine triggers for one or more domain types. Trigger keys are persisted on routines and identify the event that starts a run.
+    /// Since ChurchTools 3.139.0.
     ///
     /// # Example
     ///
@@ -29058,7 +29112,7 @@ impl<'a> TriggersResource<'a> {
         let path = "/triggers".to_owned();
         let query: Query = Query::new();
         let body = serde_json::to_value(body).expect("request body serializes");
-        self.client.request_data(Method::Post, &path, &query, Some(&body))
+        self.client.request_data(Method::Post, &path, &query, Some(&body)).map_err(|e| self.client.explain(e, "3.139.0", "3.138.3"))
     }
 
 }

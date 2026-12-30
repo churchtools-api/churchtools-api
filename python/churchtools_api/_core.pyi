@@ -14,8 +14,14 @@ class Client:
     def login_with_password(self, username: str, password: str) -> Client: ...
     @property
     def api_url(self) -> str: ...
+    def server_version(self) -> _t.Tuple[str, _t.Optional[str]]: ...
     def request(
-        self, method: str, path: str, query: _t.List[_t.Tuple[str, str]], body: _t.Optional[str] = None
+        self,
+        method: str,
+        path: str,
+        query: _t.List[_t.Tuple[str, str]],
+        body: _t.Optional[str] = None,
+        since: _t.Optional[_t.Tuple[str, str]] = None,
     ) -> bytes: ...
     def request_multipart(
         self,
@@ -25,8 +31,11 @@ class Client:
         form: _t.List[_t.Tuple[str, str]],
         file_field: str,
         files: _t.List[_t.Tuple[str, bytes, str]],
+        since: _t.Optional[_t.Tuple[str, str]] = None,
     ) -> bytes: ...
-    def pages(self, path: str, query: _t.List[_t.Tuple[str, str]], prefetch: bool = True) -> Pages: ...
+    def pages(
+        self, path: str, query: _t.List[_t.Tuple[str, str]], prefetch: bool = True, since: _t.Optional[_t.Tuple[str, str]] = None
+    ) -> Pages: ...
 
 class Pages:
     def __iter__(self) -> Pages: ...

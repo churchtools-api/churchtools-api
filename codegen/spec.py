@@ -234,6 +234,8 @@ class Field_:
     doc: str
     deprecated: bool
     example: object = None
+    since: str = ""  # ChurchTools version that introduced the field, if newer than the model (compat.py)
+    removed: str = ""  # ChurchTools version that dropped the field; it is kept for older servers
 
 
 @dataclass
@@ -414,6 +416,7 @@ class Param:
     doc: str
     example: object = None
     deprecated: bool = False
+    since: str = ""  # ChurchTools version that introduced the parameter, if newer than the operation
 
 
 @dataclass
@@ -437,6 +440,8 @@ class Op:
     upload: tuple[str, list[Field_], bool] | None = None
     chain: tuple[str, ...] = ()
     name: str = ""
+    since: str = ""  # ChurchTools version that introduced the operation, if newer than the baseline (compat.py)
+    missing_in: str = ""  # with `since`: the newest stored version that does not have the operation
 
 
 def collect_ops(spec: dict, schemas: Schemas) -> list[Op]:

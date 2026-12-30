@@ -53,6 +53,12 @@ Für eine neue ChurchTools-Version lädt `python3 codegen/generate.py --refresh`
 Tests, was sich geändert hat. Die Spec liegt komprimiert in `codegen/spec/openapi.json.xz`, Version und Build in
 `codegen/spec/info.json`.
 
+Die Specs früherer Versionen liegen in `codegen/spec/history/` (`--refresh` legt die bisherige dort ab). Der Generator
+gleicht die aktuelle Spec mit ihnen ab (`codegen/compat.py`), damit der Client auch gegen ältere Server funktioniert,
+und vergleicht das Ergebnis mit der veröffentlichten Oberfläche in `codegen/spec/surface.json` (`codegen/surface.py`),
+damit eine neue Spec bestehenden Code nicht unbemerkt bricht. Die Regeln dazu stehen in
+[`AGENTS.md`](../AGENTS.md) unter „Langfristige Kompatibilität“.
+
 Ob es eine neue Version gibt, prüft `.github/workflows/upstream.yml` täglich mit `codegen/check_upstream.py`: Hat die
 Demo-Instanz (`demo.church.tools`, ohne Anmeldung) eine andere Version oder einen anderen Build **und** unterscheidet
 sich ihre Spec von der gespeicherten (als JSON verglichen), legt der Workflow ein Issue mit Label
