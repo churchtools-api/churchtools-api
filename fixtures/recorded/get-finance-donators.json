@@ -62,7 +62,8 @@
     "donationReceiptRecipientEmail": null,
     "donationReceiptAccessLocked": false,
     "donationReceiptEmailApproved": false,
-    "hasDonationReceiptEmail": false
+    "hasDonationReceiptEmail": false,
+    "hasExpenseDonation": false
    },
    {
     "persons": [
@@ -113,7 +114,8 @@
     "donationReceiptRecipientEmail": null,
     "donationReceiptAccessLocked": false,
     "donationReceiptEmailApproved": false,
-    "hasDonationReceiptEmail": false
+    "hasDonationReceiptEmail": false,
+    "hasExpenseDonation": false
    },
    {
     "persons": [
@@ -164,7 +166,8 @@
     "donationReceiptRecipientEmail": null,
     "donationReceiptAccessLocked": false,
     "donationReceiptEmailApproved": false,
-    "hasDonationReceiptEmail": false
+    "hasDonationReceiptEmail": false,
+    "hasExpenseDonation": false
    },
    {
     "persons": [
@@ -215,7 +218,8 @@
     "donationReceiptRecipientEmail": null,
     "donationReceiptAccessLocked": false,
     "donationReceiptEmailApproved": false,
-    "hasDonationReceiptEmail": false
+    "hasDonationReceiptEmail": false,
+    "hasExpenseDonation": false
    }
   ],
   "meta": {
