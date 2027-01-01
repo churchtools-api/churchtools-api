@@ -199,6 +199,7 @@
   "feature_advent_search": true,
   "privacy_policy_minimum_age": 16,
   "person_duplicate_name_matching_enabled": true,
-  "feature_probe_automations": true
+  "feature_probe_automations": true,
+  "feature_translation_result_cache": true
  }
 }
