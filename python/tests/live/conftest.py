@@ -63,10 +63,12 @@ class Recorder:
         self.last_request = {"method": method, "path": path, "query": query, "body": json.loads(body) if body else None}
         self.last_body = None
 
-    def request(self, method: str, path: str, query: list[tuple[str, str]], body: str | None = None) -> bytes:
+    def request(
+        self, method: str, path: str, query: list[tuple[str, str]], body: str | None = None, since: str | None = None
+    ) -> bytes:
         self._remember(method, path, query, body)
         try:
-            data = _t.cast(bytes, self.core.request(method, path, query, body))
+            data = _t.cast(bytes, self.core.request(method, path, query, body, since))
         except ct.ApiError as e:
             self.log.append((method, path, e.status, self.context))
             raise
@@ -94,10 +96,11 @@ class Recorder:
         form: list[tuple[str, str]],
         file_field: str,
         files: list[tuple[str, bytes, str]],
+        since: str | None = None,
     ) -> bytes:
         self._remember(method, path, query, None)
         try:
-            data = _t.cast(bytes, self.core.request_multipart(method, path, query, form, file_field, files))
+            data = _t.cast(bytes, self.core.request_multipart(method, path, query, form, file_field, files, since))
         except ct.ApiError as e:
             self.log.append((method, path, e.status, self.context))
             raise
@@ -106,9 +109,11 @@ class Recorder:
         self._record_scenario_call(method, path)
         return data
 
-    def pages(self, path: str, query: list[tuple[str, str]], prefetch: bool = True) -> _t.Iterator[bytes]:
+    def pages(
+        self, path: str, query: list[tuple[str, str]], prefetch: bool = True, since: str | None = None
+    ) -> _t.Iterator[bytes]:
         self._remember("GET", path, query, None)
-        for page in self.core.pages(path, query, prefetch):
+        for page in self.core.pages(path, query, prefetch, since):
             self.last_body = page
             yield page
 
