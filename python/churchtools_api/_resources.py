@@ -3755,7 +3755,7 @@ class SongsArrangementsFilesResource(Resource):
         song_id: int,
         arrangement_id: int,
         *,
-        body: _t.Union[models.PostSongsSongIdArrangementsArrangementIdFilesCcliBodyVariant1, models.PostSongsSongIdArrangementsArrangementIdFilesCcliBodyVariant2, models.PostSongsSongIdArrangementsArrangementIdFilesCcliBodyVariant3],
+        body: _t.Union[models.PostSongsSongIdArrangementsArrangementIdFilesCcliBodyLyrics, models.PostSongsSongIdArrangementsArrangementIdFilesCcliBodyChordSheet, models.PostSongsSongIdArrangementsArrangementIdFilesCcliBodyChordPro],
         extra_query: _t.Optional[_t.Mapping[str, _t.Any]] = None,
     ) -> _t.List[models.CtFile]:
         """
@@ -3775,7 +3775,7 @@ class SongsArrangementsFilesResource(Resource):
             for file in client.songs.arrangements.files.ccli(
                 42,
                 42,
-                body=ct.models.PostSongsSongIdArrangementsArrangementIdFilesCcliBodyVariant1.model_validate({"type": "lyrics"}),
+                body=ct.models.PostSongsSongIdArrangementsArrangementIdFilesCcliBodyLyrics.model_validate({"type": "lyrics"}),
             ):
                 print(file.name)
         """
@@ -11446,7 +11446,7 @@ class GroupsMemberFieldsResource(Resource):
         group_id: int,
         *,
         extra_query: _t.Optional[_t.Mapping[str, _t.Any]] = None,
-    ) -> _t.List[_t.Union[models.GetGroupsGroupIdMemberfieldsDataItemVariant1, models.GetGroupsGroupIdMemberfieldsDataItemVariant2]]:
+    ) -> _t.List[_t.Union[models.GetGroupsGroupIdMemberfieldsDataItemPerson, models.GetGroupsGroupIdMemberfieldsDataItemGroup]]:
         """
         List configured membership and person fields
 
@@ -11462,7 +11462,7 @@ class GroupsMemberFieldsResource(Resource):
             for member_field in client.groups.member_fields.list(42):
                 print(member_field)
         """
-        return _t.cast(_t.List[_t.Union[models.GetGroupsGroupIdMemberfieldsDataItemVariant1, models.GetGroupsGroupIdMemberfieldsDataItemVariant2]], self._call('GET', f"/groups/{_seg(group_id)}/memberfields", _query([], extra_query), None, _t.List[_t.Union[models.GetGroupsGroupIdMemberfieldsDataItemVariant1, models.GetGroupsGroupIdMemberfieldsDataItemVariant2]], envelope=True))
+        return _t.cast(_t.List[_t.Union[models.GetGroupsGroupIdMemberfieldsDataItemPerson, models.GetGroupsGroupIdMemberfieldsDataItemGroup]], self._call('GET', f"/groups/{_seg(group_id)}/memberfields", _query([], extra_query), None, _t.List[_t.Union[models.GetGroupsGroupIdMemberfieldsDataItemPerson, models.GetGroupsGroupIdMemberfieldsDataItemGroup]], envelope=True))
 
 
 class GroupsMembersResource(Resource):

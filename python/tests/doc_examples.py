@@ -5249,7 +5249,7 @@ def example_post_songs_songid_arrangements_arrangementid_files_ccli(client: ct.C
     for file in client.songs.arrangements.files.ccli(
         42,
         42,
-        body=ct.models.PostSongsSongIdArrangementsArrangementIdFilesCcliBodyVariant1.model_validate({"type": "lyrics"}),
+        body=ct.models.PostSongsSongIdArrangementsArrangementIdFilesCcliBodyLyrics.model_validate({"type": "lyrics"}),
     ):
         print(file.name)
 

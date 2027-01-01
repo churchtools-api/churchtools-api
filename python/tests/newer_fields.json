@@ -142,9 +142,11 @@
  "MembershipAutomationRunSummary": [
   "rules"
  ],
- "MembershipAutomationStatusPolicyByRoleValueVariant1Variant3": [
-  "ifUnclaimed",
-  "values"
+ "MembershipAutomationStatusPolicyByRoleValueVariant1Remove": [
+  "ifUnclaimed"
+ ],
+ "MembershipAutomationStatusPolicyByRoleValueVariant1Update": [
+  "ifUnclaimed"
  ],
  "PatchGroupsIdBody": [
   "defaultPostSummaryWithoutAccount"
@@ -167,31 +169,31 @@
   "createdPerson",
   "modifiedPerson"
  ],
- "PermissionPersonWithOriginsOriginsItemVariant1": [
+ "PermissionPersonWithOriginsOriginsItemGroupRole": [
   "contributesUnrestricted",
   "unrestricted"
  ],
- "PermissionPersonWithOriginsOriginsItemVariant2": [
+ "PermissionPersonWithOriginsOriginsItemGroupTypeRole": [
   "contributesUnrestricted",
   "unrestricted"
  ],
- "PermissionPersonWithOriginsOriginsItemVariant3": [
+ "PermissionPersonWithOriginsOriginsItemLoggedIn": [
   "contributesUnrestricted",
   "unrestricted"
  ],
- "PermissionPersonWithOriginsOriginsItemVariant4": [
+ "PermissionPersonWithOriginsOriginsItemPerson": [
   "contributesUnrestricted",
   "unrestricted"
  ],
- "PermissionPersonWithOriginsOriginsItemVariant5": [
+ "PermissionPersonWithOriginsOriginsItemPublicUser": [
   "contributesUnrestricted",
   "unrestricted"
  ],
- "PermissionPersonWithOriginsOriginsItemVariant6": [
+ "PermissionPersonWithOriginsOriginsItemStatus": [
   "contributesUnrestricted",
   "unrestricted"
  ],
- "PermissionPersonWithOriginsOriginsItemVariant7": [
+ "PermissionPersonWithOriginsOriginsItemSuperAdmin": [
   "contributesUnrestricted",
   "unrestricted"
  ],

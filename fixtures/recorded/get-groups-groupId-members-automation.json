@@ -39,6 +39,11 @@
        "default": {
         "operation": "keep"
        }
+      },
+      "whenNoMatch": {
+       "default": {
+        "operation": "pass"
+       }
       }
      }
     ],
@@ -57,7 +62,8 @@
     "modifiedPerson": {
      "id": 1
     }
-   }
+   },
+   "configurationWarnings": []
   }
  }
 }

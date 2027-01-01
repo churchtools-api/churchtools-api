@@ -440,17 +440,9 @@
   }
  },
  "get-calendars-calendarId-appointments-appointmentId-ical": {
-  "outcome": "expected-error",
-  "reason": "Serverfehler 'is no valid URI' bei jedem getesteten Termin",
-  "call": "calendars.appointments.get_ical(49, 1665407)",
-  "status": 500,
-  "message": "HTTP 500: 'InvalidArgumentException: A server error occurred' (?:  is no valid URI)",
-  "request": {
-   "method": "GET",
-   "path": "/calendars/49/appointments/1665407/ical",
-   "query": [],
-   "body": null
-  }
+  "outcome": "ok",
+  "call": "calendars.appointments.get_ical(49, 1685204)",
+  "undocumented": {}
  },
  "get-calendars-calendarId-appointments-appointmentId-meetingrequests": {
   "outcome": "ok",
@@ -536,7 +528,8 @@
    "GetConfigResponse": [
     "ccp_url",
     "feature_charset",
-    "feature_markdown"
+    "feature_markdown",
+    "feature_translation_result_cache"
    ]
   }
  },

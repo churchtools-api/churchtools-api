@@ -25272,7 +25272,7 @@
   "deprecated": false,
   "paginated": false,
   "result": "data",
-  "result_type": "List[Union[GetGroupsGroupIdMemberfieldsDataItemVariant1, GetGroupsGroupIdMemberfieldsDataItemVariant2]]",
+  "result_type": "List[Union[GetGroupsGroupIdMemberfieldsDataItemPerson, GetGroupsGroupIdMemberfieldsDataItemGroup]]",
   "params": [
    {
     "kind": "path",
@@ -44041,7 +44041,7 @@
     "kind": "body",
     "wire": "",
     "py": "body",
-    "type": "Union[PostSongsSongIdArrangementsArrangementIdFilesCcliBodyVariant1, PostSongsSongIdArrangementsArrangementIdFilesCcliBodyVariant2, PostSongsSongIdArrangementsArrangementIdFilesCcliBodyVariant3]",
+    "type": "Union[PostSongsSongIdArrangementsArrangementIdFilesCcliBodyLyrics, PostSongsSongIdArrangementsArrangementIdFilesCcliBodyChordSheet, PostSongsSongIdArrangementsArrangementIdFilesCcliBodyChordPro]",
     "required": true,
     "enum": null,
     "default": null,

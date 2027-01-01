@@ -918,7 +918,7 @@ pub struct AddressSearchResult {
 
 /// Compact, domain-independent representation for displaying a link to a ChurchTools object. It is not the full resource returned by the object’s own API.
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
-pub struct AddressSearchResultDomainObjectVariant3 {
+pub struct AddressSearchResultDomainObjectCampusOrChurch {
     /// URL for the full API resource, if available. Some legacy domain implementations produce inconsistent URLs.
     #[serde(rename = "apiUrl", deserialize_with = "crate::lenient::opt_string", default, skip_serializing_if = "Option::is_none")]
     pub api_url: Option<String>,
@@ -12760,10 +12760,10 @@ pub struct GetGroupMemberstatusResponseItem {
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
-pub struct GetGroupsGroupIdMemberfieldsDataItemVariant1 {
-    /// A global person field configured for this group’s membership/signup UI. id identifies the configuration row; dbField.id identifies the underlying person field used in the /memberfields/person/{fieldId} path.
-    pub field: GroupMemberFieldPerson,
-    /// Allowed values: `person`.
+pub struct GetGroupsGroupIdMemberfieldsDataItemGroup {
+    /// A group-specific membership field definition. Values belong to a person’s membership in this group, rather than to the person globally.
+    pub field: GroupMemberFieldGroup,
+    /// Allowed values: `group`.
     #[serde(deserialize_with = "crate::lenient::string")]
     pub r#type: String,
     /// Fields not described by the spec, e.g. instance-specific DB fields.
@@ -12772,10 +12772,10 @@ pub struct GetGroupsGroupIdMemberfieldsDataItemVariant1 {
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
-pub struct GetGroupsGroupIdMemberfieldsDataItemVariant2 {
-    /// A group-specific membership field definition. Values belong to a person’s membership in this group, rather than to the person globally.
-    pub field: GroupMemberFieldGroup,
-    /// Allowed values: `group`.
+pub struct GetGroupsGroupIdMemberfieldsDataItemPerson {
+    /// A global person field configured for this group’s membership/signup UI. id identifies the configuration row; dbField.id identifies the underlying person field used in the /memberfields/person/{fieldId} path.
+    pub field: GroupMemberFieldPerson,
+    /// Allowed values: `person`.
     #[serde(deserialize_with = "crate::lenient::string")]
     pub r#type: String,
     /// Fields not described by the spec, e.g. instance-specific DB fields.
@@ -17976,26 +17976,33 @@ pub struct MembershipAutomationRule {
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
-pub struct MembershipAutomationRuleWhenAbsentVariant2 {
+pub struct MembershipAutomationRuleWhenAbsentAddOrUpdate {
+    /// Allowed values: `add`, `update`.
     #[serde(deserialize_with = "crate::lenient::string")]
     pub operation: String,
     /// Omitted values preserve current values on update and use normal defaults on creation. Null explicitly empties a nullable value; {default: true} restores its configured default. Role and status cannot be null.
-    /// Removed in ChurchTools 3.140.2; only older servers send or read it.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    #[deprecated = "deprecated in the ChurchTools API"]
-    pub values: Option<MembershipAutomationValues>,
+    pub values: MembershipAutomationValues,
+    /// Fields not described by the spec, e.g. instance-specific DB fields.
+    #[serde(flatten)]
+    pub extra: serde_json::Map<String, serde_json::Value>,
+}
+
+/// Removed in ChurchTools 3.140.2.
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub struct MembershipAutomationRuleWhenAbsentCreate {
+    #[serde(deserialize_with = "crate::lenient::string")]
+    pub operation: String,
+    /// Omitted values preserve current values on update and use normal defaults on creation. Null explicitly empties a nullable value; {default: true} restores its configured default. Role and status cannot be null.
+    pub values: MembershipAutomationValues,
     /// Fields not described by the spec, e.g. instance-specific DB fields.
     #[serde(flatten)]
     pub extra: serde_json::Map<String, serde_json::Value>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
-pub struct MembershipAutomationRuleWhenAbsentVariant3 {
-    /// Allowed values: `add`, `update`.
+pub struct MembershipAutomationRuleWhenAbsentRemove {
     #[serde(deserialize_with = "crate::lenient::string")]
     pub operation: String,
-    /// Omitted values preserve current values on update and use normal defaults on creation. Null explicitly empties a nullable value; {default: true} restores its configured default. Role and status cannot be null.
-    pub values: MembershipAutomationValues,
     /// Fields not described by the spec, e.g. instance-specific DB fields.
     #[serde(flatten)]
     pub extra: serde_json::Map<String, serde_json::Value>,
@@ -18165,7 +18172,19 @@ pub struct MembershipAutomationStatusPolicy {
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
-pub struct MembershipAutomationStatusPolicyByRoleValueVariant1Variant2 {
+pub struct MembershipAutomationStatusPolicyByRoleValueVariant1Remove {
+    /// Since ChurchTools 3.140.2.
+    #[serde(rename = "ifUnclaimed", default, skip_serializing_if = "Option::is_none")]
+    pub if_unclaimed: Option<bool>,
+    #[serde(deserialize_with = "crate::lenient::string")]
+    pub operation: String,
+    /// Fields not described by the spec, e.g. instance-specific DB fields.
+    #[serde(flatten)]
+    pub extra: serde_json::Map<String, serde_json::Value>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub struct MembershipAutomationStatusPolicyByRoleValueVariant1Retain {
     #[serde(deserialize_with = "crate::lenient::string")]
     pub operation: String,
     /// Omitted values preserve current values on update and use normal defaults on creation. Null explicitly empties a nullable value; {default: true} restores its configured default. Role and status cannot be null.
@@ -18177,27 +18196,14 @@ pub struct MembershipAutomationStatusPolicyByRoleValueVariant1Variant2 {
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
-pub struct MembershipAutomationStatusPolicyByRoleValueVariant1Variant3 {
+pub struct MembershipAutomationStatusPolicyByRoleValueVariant1Update {
     /// Since ChurchTools 3.140.2.
     #[serde(rename = "ifUnclaimed", default, skip_serializing_if = "Option::is_none")]
     pub if_unclaimed: Option<bool>,
     #[serde(deserialize_with = "crate::lenient::string")]
     pub operation: String,
     /// Omitted values preserve current values on update and use normal defaults on creation. Null explicitly empties a nullable value; {default: true} restores its configured default. Role and status cannot be null.
-    /// Since ChurchTools 3.140.2.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub values: Option<MembershipAutomationValues>,
-    /// Fields not described by the spec, e.g. instance-specific DB fields.
-    #[serde(flatten)]
-    pub extra: serde_json::Map<String, serde_json::Value>,
-}
-
-#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
-pub struct MembershipAutomationStatusPolicyByRoleValueVariant1Variant4 {
-    #[serde(rename = "ifUnclaimed", default, skip_serializing_if = "Option::is_none")]
-    pub if_unclaimed: Option<bool>,
-    #[serde(deserialize_with = "crate::lenient::string")]
-    pub operation: String,
+    pub values: MembershipAutomationValues,
     /// Fields not described by the spec, e.g. instance-specific DB fields.
     #[serde(flatten)]
     pub extra: serde_json::Map<String, serde_json::Value>,
@@ -19731,133 +19737,7 @@ pub struct PermissionPersonWithOrigins {
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
-pub struct PermissionPersonWithOriginsOriginsItemVariant1 {
-    /// This source contributes unrestricted indirect coverage after revocations. Unlike unrestricted, this describes its remaining contribution, not the original assignment.
-    /// Since ChurchTools 3.139.0.
-    #[serde(rename = "contributesUnrestricted", default, skip_serializing_if = "Option::is_none")]
-    pub contributes_unrestricted: Option<bool>,
-    /// If set, this group type role permission is revoked by the group role with this ID and does not contribute to the effective value
-    #[serde(rename = "revokedByGroupRoleId", deserialize_with = "crate::lenient::opt_number", default, skip_serializing_if = "Option::is_none")]
-    pub revoked_by_group_role_id: Option<i64>,
-    /// This source has an explicit unrestricted (-1) assignment. This is provenance, not an assertion that its remaining contribution is unrestricted after revocations; use value and indirectValue.
-    /// Since ChurchTools 3.139.0.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub unrestricted: Option<bool>,
-    /// Value this source contributes: `true` for simple permissions, a number for level permissions (e.g. security levels) or a list of IDs for data permissions
-    #[serde(default, skip_serializing_if = "serde_json::Value::is_null")]
-    pub value: serde_json::Value,
-    /// Allowed values: `loggedIn`.
-    #[serde(deserialize_with = "crate::lenient::string")]
-    pub r#type: String,
-    /// Fields not described by the spec, e.g. instance-specific DB fields.
-    #[serde(flatten)]
-    pub extra: serde_json::Map<String, serde_json::Value>,
-}
-
-#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
-pub struct PermissionPersonWithOriginsOriginsItemVariant2 {
-    /// This source contributes unrestricted indirect coverage after revocations. Unlike unrestricted, this describes its remaining contribution, not the original assignment.
-    /// Since ChurchTools 3.139.0.
-    #[serde(rename = "contributesUnrestricted", default, skip_serializing_if = "Option::is_none")]
-    pub contributes_unrestricted: Option<bool>,
-    /// If set, this group type role permission is revoked by the group role with this ID and does not contribute to the effective value
-    #[serde(rename = "revokedByGroupRoleId", deserialize_with = "crate::lenient::opt_number", default, skip_serializing_if = "Option::is_none")]
-    pub revoked_by_group_role_id: Option<i64>,
-    /// This source has an explicit unrestricted (-1) assignment. This is provenance, not an assertion that its remaining contribution is unrestricted after revocations; use value and indirectValue.
-    /// Since ChurchTools 3.139.0.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub unrestricted: Option<bool>,
-    /// Value this source contributes: `true` for simple permissions, a number for level permissions (e.g. security levels) or a list of IDs for data permissions
-    #[serde(default, skip_serializing_if = "serde_json::Value::is_null")]
-    pub value: serde_json::Value,
-    /// Allowed values: `superAdmin`.
-    #[serde(deserialize_with = "crate::lenient::string")]
-    pub r#type: String,
-    /// Fields not described by the spec, e.g. instance-specific DB fields.
-    #[serde(flatten)]
-    pub extra: serde_json::Map<String, serde_json::Value>,
-}
-
-#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
-pub struct PermissionPersonWithOriginsOriginsItemVariant3 {
-    /// This source contributes unrestricted indirect coverage after revocations. Unlike unrestricted, this describes its remaining contribution, not the original assignment.
-    /// Since ChurchTools 3.139.0.
-    #[serde(rename = "contributesUnrestricted", default, skip_serializing_if = "Option::is_none")]
-    pub contributes_unrestricted: Option<bool>,
-    /// If set, this group type role permission is revoked by the group role with this ID and does not contribute to the effective value
-    #[serde(rename = "revokedByGroupRoleId", deserialize_with = "crate::lenient::opt_number", default, skip_serializing_if = "Option::is_none")]
-    pub revoked_by_group_role_id: Option<i64>,
-    /// This source has an explicit unrestricted (-1) assignment. This is provenance, not an assertion that its remaining contribution is unrestricted after revocations; use value and indirectValue.
-    /// Since ChurchTools 3.139.0.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub unrestricted: Option<bool>,
-    /// Value this source contributes: `true` for simple permissions, a number for level permissions (e.g. security levels) or a list of IDs for data permissions
-    #[serde(default, skip_serializing_if = "serde_json::Value::is_null")]
-    pub value: serde_json::Value,
-    /// Allowed values: `publicUser`.
-    #[serde(deserialize_with = "crate::lenient::string")]
-    pub r#type: String,
-    /// Fields not described by the spec, e.g. instance-specific DB fields.
-    #[serde(flatten)]
-    pub extra: serde_json::Map<String, serde_json::Value>,
-}
-
-#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
-pub struct PermissionPersonWithOriginsOriginsItemVariant4 {
-    /// This source contributes unrestricted indirect coverage after revocations. Unlike unrestricted, this describes its remaining contribution, not the original assignment.
-    /// Since ChurchTools 3.139.0.
-    #[serde(rename = "contributesUnrestricted", default, skip_serializing_if = "Option::is_none")]
-    pub contributes_unrestricted: Option<bool>,
-    /// If set, this group type role permission is revoked by the group role with this ID and does not contribute to the effective value
-    #[serde(rename = "revokedByGroupRoleId", deserialize_with = "crate::lenient::opt_number", default, skip_serializing_if = "Option::is_none")]
-    pub revoked_by_group_role_id: Option<i64>,
-    /// This source has an explicit unrestricted (-1) assignment. This is provenance, not an assertion that its remaining contribution is unrestricted after revocations; use value and indirectValue.
-    /// Since ChurchTools 3.139.0.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub unrestricted: Option<bool>,
-    /// Value this source contributes: `true` for simple permissions, a number for level permissions (e.g. security levels) or a list of IDs for data permissions
-    #[serde(default, skip_serializing_if = "serde_json::Value::is_null")]
-    pub value: serde_json::Value,
-    /// ID of the person the permission is set on directly
-    #[serde(rename = "personId", deserialize_with = "crate::lenient::number")]
-    pub person_id: i64,
-    /// Allowed values: `person`.
-    #[serde(deserialize_with = "crate::lenient::string")]
-    pub r#type: String,
-    /// Fields not described by the spec, e.g. instance-specific DB fields.
-    #[serde(flatten)]
-    pub extra: serde_json::Map<String, serde_json::Value>,
-}
-
-#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
-pub struct PermissionPersonWithOriginsOriginsItemVariant5 {
-    /// This source contributes unrestricted indirect coverage after revocations. Unlike unrestricted, this describes its remaining contribution, not the original assignment.
-    /// Since ChurchTools 3.139.0.
-    #[serde(rename = "contributesUnrestricted", default, skip_serializing_if = "Option::is_none")]
-    pub contributes_unrestricted: Option<bool>,
-    /// If set, this group type role permission is revoked by the group role with this ID and does not contribute to the effective value
-    #[serde(rename = "revokedByGroupRoleId", deserialize_with = "crate::lenient::opt_number", default, skip_serializing_if = "Option::is_none")]
-    pub revoked_by_group_role_id: Option<i64>,
-    /// This source has an explicit unrestricted (-1) assignment. This is provenance, not an assertion that its remaining contribution is unrestricted after revocations; use value and indirectValue.
-    /// Since ChurchTools 3.139.0.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub unrestricted: Option<bool>,
-    /// Value this source contributes: `true` for simple permissions, a number for level permissions (e.g. security levels) or a list of IDs for data permissions
-    #[serde(default, skip_serializing_if = "serde_json::Value::is_null")]
-    pub value: serde_json::Value,
-    /// ID of the person status that grants the permission
-    #[serde(rename = "statusId", deserialize_with = "crate::lenient::number")]
-    pub status_id: i64,
-    /// Allowed values: `status`.
-    #[serde(deserialize_with = "crate::lenient::string")]
-    pub r#type: String,
-    /// Fields not described by the spec, e.g. instance-specific DB fields.
-    #[serde(flatten)]
-    pub extra: serde_json::Map<String, serde_json::Value>,
-}
-
-#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
-pub struct PermissionPersonWithOriginsOriginsItemVariant6 {
+pub struct PermissionPersonWithOriginsOriginsItemGroupRole {
     /// This source contributes unrestricted indirect coverage after revocations. Unlike unrestricted, this describes its remaining contribution, not the original assignment.
     /// Since ChurchTools 3.139.0.
     #[serde(rename = "contributesUnrestricted", default, skip_serializing_if = "Option::is_none")]
@@ -19892,7 +19772,7 @@ pub struct PermissionPersonWithOriginsOriginsItemVariant6 {
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
-pub struct PermissionPersonWithOriginsOriginsItemVariant7 {
+pub struct PermissionPersonWithOriginsOriginsItemGroupTypeRole {
     /// This source contributes unrestricted indirect coverage after revocations. Unlike unrestricted, this describes its remaining contribution, not the original assignment.
     /// Since ChurchTools 3.139.0.
     #[serde(rename = "contributesUnrestricted", default, skip_serializing_if = "Option::is_none")]
@@ -19919,6 +19799,132 @@ pub struct PermissionPersonWithOriginsOriginsItemVariant7 {
     /// Whether the permission reaches the target group through inheritance from a superior group
     pub inherited: bool,
     /// Allowed values: `groupTypeRole`.
+    #[serde(deserialize_with = "crate::lenient::string")]
+    pub r#type: String,
+    /// Fields not described by the spec, e.g. instance-specific DB fields.
+    #[serde(flatten)]
+    pub extra: serde_json::Map<String, serde_json::Value>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub struct PermissionPersonWithOriginsOriginsItemLoggedIn {
+    /// This source contributes unrestricted indirect coverage after revocations. Unlike unrestricted, this describes its remaining contribution, not the original assignment.
+    /// Since ChurchTools 3.139.0.
+    #[serde(rename = "contributesUnrestricted", default, skip_serializing_if = "Option::is_none")]
+    pub contributes_unrestricted: Option<bool>,
+    /// If set, this group type role permission is revoked by the group role with this ID and does not contribute to the effective value
+    #[serde(rename = "revokedByGroupRoleId", deserialize_with = "crate::lenient::opt_number", default, skip_serializing_if = "Option::is_none")]
+    pub revoked_by_group_role_id: Option<i64>,
+    /// This source has an explicit unrestricted (-1) assignment. This is provenance, not an assertion that its remaining contribution is unrestricted after revocations; use value and indirectValue.
+    /// Since ChurchTools 3.139.0.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub unrestricted: Option<bool>,
+    /// Value this source contributes: `true` for simple permissions, a number for level permissions (e.g. security levels) or a list of IDs for data permissions
+    #[serde(default, skip_serializing_if = "serde_json::Value::is_null")]
+    pub value: serde_json::Value,
+    /// Allowed values: `loggedIn`.
+    #[serde(deserialize_with = "crate::lenient::string")]
+    pub r#type: String,
+    /// Fields not described by the spec, e.g. instance-specific DB fields.
+    #[serde(flatten)]
+    pub extra: serde_json::Map<String, serde_json::Value>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub struct PermissionPersonWithOriginsOriginsItemPerson {
+    /// This source contributes unrestricted indirect coverage after revocations. Unlike unrestricted, this describes its remaining contribution, not the original assignment.
+    /// Since ChurchTools 3.139.0.
+    #[serde(rename = "contributesUnrestricted", default, skip_serializing_if = "Option::is_none")]
+    pub contributes_unrestricted: Option<bool>,
+    /// If set, this group type role permission is revoked by the group role with this ID and does not contribute to the effective value
+    #[serde(rename = "revokedByGroupRoleId", deserialize_with = "crate::lenient::opt_number", default, skip_serializing_if = "Option::is_none")]
+    pub revoked_by_group_role_id: Option<i64>,
+    /// This source has an explicit unrestricted (-1) assignment. This is provenance, not an assertion that its remaining contribution is unrestricted after revocations; use value and indirectValue.
+    /// Since ChurchTools 3.139.0.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub unrestricted: Option<bool>,
+    /// Value this source contributes: `true` for simple permissions, a number for level permissions (e.g. security levels) or a list of IDs for data permissions
+    #[serde(default, skip_serializing_if = "serde_json::Value::is_null")]
+    pub value: serde_json::Value,
+    /// ID of the person the permission is set on directly
+    #[serde(rename = "personId", deserialize_with = "crate::lenient::number")]
+    pub person_id: i64,
+    /// Allowed values: `person`.
+    #[serde(deserialize_with = "crate::lenient::string")]
+    pub r#type: String,
+    /// Fields not described by the spec, e.g. instance-specific DB fields.
+    #[serde(flatten)]
+    pub extra: serde_json::Map<String, serde_json::Value>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub struct PermissionPersonWithOriginsOriginsItemPublicUser {
+    /// This source contributes unrestricted indirect coverage after revocations. Unlike unrestricted, this describes its remaining contribution, not the original assignment.
+    /// Since ChurchTools 3.139.0.
+    #[serde(rename = "contributesUnrestricted", default, skip_serializing_if = "Option::is_none")]
+    pub contributes_unrestricted: Option<bool>,
+    /// If set, this group type role permission is revoked by the group role with this ID and does not contribute to the effective value
+    #[serde(rename = "revokedByGroupRoleId", deserialize_with = "crate::lenient::opt_number", default, skip_serializing_if = "Option::is_none")]
+    pub revoked_by_group_role_id: Option<i64>,
+    /// This source has an explicit unrestricted (-1) assignment. This is provenance, not an assertion that its remaining contribution is unrestricted after revocations; use value and indirectValue.
+    /// Since ChurchTools 3.139.0.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub unrestricted: Option<bool>,
+    /// Value this source contributes: `true` for simple permissions, a number for level permissions (e.g. security levels) or a list of IDs for data permissions
+    #[serde(default, skip_serializing_if = "serde_json::Value::is_null")]
+    pub value: serde_json::Value,
+    /// Allowed values: `publicUser`.
+    #[serde(deserialize_with = "crate::lenient::string")]
+    pub r#type: String,
+    /// Fields not described by the spec, e.g. instance-specific DB fields.
+    #[serde(flatten)]
+    pub extra: serde_json::Map<String, serde_json::Value>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub struct PermissionPersonWithOriginsOriginsItemStatus {
+    /// This source contributes unrestricted indirect coverage after revocations. Unlike unrestricted, this describes its remaining contribution, not the original assignment.
+    /// Since ChurchTools 3.139.0.
+    #[serde(rename = "contributesUnrestricted", default, skip_serializing_if = "Option::is_none")]
+    pub contributes_unrestricted: Option<bool>,
+    /// If set, this group type role permission is revoked by the group role with this ID and does not contribute to the effective value
+    #[serde(rename = "revokedByGroupRoleId", deserialize_with = "crate::lenient::opt_number", default, skip_serializing_if = "Option::is_none")]
+    pub revoked_by_group_role_id: Option<i64>,
+    /// This source has an explicit unrestricted (-1) assignment. This is provenance, not an assertion that its remaining contribution is unrestricted after revocations; use value and indirectValue.
+    /// Since ChurchTools 3.139.0.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub unrestricted: Option<bool>,
+    /// Value this source contributes: `true` for simple permissions, a number for level permissions (e.g. security levels) or a list of IDs for data permissions
+    #[serde(default, skip_serializing_if = "serde_json::Value::is_null")]
+    pub value: serde_json::Value,
+    /// ID of the person status that grants the permission
+    #[serde(rename = "statusId", deserialize_with = "crate::lenient::number")]
+    pub status_id: i64,
+    /// Allowed values: `status`.
+    #[serde(deserialize_with = "crate::lenient::string")]
+    pub r#type: String,
+    /// Fields not described by the spec, e.g. instance-specific DB fields.
+    #[serde(flatten)]
+    pub extra: serde_json::Map<String, serde_json::Value>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub struct PermissionPersonWithOriginsOriginsItemSuperAdmin {
+    /// This source contributes unrestricted indirect coverage after revocations. Unlike unrestricted, this describes its remaining contribution, not the original assignment.
+    /// Since ChurchTools 3.139.0.
+    #[serde(rename = "contributesUnrestricted", default, skip_serializing_if = "Option::is_none")]
+    pub contributes_unrestricted: Option<bool>,
+    /// If set, this group type role permission is revoked by the group role with this ID and does not contribute to the effective value
+    #[serde(rename = "revokedByGroupRoleId", deserialize_with = "crate::lenient::opt_number", default, skip_serializing_if = "Option::is_none")]
+    pub revoked_by_group_role_id: Option<i64>,
+    /// This source has an explicit unrestricted (-1) assignment. This is provenance, not an assertion that its remaining contribution is unrestricted after revocations; use value and indirectValue.
+    /// Since ChurchTools 3.139.0.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub unrestricted: Option<bool>,
+    /// Value this source contributes: `true` for simple permissions, a number for level permissions (e.g. security levels) or a list of IDs for data permissions
+    #[serde(default, skip_serializing_if = "serde_json::Value::is_null")]
+    pub value: serde_json::Value,
+    /// Allowed values: `superAdmin`.
     #[serde(deserialize_with = "crate::lenient::string")]
     pub r#type: String,
     /// Fields not described by the spec, e.g. instance-specific DB fields.
@@ -21954,8 +21960,12 @@ pub struct PostSimulateBody {
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
-pub struct PostSongsSongIdArrangementsArrangementIdFilesCcliBodyVariant1 {
-    /// Allowed values: `lyrics`.
+pub struct PostSongsSongIdArrangementsArrangementIdFilesCcliBodyChordPro {
+    /// Supported musical keys. A–G use international note names (B is German H); `b` means flat, `#` means sharp, and `m` means minor. Values without `m` are major. Enharmonic spellings are accepted as separate values.
+    /// Allowed values: `A`, `A#`, `A#m`, `Ab`, `Abm`, `Am`, `B`, `B#`, `B#m`, `Bb`, `Bbm`, `Bm`, `C`, `C#`, `C#m`, `Cb`, `Cbm`, `Cm`, `D`, `D#`, `D#m`, `Db`, `Dbm`, `Dm`, `E`, `E#`, `E#m`, `Eb`, `Ebm`, `Em`, ….
+    #[serde(deserialize_with = "crate::lenient::string")]
+    pub key: String,
+    /// Allowed values: `chordPro`.
     #[serde(deserialize_with = "crate::lenient::string")]
     pub r#type: String,
     /// Fields not described by the spec, e.g. instance-specific DB fields.
@@ -21964,7 +21974,7 @@ pub struct PostSongsSongIdArrangementsArrangementIdFilesCcliBodyVariant1 {
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
-pub struct PostSongsSongIdArrangementsArrangementIdFilesCcliBodyVariant2 {
+pub struct PostSongsSongIdArrangementsArrangementIdFilesCcliBodyChordSheet {
     /// Allowed values: `1`, `2`.
     #[serde(deserialize_with = "crate::lenient::opt_number", default, skip_serializing_if = "Option::is_none")]
     pub columns: Option<i64>,
@@ -21984,12 +21994,8 @@ pub struct PostSongsSongIdArrangementsArrangementIdFilesCcliBodyVariant2 {
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
-pub struct PostSongsSongIdArrangementsArrangementIdFilesCcliBodyVariant3 {
-    /// Supported musical keys. A–G use international note names (B is German H); `b` means flat, `#` means sharp, and `m` means minor. Values without `m` are major. Enharmonic spellings are accepted as separate values.
-    /// Allowed values: `A`, `A#`, `A#m`, `Ab`, `Abm`, `Am`, `B`, `B#`, `B#m`, `Bb`, `Bbm`, `Bm`, `C`, `C#`, `C#m`, `Cb`, `Cbm`, `Cm`, `D`, `D#`, `D#m`, `Db`, `Dbm`, `Dm`, `E`, `E#`, `E#m`, `Eb`, `Ebm`, `Em`, ….
-    #[serde(deserialize_with = "crate::lenient::string")]
-    pub key: String,
-    /// Allowed values: `chordPro`.
+pub struct PostSongsSongIdArrangementsArrangementIdFilesCcliBodyLyrics {
+    /// Allowed values: `lyrics`.
     #[serde(deserialize_with = "crate::lenient::string")]
     pub r#type: String,
     /// Fields not described by the spec, e.g. instance-specific DB fields.
@@ -31135,3 +31141,51 @@ pub struct WikiSearchResult {
     #[serde(flatten)]
     pub extra: serde_json::Map<String, serde_json::Value>,
 }
+
+#[deprecated = "renamed to `AddressSearchResultDomainObjectCampusOrChurch`"]
+pub type AddressSearchResultDomainObjectVariant3 = AddressSearchResultDomainObjectCampusOrChurch;
+
+#[deprecated = "renamed to `GetGroupsGroupIdMemberfieldsDataItemPerson`"]
+pub type GetGroupsGroupIdMemberfieldsDataItemVariant1 = GetGroupsGroupIdMemberfieldsDataItemPerson;
+
+#[deprecated = "renamed to `GetGroupsGroupIdMemberfieldsDataItemGroup`"]
+pub type GetGroupsGroupIdMemberfieldsDataItemVariant2 = GetGroupsGroupIdMemberfieldsDataItemGroup;
+
+#[deprecated = "renamed to `MembershipAutomationRuleWhenAbsentCreate`"]
+pub type MembershipAutomationRuleWhenAbsentVariant2 = MembershipAutomationRuleWhenAbsentCreate;
+
+#[deprecated = "renamed to `MembershipAutomationStatusPolicyByRoleValueVariant1Update`"]
+pub type MembershipAutomationStatusPolicyByRoleValueVariant1Variant2 = MembershipAutomationStatusPolicyByRoleValueVariant1Update;
+
+#[deprecated = "renamed to `MembershipAutomationStatusPolicyByRoleValueVariant1Remove`"]
+pub type MembershipAutomationStatusPolicyByRoleValueVariant1Variant3 = MembershipAutomationStatusPolicyByRoleValueVariant1Remove;
+
+#[deprecated = "renamed to `PermissionPersonWithOriginsOriginsItemLoggedIn`"]
+pub type PermissionPersonWithOriginsOriginsItemVariant1 = PermissionPersonWithOriginsOriginsItemLoggedIn;
+
+#[deprecated = "renamed to `PermissionPersonWithOriginsOriginsItemSuperAdmin`"]
+pub type PermissionPersonWithOriginsOriginsItemVariant2 = PermissionPersonWithOriginsOriginsItemSuperAdmin;
+
+#[deprecated = "renamed to `PermissionPersonWithOriginsOriginsItemPublicUser`"]
+pub type PermissionPersonWithOriginsOriginsItemVariant3 = PermissionPersonWithOriginsOriginsItemPublicUser;
+
+#[deprecated = "renamed to `PermissionPersonWithOriginsOriginsItemPerson`"]
+pub type PermissionPersonWithOriginsOriginsItemVariant4 = PermissionPersonWithOriginsOriginsItemPerson;
+
+#[deprecated = "renamed to `PermissionPersonWithOriginsOriginsItemStatus`"]
+pub type PermissionPersonWithOriginsOriginsItemVariant5 = PermissionPersonWithOriginsOriginsItemStatus;
+
+#[deprecated = "renamed to `PermissionPersonWithOriginsOriginsItemGroupRole`"]
+pub type PermissionPersonWithOriginsOriginsItemVariant6 = PermissionPersonWithOriginsOriginsItemGroupRole;
+
+#[deprecated = "renamed to `PermissionPersonWithOriginsOriginsItemGroupTypeRole`"]
+pub type PermissionPersonWithOriginsOriginsItemVariant7 = PermissionPersonWithOriginsOriginsItemGroupTypeRole;
+
+#[deprecated = "renamed to `PostSongsSongIdArrangementsArrangementIdFilesCcliBodyLyrics`"]
+pub type PostSongsSongIdArrangementsArrangementIdFilesCcliBodyVariant1 = PostSongsSongIdArrangementsArrangementIdFilesCcliBodyLyrics;
+
+#[deprecated = "renamed to `PostSongsSongIdArrangementsArrangementIdFilesCcliBodyChordSheet`"]
+pub type PostSongsSongIdArrangementsArrangementIdFilesCcliBodyVariant2 = PostSongsSongIdArrangementsArrangementIdFilesCcliBodyChordSheet;
+
+#[deprecated = "renamed to `PostSongsSongIdArrangementsArrangementIdFilesCcliBodyChordPro`"]
+pub type PostSongsSongIdArrangementsArrangementIdFilesCcliBodyVariant3 = PostSongsSongIdArrangementsArrangementIdFilesCcliBodyChordPro;

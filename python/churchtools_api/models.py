@@ -12,7 +12,7 @@ from pydantic import Field
 
 from ._base import CTModel, OptionalDateTime, StrMap
 
-__all__ = ['Absence', 'AbsenceCreate', 'AbsenceReason', 'AbsenceUpdate', 'Account', 'AccountClass', 'AccountClassCreate', 'AccountClassUpdate', 'AccountCreate', 'AccountGroup', 'AccountGroupCreate', 'AccountGroupUpdate', 'AccountImportTemplateCreate', 'AccountPermissions', 'AccountStatement', 'AccountStatementPreview', 'AccountStatementReportCreate', 'AccountStatementStatistics', 'AccountStatementUpdate', 'AccountType', 'AccountTypeCreate', 'AccountTypeUpdate', 'AccountUpdate', 'AccountingPeriod', 'AccountingPeriodBalanceTransfer', 'AccountingPeriodCreate', 'AccountingPeriodPermissions', 'AccountingPeriodUpdate', 'Action', 'ActionGroup', 'ActionMetaData', 'Address', 'AddressDeprecated', 'AddressInterface', 'AddressSearchResult', 'AddressSearchResultDomainObjectVariant3', 'AgeGroup', 'AgeGroupCreate', 'Agenda', 'AgendaCreate', 'AgendaDeprecated', 'AgendaExport', 'AgendaExportCreate', 'AgendaItemHeader', 'AgendaItemInputHeader', 'AgendaItemInputSong', 'AgendaItemInputText', 'AgendaItemListUpdate', 'AgendaItemPatch', 'AgendaItemSong', 'AgendaItemSongArrangement', 'AgendaItemText', 'AgendaItemTextDeprecated', 'AgendaMailCreate', 'AgendaResponsible', 'AgendaResponsiblePerson', 'AgendaServiceGroupNote', 'AgendaServiceGroupNoteCreate', 'AgendaServiceGroupNoteUpdate', 'AgendaTemplateCreate', 'AgendaTemplateUpdate', 'AgendaUpdate', 'AppointmentAdditionalCreate', 'AppointmentAdditionals', 'AppointmentAddressCreate', 'AppointmentBase', 'AppointmentBaseCalendar', 'AppointmentBooking', 'AppointmentBookingChangeImpact', 'AppointmentBookingCreate', 'AppointmentBookingImpactOccurrence', 'AppointmentCalculated', 'AppointmentCalculatedCalculatedDatesVariant1Value', 'AppointmentChangeImpactCreate', 'AppointmentCreate', 'AppointmentEvent', 'AppointmentEventChangeImpact', 'AppointmentEventChangeImpactEvent', 'AppointmentEventCreate', 'AppointmentEventCreateServicesItem', 'AppointmentEventServiceChangeImpact', 'AppointmentExceptionCreate', 'AppointmentExeptions', 'AppointmentOccurrence', 'AppointmentOccurrenceDate', 'AppointmentOccurrenceList', 'AppointmentOccurrenceListAppointment', 'AppointmentOccurrenceListBase', 'AppointmentOccurrenceListCalculated', 'AppointmentSignup', 'AppointmentSignupCreate', 'AppointmentSplitUpdate', 'AppointmentTemplate', 'AppointmentTemplateAddressCreate', 'AppointmentTemplateCreate', 'AppointmentTemplateImage', 'AppointmentTemplateUpdate', 'AppointmentTemplateWritten', 'AppointmentUpdate', 'Arrangement', 'ArrangementCreate', 'ArrangementDeprecated', 'ArrangementFileTranspose', 'ArrangementFileTransposeCreate', 'ArrangementUpdate', 'Association', 'BalanceReportCreate', 'Bill', 'BillCreateWithSplit', 'BillCreateWithSuggestion', 'BillCreateWithTransaction', 'BillFile', 'BillFileMetaData', 'BillUpdate', 'BlogItem', 'BookingAdditional', 'BookingAdditionalMeta', 'BookingAppointmentUpdate', 'BookingBase', 'BookingCalculated', 'BookingCalculatedCalculated', 'BookingCalculatedWithIncludes', 'BookingCalculatedWithIncludesBase', 'BookingCalculatedWithIncludesBaseInvolvedPersonsDomainObjects', 'BookingCalculatedWithIncludesBaseResource', 'BookingCalculatedWithIncludesBaseResourceInvolvedPersonsDomainObjects', 'BookingCalculatedWithIncludesCalculated', 'BookingConflict', 'BookingConflictRequestBody', 'BookingConflictUpdate', 'BookingCreate', 'BookingException', 'BookingSplitCreate', 'BookingStandaloneUpdate', 'BookingWithIncludes', 'BookingWithIncludesAdditionalInfosVariant1', 'BookingWithIncludesCalculatedDatesVariant1Value', 'BulkEventDeclineUpdate', 'BulkEventServiceAssignmentCreate', 'BulkFollowUpActionCreate', 'BulkFollowUpActionCreateDuration', 'BulkGroupAddParentGroupUpdate', 'BulkGroupAgeGroupsUpdate', 'BulkGroupDelTagUpdate', 'BulkGroupMeetingTimeUpdate', 'BulkGroupSetCampusUpdate', 'BulkGroupSetGroupCategoryUpdate', 'BulkGroupSetInformLeaderUpdate', 'BulkGroupSetMaxMembersUpdate', 'BulkGroupSetShowInMemberStatisticUpdate', 'BulkGroupSetSignUpOpenUpdate', 'BulkGroupSetTargetGroupUpdate', 'BulkGroupSetWeeklyMeetingUpdate', 'BulkGroupStatusUpdate', 'BulkGroupVisibilityUpdate', 'BulkGroupWeekdayUpdate', 'BulkInfos', 'BulkJobCreate', 'BulkJobCreateActionContext', 'BulkJobQueued', 'BulkMemberEmailActionCreate', 'BulkMembershipActionCreate', 'BulkMembershipActionUpdate', 'BulkPersonAddDepartmentUpdate', 'BulkPersonAddPersonAuthUpdate', 'BulkPersonChangeCampusUpdate', 'BulkPersonChangeFamilyStatusUpdate', 'BulkPersonChangeNationalityUpdate', 'BulkPersonChangeSexUpdate', 'BulkPersonChangeStatusUpdate', 'BulkPersonDelPersonTagUpdate', 'BulkPersonDeleteDepartmentUpdate', 'BulkPersonDeleteFromGroupUpdate', 'BulkPersonMembershipCreate', 'BulkPersonMembershipFieldUpdate', 'BulkPersonMembershipUpdate', 'BulkPersonTagsActionUpdate', 'BulkTagCreate', 'Bulkletter', 'BulkletterCreate', 'BulkletterCreated', 'BulkletterReceiver', 'CCLIContentAvailability', 'CCLISong', 'CCLISongContent', 'Calendar', 'CalendarCreate', 'CalendarICalImportResult', 'CalendarUpdate', 'Campus', 'CampusAddress', 'CampusCreate', 'CampusUpdate', 'CashDiscount', 'CashDiscountCreate', 'CashDiscountUpdate', 'Chat', 'ChatCreate', 'ChatUpdate', 'Checkin', 'CheckinCreate', 'CheckinMembershipCreate', 'CheckinPerson', 'CheckinPersonCreate', 'CheckinPersonDataCreate', 'CheckinPersonDataCreatePrivacyPolicyAgreement', 'CheckinPersonUpdate', 'Client', 'ClientCreate', 'ClientUpdate', 'Color', 'CombinedDonationReceipts', 'CommentViewer', 'CommentViewerCreate', 'CommentViewerUpdate', 'Config', 'ContactLabel', 'ContactLabelCreate', 'ContactLabelUpdate', 'CostCenter', 'CostCenterBulkCreate', 'CostCenterCreate', 'CostCenterStatementReportCreate', 'CostCenterStored', 'CostCenterUpdate', 'CtFile', 'CtFileImageMetadata', 'CtFileImageOption', 'CtFileImageOptionCrop', 'CtFileImageOptionFocus', 'DbField', 'DbFieldCategory', 'DbFieldCreate', 'DbFieldDeprecated', 'DbFieldOption', 'DbFieldOptionColumn', 'DbFieldOptionCreate', 'DbFieldOptionUpdate', 'DbFieldType', 'DbFieldUpdate', 'DeleteGroupsGroupIdMeetingsMeetingIdMembersMemberIdBody', 'DeleteSimulateData', 'Denomination', 'Department', 'DepartmentDeprecated', 'Deprecated', 'Device', 'DeviceDeprecated', 'DeviceUpdate', 'DomainObjectAction', 'DomainObjectActionDomainAttributes', 'DomainObjectAppointment', 'DomainObjectAppointmentOccurrence', 'DomainObjectAppointmentOccurrenceDomainAttributes', 'DomainObjectCalendar', 'DomainObjectCalendarDomainAttributes', 'DomainObjectEvent', 'DomainObjectEventDomainAttributes', 'DomainObjectExternalPerson', 'DomainObjectExternalPersonDomainAttributes', 'DomainObjectFile', 'DomainObjectFurtherLink', 'DomainObjectGroup', 'DomainObjectGroupDomainAttributes', 'DomainObjectGroupMembership', 'DomainObjectGroupMembershipDomainAttributes', 'DomainObjectGrouphomepage', 'DomainObjectGrouphomepageDomainAttributes', 'DomainObjectLogo', 'DomainObjectOsmAddress', 'DomainObjectPayload', 'DomainObjectPerson', 'DomainObjectPersonDomainAttributes', 'DomainObjectPost', 'DomainObjectRole', 'DomainObjectSong', 'DomainObjectWikiPage', 'DomainObjectWikiPageDomainAttributes', 'DonationReceipt', 'DonationReceiptAccess', 'DonationReceiptCreate', 'DonationReceiptDeliveryPreview', 'DonationReceiptDeliveryRequest', 'DonationReceiptEmailPreview', 'DonationReceiptJobResult', 'DonationReceiptsCreate', 'Donator', 'DonatorDeprecated', 'DonatorHasDonatorData', 'DynamicGroupProcess', 'DynamicGroupProcessHandleMembership', 'DynamicGroupProcessHandleMembershipCommentVariant5', 'DynamicGroupProcessHandleMembershipGroupMemberStatusVariant5', 'DynamicGroupProcessHandleMembershipGroupTypeRoleIdVariant5', 'DynamicGroupProcessHandleMembershipMemberStartDateVariant5', 'DynamicGroupProcessSets', 'DynamicGroupProcessSetsGroupAndQueryResult', 'DynamicGroupProcessSetsGroupOnly', 'DynamicGroupProcessSetsQueryResultOnly', 'DynamicGroupQuery', 'DynamicGroupQueryParams', 'DynamicGroupQueryParamsComputedFieldsItem', 'DynamicGroupQueryParamsTest', 'DynamicGroupRefreshError', 'DynamicGroupRefreshResult', 'DynamicGroupRule', 'DynamicGroupRuleSetUpdate', 'DynamicGroupStatusUpdate', 'DynamicGroupValueDefault', 'DynamicGroupValueUnchanged', 'ElectronicInvoice', 'ElectronicInvoiceAddress', 'ElectronicInvoiceDetails', 'ElectronicInvoiceDetailsContractsItem', 'ElectronicInvoiceDetailsNotesItem', 'ElectronicInvoiceDetailsPaymentMeansItem', 'ElectronicInvoiceDetailsPaymentTermsItem', 'ElectronicInvoiceDetailsPaymentTermsItemDiscountsItem', 'ElectronicInvoiceDetailsPositionsItem', 'ElectronicInvoiceDetailsTaxesItem', 'ElectronicInvoiceDetailsTotals', 'ElectronicInvoiceParty', 'ElectronicInvoicePartyContact', 'ElectronicInvoicePartyTaxIdsItem', 'EmailPlaceholderStatistics', 'EmailPlaceholderStatisticsCreate', 'EmailPreview', 'EmailPreviewCreate', 'EmailPreviewCreateEventDispatchNotice', 'EubpHealthInfo', 'EubpPeriodAccountsUpdate', 'EubpSubmission', 'EubpSubmissionAccount', 'EubpSubmissionAccountsUpdate', 'EubpSubmissionCreate', 'EubpSubmissionPeriod', 'EubpSubmissionPreview', 'EubpSubmissionPreviewPeriodsItem', 'EubpSubmissionPreviewPeriodsItemDateRange', 'EubpSubmissionPreviewWarningsItem', 'EubpUnifiedAccount', 'EvangelischeTermineEventType', 'EvangelischeTermineSettingsValidateCreate', 'Event', 'EventChatUpdate', 'EventDetailsPatch', 'EventDetailsUpdate', 'EventDetailsUpdateResult', 'EventDetailsUpdateResultAppointment', 'EventFact', 'EventFactExportCreate', 'EventFactUpdate', 'EventMailCreate', 'EventMailSendResult', 'EventMasterData', 'EventPermissions', 'EventReadWithServices', 'EventService', 'EventServiceCountUpdate', 'EventServiceEventVariant2', 'EventServicePermissions', 'EventServicesUpdate', 'EventTemplate', 'EventTemplateService', 'ExternalLogin', 'ExternalLoginAuthorizationStart', 'ExternalLoginCreate', 'ExternalLoginLinkCreate', 'ExternalLoginLinkResult', 'ExternalLoginOAuthConfig', 'ExternalLoginOidcConfig', 'ExternalLoginOidcTestError', 'ExternalLoginOidcTestResult', 'ExternalLoginOidcTestStart', 'ExternalLoginPersonCreate', 'ExternalLoginPersonMapping', 'ExternalLoginSamlCertificateMetadata', 'ExternalLoginSamlConfig', 'ExternalLoginSamlConfigIdpX509certMulti', 'ExternalLoginSamlTestMapping', 'ExternalLoginSamlTestResult', 'ExternalLoginSamlTestStart', 'ExternalLoginUpdate', 'ExternalSystem', 'ExternalSystemCreate', 'ExternalSystemUpdate', 'FactNumber', 'FactNumberCreate', 'FactSelect', 'FactSelectCreate', 'FeatureUsage', 'FieldMapping', 'FieldMappingEntry', 'FileDomainUpdate', 'FileLinkCreate', 'FileMetaData', 'FileOrLink', 'FileUpdate', 'FileUpdateCopyTo', 'FileUploadResult', 'FinanceMasterData', 'FinanceTemplate', 'FinanceTemplateAccount', 'FinanceTemplateAccountClass', 'FinanceTemplateAccountGroup', 'FinanceTemplateAccountType', 'FinanceTemplateCashDiscount', 'FinanceTemplateCostCenter', 'FinanceTemplateCounts', 'FinanceTemplateExport', 'FinanceTemplateTaxRate', 'FinanceTemplateTaxType', 'FinanceYearValueComparison', 'FollowUp2', 'FollowUpCompletionCreate', 'FollowUpCreate', 'FollowUpNoteCreate', 'FollowUpPostponeCreate', 'FollowUpResetCreate', 'FollowUpSharedUpdate', 'FollowUpStatistics', 'FollowUpUpdate', 'FurtherLink', 'FurtherLinkCreate', 'GetCaptchaResponse', 'GetCaptchaResponseParameters', 'GetConfigResponse', 'GetConfigResponseLicenseSettings', 'GetGroupMemberstatusResponseItem', 'GetGroupsGroupIdMemberfieldsDataItemVariant1', 'GetGroupsGroupIdMemberfieldsDataItemVariant2', 'GetGroupsGroupIdMembersAutomationMigrationPreviewData', 'GetGroupsIdQrcodecheckinPersonIdPdfData', 'GetInfoResponse', 'GetLogsStatisticsLoginDataItem', 'GetMenuResponse', 'GetMenuResponseAdmin', 'GetMenuResponseAdminActionsItem', 'GetMenuResponseAdminPrimaryItem', 'GetMenuResponseFamilyItem', 'GetMenuResponseHelp', 'GetMenuResponseHelpActionsItem', 'GetMenuResponseHelpPrimaryItem', 'GetMenuResponseHelpSecondaryItem', 'GetMenuResponseModulesItem', 'GetMenuResponsePersonal', 'GetMenuResponseStationsItem', 'GetMenuResponseUser', 'GetPermissionsDefinitionsData', 'GetPermissionsGlobalPersonSummaryData', 'GetPermissionsOriginsGlobalDomainTypeDomainIdData', 'GetPermissionsOriginsGlobalGroupRolesGroupRoleIdData', 'GetPermissionsOriginsGlobalPersonsPersonIdData', 'GetPermissionsOriginsInternalPersonsPersonIdData', 'GetPermissionsOriginsInternalPersonsPersonIdDataGroupsItem', 'GetPermissionsOverviewData', 'GetPermissionsOverviewDataCategoriesItem', 'GetPermissionsOverviewDataCategoriesItemTargetsItem', 'GetPersonsBirthdaysDataItem', 'GetPersonsDuplicatesDataItem', 'GetPersonsIdLoginstringResponse', 'GetPersonsPersonIdConsentstatusData', 'GetPersonsRelationshipsDataItem', 'GetSearchDataItem', 'GetSecuritylevelsIdResponse', 'GetSyncExternalsystemsIdFieldmappingsDomaintypeNosuggestionsDataVariant1', 'GetWidgetsBlogData', 'GlobalPermissions', 'GlobalPermissionsChurchcal', 'GlobalPermissionsChurchcheckin', 'GlobalPermissionsChurchcore', 'GlobalPermissionsChurchdb', 'GlobalPermissionsChurchgroup', 'GlobalPermissionsChurchreport', 'GlobalPermissionsChurchresource', 'GlobalPermissionsChurchservice', 'GlobalPermissionsChurchsync', 'GlobalPermissionsChurchwiki', 'GlobalPermissionsFinance', 'GlobalPermissionsPost', 'Group', 'GroupAddressCreate', 'GroupAddressUpdate', 'GroupCategory', 'GroupCategoryCreate', 'GroupCategoryMeta', 'GroupDuplicateCreate', 'GroupExportCreate', 'GroupFollowUp', 'GroupHierarchy', 'GroupHomepage', 'GroupHomepageFilter', 'GroupHomepageFilterCreate', 'GroupHomepageUpdate', 'GroupInformation', 'GroupMeeting', 'GroupMeetingForMember', 'GroupMeetingMember', 'GroupMeetingStatistics', 'GroupMember', 'GroupMemberCounts', 'GroupMemberDeprecated', 'GroupMemberExportColumn', 'GroupMemberExportConfig', 'GroupMemberExportCreate', 'GroupMemberExportTemplate', 'GroupMemberFieldGroup', 'GroupMemberFieldGroupCreate', 'GroupMemberFieldGroupDeprecated', 'GroupMemberFieldGroupOption', 'GroupMemberFieldGroupOptionCreate', 'GroupMemberFieldGroupOptionPatch', 'GroupMemberFieldGroupPatch', 'GroupMemberFieldGroupUpdate', 'GroupMemberFieldPerson', 'GroupMemberFieldPersonDbField', 'GroupMemberFieldPersonUpdate', 'GroupMemberFieldsItem', 'GroupMemberGroup', 'GroupMemberHistoryEntry', 'GroupMemberHistoryEntryCurrent', 'GroupMemberHistoryEntryPrevious', 'GroupMemberMeeting', 'GroupMemberNewsletter', 'GroupMemberNewsletterPersonStatus', 'GroupMemberPerson', 'GroupMemberShort', 'GroupMemberStatistic', 'GroupMemberStatisticBucket', 'GroupMemberStatisticDateExtreme', 'GroupMemberStatistics', 'GroupMembershipRoutine', 'GroupMembershipRoutineUpdate', 'GroupModifiedPerson', 'GroupPermissions', 'GroupPostStatistics', 'GroupPublicPostsStatistic', 'GroupQRCodeCheckin', 'GroupRole', 'GroupRoleUpdate', 'GroupSettings', 'GroupSettingsGroupMeeting', 'GroupSettingsNewMember', 'GroupSignUpConditions', 'GroupSignUpNotificationRequest', 'GroupSignUpNotificationResult', 'GroupSignupConditions', 'GroupStatistics', 'GroupStatisticsMembersVariant1Value', 'GroupStatus', 'GroupType', 'GroupTypeChangeUpdate', 'GroupTypeCreate', 'GroupTypeMeta', 'GroupWikiCategoryPagesItem', 'GroupWikiCategoryPagesItemCategory', 'GroupWikiCategoryPagesItemCategoryPermissions', 'GroupedGroups', 'GroupedGroupsGroupedGroupsValue', 'GrowPath', 'GrowPathCreate', 'GrowPathUpdate', 'HistoryBeforeAfterValue', 'HistoryEntry', 'HistoryLink', 'HtmlTemplate', 'HtmlTemplateAssetUpload', 'HtmlTemplateCreate', 'HtmlTemplateInfo', 'HtmlTemplateUpdate', 'Image', 'ImageImageOption', 'ImageImageOptionCrop', 'ImageImageOptionFocus', 'ImageMetadataUpdateResult', 'ImageUpdate', 'InternalEventPermissions', 'InternalEventRights', 'InternalEventServiceGroupRights', 'InternalEventServiceRights', 'InternalGroupPermissions', 'InternalGroupPermissionsChurchdb', 'InternalGroupPermissionsChurchservice', 'InternalGroupPermissionsFinance', 'InternalPersonPermissions', 'InternalPersonPermissionsChurchdb', 'InternalPersonPermissionsChurchservice', 'Job', 'JobConfigurationReturn', 'JobGroupStatus', 'JobGroupStatusJobs', 'JobLogCreate', 'JobLogEntry', 'JobStatusUpdate', 'LabelCreate', 'LabelTotals', 'LabelTotalsIgnoreAddress', 'LabelTotalsOnlyCompleteAddress', 'LabelTotalsRequest', 'Language', 'LegacyFileMetadata', 'LinkingOpenGraph', 'LinkingOpenGraphData', 'LockedPermission', 'LockedPermissionChange', 'LockedPermissionState', 'LockedPermissionUpdate', 'Log', 'LoginCreate', 'LoginCredentials', 'LoginResult', 'LoginTokenResult', 'LoginTotpVerify', 'MarkdownRequest', 'MarkdownRequestOptions', 'MarkdownRequestSourcesItem', 'MarkdownRequestSourcesItemOptions', 'MeetingRequest', 'MeetingRequestCandidate', 'MeetingRequestCreate', 'MeetingRequestIcsReply', 'MeetingRequestInvitee', 'MeetingRequestInviter', 'MeetingRequestPerson', 'MeetingRequestUpdate', 'MeetingTemplate', 'MeetingTemplateCreate', 'MeetingTemplateField', 'MeetingTemplateMeta', 'MemberPreview', 'MemberPreviewRole', 'MembershipAutomation', 'MembershipAutomationConfigurationWarningsItem', 'MembershipAutomationControl', 'MembershipAutomationCreate', 'MembershipAutomationDefaultValue', 'MembershipAutomationDefinition', 'MembershipAutomationDefinitionScope', 'MembershipAutomationKeepEffect', 'MembershipAutomationMembershipState', 'MembershipAutomationMigration', 'MembershipAutomationMigrationWarning', 'MembershipAutomationPassEffect', 'MembershipAutomationRule', 'MembershipAutomationRuleWhenAbsentVariant2', 'MembershipAutomationRuleWhenAbsentVariant3', 'MembershipAutomationRun', 'MembershipAutomationRunSample', 'MembershipAutomationRunSampleRuleOutcomesItem', 'MembershipAutomationRunSummary', 'MembershipAutomationRunSummaryRulesItem', 'MembershipAutomationStatusPolicy', 'MembershipAutomationStatusPolicyByRoleValueVariant1Variant2', 'MembershipAutomationStatusPolicyByRoleValueVariant1Variant3', 'MembershipAutomationStatusPolicyByRoleValueVariant1Variant4', 'MembershipAutomationStatusPolicyByRoleValueVariant2', 'MembershipAutomationValues', 'MembershipCreate', 'MembershipUpdate', 'MetaDataCreatedId', 'MetaDataEntityId', 'MetaDataEntityPerson', 'MetaDataPersonId', 'MovementSuggestion', 'MovementSuggestionUpdate', 'MovementSuggestionsUpdate', 'NewsletterIntegrationGroupMapping', 'NewsletterIntegrationGroupMappingCreate', 'NewsletterIntegrationListOption', 'NewsletterIntegrationOptions', 'NewsletterOptInData', 'NewsletterOptInList', 'NewsletterOptInPerson', 'NewsletterOptInStatus', 'Note', 'NoteCreate', 'NoteDomainObjectLink', 'NoteLinks', 'NoteMetadata', 'NoteMetadataCreatedPersonVariant2', 'NoteUpdate', 'OAuthClient', 'OAuthClientCreate', 'OAuthClientCreated', 'OAuthClientUpdate', 'OpenGraphActor', 'OpenGraphAlbum', 'OpenGraphArticle', 'OpenGraphAudio', 'OpenGraphBook', 'OpenGraphImage', 'OpenGraphMusic', 'OpenGraphProfile', 'OpenGraphSong', 'OpenGraphVideo', 'OpenMeetingRequest', 'PasswordResetCreate', 'PasswordResetSessionCreate', 'PatchGroupsGroupIdMembersAutomationBody', 'PatchGroupsIdBody', 'PatchPersonsIdBody', 'PatchPersonsIdBodyPrivacyPolicyAgreement', 'PatchPersonsPersonidMergeDuplicateidData', 'PatchSecuritylevelsIdBody', 'PatchSecuritylevelsIdResponse', 'Permission', 'PermissionAssignmentGroup', 'PermissionAssignmentGroupType', 'PermissionAssignmentHigherTarget', 'PermissionAssignmentPerson', 'PermissionAssignmentStatus', 'PermissionAssignmentSummary', 'PermissionAssignmentSummaryAssignments', 'PermissionAssignmentTarget', 'PermissionAssignmentTargetReference', 'PermissionAssignmentTargetStatistics', 'PermissionBulkChange', 'PermissionDefinition', 'PermissionDefinitionModule', 'PermissionDefinitionSelection', 'PermissionDelete', 'PermissionModification', 'PermissionPersonSelection', 'PermissionPersonSummaryEntry', 'PermissionPersonSummarySelection', 'PermissionPersonWithOrigins', 'PermissionPersonWithOriginsOriginsItemVariant1', 'PermissionPersonWithOriginsOriginsItemVariant2', 'PermissionPersonWithOriginsOriginsItemVariant3', 'PermissionPersonWithOriginsOriginsItemVariant4', 'PermissionPersonWithOriginsOriginsItemVariant5', 'PermissionPersonWithOriginsOriginsItemVariant6', 'PermissionPersonWithOriginsOriginsItemVariant7', 'PermissionPersons', 'PermissionPersonsMeta', 'PermissionReplace', 'PermissionUpdate', 'PermissionWithOrigins', 'Person', 'PersonDuplicate', 'PersonEmail', 'PersonEmailsItem', 'PersonInformationExport', 'PersonMasterData', 'PersonMergeGroupDiff', 'PersonMergeGroupsDiff', 'PersonMergeInfo', 'PersonMergePersonDiff', 'PersonPasswordUpdate', 'PersonPostStatistics', 'PersonPrivacyPolicy', 'PersonPrivacyPolicyAgreement', 'PersonPrivacyPolicyChildResult', 'PersonPrivacyPolicyChildUpdate', 'PersonPrivacyPolicyOwner', 'PersonPrivacyPolicyRelationshipsItem', 'PersonPrivacyPolicyRelationshipsItemRelationshipType', 'PersonPrivacyPolicyUpdate', 'PersonProperties', 'PersonRelationship', 'PersonServiceRequestUpdate', 'PersonSetting', 'PersonSettingUpdate', 'PersonTwoFactorEnabled', 'PersonTwoFactorForce', 'PersonTwoFactorForceUpdate', 'PersonTwoFactorVerify', 'PersonUpdateable', 'PlaceholderItem', 'PlaceholderItemItemsItem', 'PlaceholderMenuGroup', 'PollForNewsResult', 'PossibleEventPerson', 'PossiblePostGroup', 'Post', 'PostActionsBody', 'PostCaptchaBody', 'PostCaptchaResponse', 'PostCcliAuthorizationData', 'PostComment', 'PostCommentCreate', 'PostCommentReaction', 'PostCommentReactionCreate', 'PostCreate', 'PostDonationReceiptAccessTokenBody', 'PostEventsIdAgendaPrintBody', 'PostEventsIdAgendaPrintData', 'PostEventsIdCancelBody', 'PostExternalloginsSamlMetadataParseData', 'PostFeatureusageBody', 'PostFinanceBillsElectronicInvoiceInspectBody', 'PostFinanceDonatorsDonatorCoupleIdReceiptsDeliveryBody', 'PostFinanceEubpSubmissionsIdGenerateData', 'PostGroupsBody', 'PostGroupsGroupIdMeetingsMeetingIdMembersMissingBody', 'PostGroupsGroupIdMembersAutomationRunsBody', 'PostGroupsIdMeetingsBody', 'PostImageMeta', 'PostInstallationSyncOidcBody', 'PostInstallationSyncOidcData', 'PostInstance', 'PostLabelsData', 'PostLoginTwofactorSetupActivateData', 'PostMarkdownCheckBody', 'PostMarkdownCheckData', 'PostMarkdownCheckDataReasonItem', 'PostNpsBody', 'PostNpsResponse', 'PostPermissionsAssignmentTargetsHigherLevelsQueryBody', 'PostPermissionsAssignmentTargetsPersonSummaryQueryBody', 'PostPermissionsAssignmentTargetsPersonSummaryQueryData', 'PostPermissionsAssignmentTargetsPersonSummaryQueryDataTargetsItem', 'PostPermissionsBulkBody', 'PostPermissionsPromoteBody', 'PostPersonsBody', 'PostPersonsPersonIdArchiveBody', 'PostPersonsPersonIdRelationshipsBody', 'PostPersonsPropertiesBody', 'PostProbesBody', 'PostPublicgroupsGroupIdMailToLeadersData', 'PostPublicgroupsGroupIdSignupResponse', 'PostPublicgroupsGroupIdTokenDataVariant2', 'PostPublicgroupsSignupConfirmConfirmationTokenData', 'PostQueuesQueueData', 'PostReaction', 'PostResetPasswordData', 'PostSecuritylevelsIdBody', 'PostSecuritylevelsIdResponse', 'PostSimulateBody', 'PostSongsSongIdArrangementsArrangementIdFilesCcliBodyVariant1', 'PostSongsSongIdArrangementsArrangementIdFilesCcliBodyVariant2', 'PostSongsSongIdArrangementsArrangementIdFilesCcliBodyVariant3', 'PostSummarySubscriptionOptions', 'PostTriggersBody', 'PostTwofactorTotpData', 'PostUpdate', 'Printer', 'Probe', 'ProbeInvocation', 'ProbeLogicalExpression', 'ProbeMembershipGroupTraversalExpression', 'ProbeMembershipTraversalExpression', 'ProbeMembershipTraversalExpressionData', 'ProbeRelationshipTraversalExpression', 'ProbeRelationshipTraversalExpressionData', 'ProbeTraversalExpression', 'ProbeTraversalExpressionData', 'Profile', 'ProfileAddressUpdate', 'ProfileGroupsItem', 'ProfileServicesItem', 'ProfileSignUpGroupVariant1', 'ProfileTagsItem', 'ProfileTeamItem', 'ProfileUpdate', 'ProfileUpdateDenominationVariant2', 'ProfileUpdateServicesItem', 'ProfileUpdateTeamItem', 'ProfileUpdateTeamItemPerson', 'PublicGroup', 'PublicGroupAddress', 'PublicGroupDeprecated', 'PublicGroupDetail', 'PublicGroupFormField', 'PublicGroupFormFieldOptionsItem', 'PublicGroupFormResult', 'PublicGroupFormResultSignUpPersonsItem', 'PublicGroupFormResultSignUpPersonsItemFormDataItem', 'PublicGroupInformation', 'PublicGroupLeaderMailCreate', 'PublicGroupPossibleRequesters', 'PublicGroupSettings', 'PublicGroupSignOutRequest', 'PublicGroupSignUpPersonsItem', 'PublicGroupSignoutData', 'PublicGroupSignupCreate', 'PublicGroupSignupCreateFormsItem', 'PublicGroupSignupCreateFormsItemFormItem', 'PublicGroupToken', 'PublicGroupTokenCreate', 'PublicRelationGroupHomepage', 'PublicRelationTag', 'PublicRelationsMasterData', 'PutConfigRequest', 'PutDynamicgroupsIdRulesetResponse', 'PutGroupsGroupIdMeetingsMeetingIdBody', 'PutGroupsGroupIdMembersAutomationControlsPersonIdBody', 'PutGroupsGroupIdMembersPersonIdData', 'PutGroupsGroupIdMembersPersonIdDataT0', 'PutPermissionsLockedData', 'PutPostsSeenBody', 'PutTagsDomainTypeDomainIdBody', 'Registration', 'RegistrationConfig', 'RegistrationConfigAdmin', 'RegistrationConfigCampusesItem', 'RegistrationConfigFieldsItem', 'RegistrationConfigFieldsItemField', 'RegistrationConfigUpdate', 'RegistrationConfigUpdateCampusesItem', 'RegistrationConfigUpdateFieldsItem', 'RegistrationConfirm', 'RegistrationConvert', 'RegistrationConvertFormData', 'RegistrationCreate', 'RegistrationPossibleMatchesItem', 'RelationshipType', 'RelationshipTypeCreate', 'RelationshipTypeUpdate', 'RepeatCalculationBase', 'RepeatCalculationCreate', 'RepeatCalculationOccurrence', 'RepeatCalculationOccurrenceCalculated', 'Report', 'ReportAnswer', 'ReportCreate', 'ReportCreateReporter', 'ReportObjectPost', 'ReportObjectPostComment', 'ResolvedDomainObject', 'Resource', 'ResourceCreate', 'ResourceMasterData', 'ResourceStatistics', 'ResourceType', 'ResourceTypeCreate', 'ResourceTypeUpdate', 'ResourceUpdate', 'Role', 'RoleCreate', 'RosterICalSetting', 'Routine', 'RoutineActionValidation', 'RoutineCreate', 'RoutineCreateDomainContext', 'RoutineRun', 'RoutineRunBulkUpdate', 'RoutineRunUpdate', 'RoutineStepRepeat', 'RoutineStepRepeatActionData', 'RoutineStepUpdateRepeat', 'RoutineStepUpdateWithoutRepeat', 'RoutineStepWithoutRepeat', 'RoutineTrigger', 'RoutineUpdate', 'RssFeed', 'SamlIdpMetadataDescriptor', 'SamlMetadataEndpoint', 'SamlMetadataParseCreate', 'SecurityLevel', 'Service', 'ServiceCandidate', 'ServiceCandidateAssignment', 'ServiceCandidateAssignmentEventService', 'ServiceCandidateScoreHint', 'ServiceCreate', 'ServiceExchangeCandidate', 'ServiceExchangeEvent', 'ServiceExchangePerson', 'ServiceExchangeRequest', 'ServiceExchangeRequestCreate', 'ServiceExchangeRequestMeta', 'ServiceGroup', 'ServiceGroupCreate', 'ServiceGroupPersonPreference', 'ServiceGroupPersonPreferenceModifiedPerson', 'ServiceGroupUpdate', 'ServiceRequest', 'ServiceRequestAnswer', 'ServiceRequestEvent', 'ServiceRequestPermissions', 'ServiceRequestUndoCreate', 'ServiceRequestUndoResult', 'ServiceRequestUpdate', 'ServiceUpdate', 'Sex', 'SexCreate', 'SexUpdate', 'SimpleAppointment', 'SimpleWikiPage', 'SimpleWikiPageDeprecated', 'SimpleWikiPagePermissions', 'Song', 'SongCategory', 'SongCategoryCreate', 'SongCategoryUpdate', 'SongCreate', 'SongDeprecated', 'SongSource', 'SongSourceCreate', 'SongSourceUpdate', 'SongUpdate', 'SongUsage', 'SplitTransaction', 'SplitTransactionChildCreate', 'SplitTransactionCreate', 'SplitTransactionStornoCreate', 'SplitTransactionUpdate', 'SsoLogin', 'StartStopChat', 'StatementMovement', 'StatementMovementUpdate', 'StatementStatistics', 'Status', 'StatusCreate', 'StatusUpdate', 'StoredAddress', 'StoredAddressDeprecated', 'SubscriptionGroup', 'SubscriptionGroupMeta', 'SubscriptionGroupMetaCreatedPerson', 'SubscriptionLegacyMeetingRequests', 'SubscriptionLegacyServiceRequests', 'SubscriptionMeetingRequests', 'SubscriptionPost', 'SubscriptionPostSummary', 'SubscriptionPostSummaryOptions', 'SubscriptionPublicChannel', 'SubscriptionResource', 'SubscriptionServiceRequests', 'SubscriptionUpdate', 'SumBalanceReportCreate', 'SyncAdapter', 'SyncAdapterCreate', 'SyncAdapterUpdate', 'SyncConflictCreate', 'SyncConflictData', 'SyncConflictDataCreate', 'SyncConflictUpdate', 'SyncConflicts', 'SyncEntityMapping', 'SyncEntityMappingCreate', 'SyncEntityMappingUpdate', 'SyncExecutionBehavior', 'SyncExecutionBehaviorCreate', 'SyncExecutionBehaviorDelete', 'SyncExecutionBehaviorLink', 'SyncExecutionBehaviorUpdate', 'SyncExecutionCounts', 'SyncExecutionCreate', 'SyncExecutionDetails', 'SyncExecutionDetailsFilterValue', 'SyncExecutionDetailsSystemES', 'SyncExecutionMapping', 'SyncExecutionProperty', 'SyncExecutionSummary', 'SyncExternalSystemTestCreate', 'SyncFieldMappingEntries', 'SyncFieldMappingEntryCreate', 'SyncFieldMappingUpdate', 'SyncJobConfigurationCreate', 'SyncJobConfigurationUpdate', 'SyncJobFilter', 'SyncJobFilterCreate', 'SyncJobFilters', 'SyncJobFiltersUpdate', 'SyncJobProperties', 'SyncJobPropertiesUpdate', 'SyncJobProperty', 'SyncJobPropertyCreate', 'SyncJobPropertyLists', 'SyncLog', 'SyncLogCreate', 'SyncLogCreateChangesItem', 'SyncLogJob', 'SyncLogJobExternalSystem', 'SyncLogsCreate', 'SyncLogsPersisted', 'Tag', 'TagAssignmentCreate', 'TagCreate', 'TagUpdate', 'TagWithCount', 'TargetGroup', 'TargetGroupCreate', 'TaxRate', 'TaxRateCreate', 'TaxRateUpdate', 'TaxType', 'TaxTypeCreate', 'TaxTypeUpdate', 'Transaction', 'TransactionBatchFilter', 'TransactionBatchResult', 'TransactionBatchUpdate', 'TransactionBatchUpdateChangeset', 'TransactionBulkCreateItem', 'TransactionCreate', 'TransactionDeprecated', 'TransactionPermissions', 'TransactionPurpose', 'TransactionPurposeCreate', 'TransactionPurposeUpdate', 'TransactionStornoCreate', 'TransactionSummaryCostCenter', 'TransactionSummaryCostCenterPeriods', 'TransactionSummaryCostCenterPeriodsEndDate', 'TransactionSummaryCostCenterSummary', 'TransactionSummaryCreditDebit', 'TransactionSummaryCreditDebitSummary', 'TransactionSummaryCreditDebitSummaryAccountsItem', 'TransactionSummaryDonation', 'TransactionSummaryDonationSummary', 'TransactionSummaryDonationSummaryDonatorsItem', 'TransactionUpdate', 'Translation', 'TranslationKey', 'TranslationKeyUpdate', 'TurnoverReportCreate', 'TwoFactorLoginResult', 'TwoFactorSetupActivate', 'TwoFactorSetupSecret', 'UserRule', 'UserRuleCreate', 'UserRulesUpdate', 'WebsiteDataCalendar', 'WebsiteDataCreate', 'WebsiteDataPerson', 'WebsiteDataPersonDomainData', 'WebsiteDataPostsInGroup', 'WebsiteDataPostsInGroupDomainData', 'WebsiteDataStaff', 'WebsiteDataWithoutInclude', 'Weekday', 'WidgetActionAllBirthdaysAll', 'WidgetActionAppointmentsAll', 'WidgetActionDataAppointment', 'WidgetActionDataBooking', 'WidgetActionDataEvent', 'WidgetActionDataGroup', 'WidgetActionDataPerson', 'WidgetActionDataPostExternal', 'WidgetActionDataPostInternal', 'WidgetActionDataResource', 'WidgetActionDataUrl', 'WidgetActionExchangeRequestsAll', 'WidgetActionFavoriteGroupsAll', 'WidgetActionGeneralUrl', 'WidgetActionGroupMeetingAll', 'WidgetActionMyBookingsAll', 'WidgetActionMyGroupsAll', 'WidgetActionMyResourcesAll', 'WidgetActionPostsAll', 'WidgetActionServiceRequestsAll', 'WidgetActionSongsToLearnAll', 'WidgetActionUpcomingServicesAll', 'WidgetAvatar', 'WidgetCommon', 'WidgetCommonItem', 'WidgetCommonItemDetails', 'WidgetCount', 'WidgetDate', 'WidgetDateFilterVariant1', 'WidgetDateFilterVariant1OptionsItem', 'WidgetDateItem', 'WidgetDateItemDetails', 'WidgetDateItemInfosItem', 'WidgetDateWidgetSettings', 'WidgetDetail', 'WidgetDetailItem', 'WidgetDetailItemRowEntry', 'WidgetDetailRowDomainObjects', 'WidgetDetailRowInfoLine', 'WidgetDetailRowPrimary', 'WidgetDetailRowProperties', 'WidgetDetailRowPropertiesPropertiesItem', 'WidgetDetailRowStatus', 'WidgetDetailRowStatusStatusItem', 'WidgetDetailRowTopLine', 'WidgetDomainObject', 'WidgetDomainObjectItem', 'WidgetDomainObjectItemDetails', 'WidgetDomainObjectItemInfosItem', 'WidgetGroupingOption', 'WidgetHidden', 'WidgetInfoItem', 'WidgetInfoList', 'WidgetInfoSubItem', 'WidgetItemActionAppointmentDetails', 'WidgetItemActionBirthdayDetails', 'WidgetItemActionBookingDetails', 'WidgetItemActionEventAgenda', 'WidgetItemActionEventDetails', 'WidgetItemActionEventfactDetails', 'WidgetItemActionExchangeRequests', 'WidgetItemActionGroupDetails', 'WidgetItemActionMyResourcesDetails', 'WidgetItemActionPostDetails', 'WidgetItemActionServiceRequests', 'WidgetItemActionSongsToLearnDetails', 'WidgetPost', 'WidgetPostItem', 'WidgetPostItemDetails', 'WidgetSettingsCommon', 'WidgetTopLine', 'WikiCategory', 'WikiCategoryCreate', 'WikiCategoryUpdate', 'WikiPage', 'WikiPageCreate', 'WikiPageUpdate', 'WikiSearchResult']
+__all__ = ['Absence', 'AbsenceCreate', 'AbsenceReason', 'AbsenceUpdate', 'Account', 'AccountClass', 'AccountClassCreate', 'AccountClassUpdate', 'AccountCreate', 'AccountGroup', 'AccountGroupCreate', 'AccountGroupUpdate', 'AccountImportTemplateCreate', 'AccountPermissions', 'AccountStatement', 'AccountStatementPreview', 'AccountStatementReportCreate', 'AccountStatementStatistics', 'AccountStatementUpdate', 'AccountType', 'AccountTypeCreate', 'AccountTypeUpdate', 'AccountUpdate', 'AccountingPeriod', 'AccountingPeriodBalanceTransfer', 'AccountingPeriodCreate', 'AccountingPeriodPermissions', 'AccountingPeriodUpdate', 'Action', 'ActionGroup', 'ActionMetaData', 'Address', 'AddressDeprecated', 'AddressInterface', 'AddressSearchResult', 'AddressSearchResultDomainObjectCampusOrChurch', 'AddressSearchResultDomainObjectVariant3', 'AgeGroup', 'AgeGroupCreate', 'Agenda', 'AgendaCreate', 'AgendaDeprecated', 'AgendaExport', 'AgendaExportCreate', 'AgendaItemHeader', 'AgendaItemInputHeader', 'AgendaItemInputSong', 'AgendaItemInputText', 'AgendaItemListUpdate', 'AgendaItemPatch', 'AgendaItemSong', 'AgendaItemSongArrangement', 'AgendaItemText', 'AgendaItemTextDeprecated', 'AgendaMailCreate', 'AgendaResponsible', 'AgendaResponsiblePerson', 'AgendaServiceGroupNote', 'AgendaServiceGroupNoteCreate', 'AgendaServiceGroupNoteUpdate', 'AgendaTemplateCreate', 'AgendaTemplateUpdate', 'AgendaUpdate', 'AppointmentAdditionalCreate', 'AppointmentAdditionals', 'AppointmentAddressCreate', 'AppointmentBase', 'AppointmentBaseCalendar', 'AppointmentBooking', 'AppointmentBookingChangeImpact', 'AppointmentBookingCreate', 'AppointmentBookingImpactOccurrence', 'AppointmentCalculated', 'AppointmentCalculatedCalculatedDatesVariant1Value', 'AppointmentChangeImpactCreate', 'AppointmentCreate', 'AppointmentEvent', 'AppointmentEventChangeImpact', 'AppointmentEventChangeImpactEvent', 'AppointmentEventCreate', 'AppointmentEventCreateServicesItem', 'AppointmentEventServiceChangeImpact', 'AppointmentExceptionCreate', 'AppointmentExeptions', 'AppointmentOccurrence', 'AppointmentOccurrenceDate', 'AppointmentOccurrenceList', 'AppointmentOccurrenceListAppointment', 'AppointmentOccurrenceListBase', 'AppointmentOccurrenceListCalculated', 'AppointmentSignup', 'AppointmentSignupCreate', 'AppointmentSplitUpdate', 'AppointmentTemplate', 'AppointmentTemplateAddressCreate', 'AppointmentTemplateCreate', 'AppointmentTemplateImage', 'AppointmentTemplateUpdate', 'AppointmentTemplateWritten', 'AppointmentUpdate', 'Arrangement', 'ArrangementCreate', 'ArrangementDeprecated', 'ArrangementFileTranspose', 'ArrangementFileTransposeCreate', 'ArrangementUpdate', 'Association', 'BalanceReportCreate', 'Bill', 'BillCreateWithSplit', 'BillCreateWithSuggestion', 'BillCreateWithTransaction', 'BillFile', 'BillFileMetaData', 'BillUpdate', 'BlogItem', 'BookingAdditional', 'BookingAdditionalMeta', 'BookingAppointmentUpdate', 'BookingBase', 'BookingCalculated', 'BookingCalculatedCalculated', 'BookingCalculatedWithIncludes', 'BookingCalculatedWithIncludesBase', 'BookingCalculatedWithIncludesBaseInvolvedPersonsDomainObjects', 'BookingCalculatedWithIncludesBaseResource', 'BookingCalculatedWithIncludesBaseResourceInvolvedPersonsDomainObjects', 'BookingCalculatedWithIncludesCalculated', 'BookingConflict', 'BookingConflictRequestBody', 'BookingConflictUpdate', 'BookingCreate', 'BookingException', 'BookingSplitCreate', 'BookingStandaloneUpdate', 'BookingWithIncludes', 'BookingWithIncludesAdditionalInfosVariant1', 'BookingWithIncludesCalculatedDatesVariant1Value', 'BulkEventDeclineUpdate', 'BulkEventServiceAssignmentCreate', 'BulkFollowUpActionCreate', 'BulkFollowUpActionCreateDuration', 'BulkGroupAddParentGroupUpdate', 'BulkGroupAgeGroupsUpdate', 'BulkGroupDelTagUpdate', 'BulkGroupMeetingTimeUpdate', 'BulkGroupSetCampusUpdate', 'BulkGroupSetGroupCategoryUpdate', 'BulkGroupSetInformLeaderUpdate', 'BulkGroupSetMaxMembersUpdate', 'BulkGroupSetShowInMemberStatisticUpdate', 'BulkGroupSetSignUpOpenUpdate', 'BulkGroupSetTargetGroupUpdate', 'BulkGroupSetWeeklyMeetingUpdate', 'BulkGroupStatusUpdate', 'BulkGroupVisibilityUpdate', 'BulkGroupWeekdayUpdate', 'BulkInfos', 'BulkJobCreate', 'BulkJobCreateActionContext', 'BulkJobQueued', 'BulkMemberEmailActionCreate', 'BulkMembershipActionCreate', 'BulkMembershipActionUpdate', 'BulkPersonAddDepartmentUpdate', 'BulkPersonAddPersonAuthUpdate', 'BulkPersonChangeCampusUpdate', 'BulkPersonChangeFamilyStatusUpdate', 'BulkPersonChangeNationalityUpdate', 'BulkPersonChangeSexUpdate', 'BulkPersonChangeStatusUpdate', 'BulkPersonDelPersonTagUpdate', 'BulkPersonDeleteDepartmentUpdate', 'BulkPersonDeleteFromGroupUpdate', 'BulkPersonMembershipCreate', 'BulkPersonMembershipFieldUpdate', 'BulkPersonMembershipUpdate', 'BulkPersonTagsActionUpdate', 'BulkTagCreate', 'Bulkletter', 'BulkletterCreate', 'BulkletterCreated', 'BulkletterReceiver', 'CCLIContentAvailability', 'CCLISong', 'CCLISongContent', 'Calendar', 'CalendarCreate', 'CalendarICalImportResult', 'CalendarUpdate', 'Campus', 'CampusAddress', 'CampusCreate', 'CampusUpdate', 'CashDiscount', 'CashDiscountCreate', 'CashDiscountUpdate', 'Chat', 'ChatCreate', 'ChatUpdate', 'Checkin', 'CheckinCreate', 'CheckinMembershipCreate', 'CheckinPerson', 'CheckinPersonCreate', 'CheckinPersonDataCreate', 'CheckinPersonDataCreatePrivacyPolicyAgreement', 'CheckinPersonUpdate', 'Client', 'ClientCreate', 'ClientUpdate', 'Color', 'CombinedDonationReceipts', 'CommentViewer', 'CommentViewerCreate', 'CommentViewerUpdate', 'Config', 'ContactLabel', 'ContactLabelCreate', 'ContactLabelUpdate', 'CostCenter', 'CostCenterBulkCreate', 'CostCenterCreate', 'CostCenterStatementReportCreate', 'CostCenterStored', 'CostCenterUpdate', 'CtFile', 'CtFileImageMetadata', 'CtFileImageOption', 'CtFileImageOptionCrop', 'CtFileImageOptionFocus', 'DbField', 'DbFieldCategory', 'DbFieldCreate', 'DbFieldDeprecated', 'DbFieldOption', 'DbFieldOptionColumn', 'DbFieldOptionCreate', 'DbFieldOptionUpdate', 'DbFieldType', 'DbFieldUpdate', 'DeleteGroupsGroupIdMeetingsMeetingIdMembersMemberIdBody', 'DeleteSimulateData', 'Denomination', 'Department', 'DepartmentDeprecated', 'Deprecated', 'Device', 'DeviceDeprecated', 'DeviceUpdate', 'DomainObjectAction', 'DomainObjectActionDomainAttributes', 'DomainObjectAppointment', 'DomainObjectAppointmentOccurrence', 'DomainObjectAppointmentOccurrenceDomainAttributes', 'DomainObjectCalendar', 'DomainObjectCalendarDomainAttributes', 'DomainObjectEvent', 'DomainObjectEventDomainAttributes', 'DomainObjectExternalPerson', 'DomainObjectExternalPersonDomainAttributes', 'DomainObjectFile', 'DomainObjectFurtherLink', 'DomainObjectGroup', 'DomainObjectGroupDomainAttributes', 'DomainObjectGroupMembership', 'DomainObjectGroupMembershipDomainAttributes', 'DomainObjectGrouphomepage', 'DomainObjectGrouphomepageDomainAttributes', 'DomainObjectLogo', 'DomainObjectOsmAddress', 'DomainObjectPayload', 'DomainObjectPerson', 'DomainObjectPersonDomainAttributes', 'DomainObjectPost', 'DomainObjectRole', 'DomainObjectSong', 'DomainObjectWikiPage', 'DomainObjectWikiPageDomainAttributes', 'DonationReceipt', 'DonationReceiptAccess', 'DonationReceiptCreate', 'DonationReceiptDeliveryPreview', 'DonationReceiptDeliveryRequest', 'DonationReceiptEmailPreview', 'DonationReceiptJobResult', 'DonationReceiptsCreate', 'Donator', 'DonatorDeprecated', 'DonatorHasDonatorData', 'DynamicGroupProcess', 'DynamicGroupProcessHandleMembership', 'DynamicGroupProcessHandleMembershipCommentVariant5', 'DynamicGroupProcessHandleMembershipGroupMemberStatusVariant5', 'DynamicGroupProcessHandleMembershipGroupTypeRoleIdVariant5', 'DynamicGroupProcessHandleMembershipMemberStartDateVariant5', 'DynamicGroupProcessSets', 'DynamicGroupProcessSetsGroupAndQueryResult', 'DynamicGroupProcessSetsGroupOnly', 'DynamicGroupProcessSetsQueryResultOnly', 'DynamicGroupQuery', 'DynamicGroupQueryParams', 'DynamicGroupQueryParamsComputedFieldsItem', 'DynamicGroupQueryParamsTest', 'DynamicGroupRefreshError', 'DynamicGroupRefreshResult', 'DynamicGroupRule', 'DynamicGroupRuleSetUpdate', 'DynamicGroupStatusUpdate', 'DynamicGroupValueDefault', 'DynamicGroupValueUnchanged', 'ElectronicInvoice', 'ElectronicInvoiceAddress', 'ElectronicInvoiceDetails', 'ElectronicInvoiceDetailsContractsItem', 'ElectronicInvoiceDetailsNotesItem', 'ElectronicInvoiceDetailsPaymentMeansItem', 'ElectronicInvoiceDetailsPaymentTermsItem', 'ElectronicInvoiceDetailsPaymentTermsItemDiscountsItem', 'ElectronicInvoiceDetailsPositionsItem', 'ElectronicInvoiceDetailsTaxesItem', 'ElectronicInvoiceDetailsTotals', 'ElectronicInvoiceParty', 'ElectronicInvoicePartyContact', 'ElectronicInvoicePartyTaxIdsItem', 'EmailPlaceholderStatistics', 'EmailPlaceholderStatisticsCreate', 'EmailPreview', 'EmailPreviewCreate', 'EmailPreviewCreateEventDispatchNotice', 'EubpHealthInfo', 'EubpPeriodAccountsUpdate', 'EubpSubmission', 'EubpSubmissionAccount', 'EubpSubmissionAccountsUpdate', 'EubpSubmissionCreate', 'EubpSubmissionPeriod', 'EubpSubmissionPreview', 'EubpSubmissionPreviewPeriodsItem', 'EubpSubmissionPreviewPeriodsItemDateRange', 'EubpSubmissionPreviewWarningsItem', 'EubpUnifiedAccount', 'EvangelischeTermineEventType', 'EvangelischeTermineSettingsValidateCreate', 'Event', 'EventChatUpdate', 'EventDetailsPatch', 'EventDetailsUpdate', 'EventDetailsUpdateResult', 'EventDetailsUpdateResultAppointment', 'EventFact', 'EventFactExportCreate', 'EventFactUpdate', 'EventMailCreate', 'EventMailSendResult', 'EventMasterData', 'EventPermissions', 'EventReadWithServices', 'EventService', 'EventServiceCountUpdate', 'EventServiceEventVariant2', 'EventServicePermissions', 'EventServicesUpdate', 'EventTemplate', 'EventTemplateService', 'ExternalLogin', 'ExternalLoginAuthorizationStart', 'ExternalLoginCreate', 'ExternalLoginLinkCreate', 'ExternalLoginLinkResult', 'ExternalLoginOAuthConfig', 'ExternalLoginOidcConfig', 'ExternalLoginOidcTestError', 'ExternalLoginOidcTestResult', 'ExternalLoginOidcTestStart', 'ExternalLoginPersonCreate', 'ExternalLoginPersonMapping', 'ExternalLoginSamlCertificateMetadata', 'ExternalLoginSamlConfig', 'ExternalLoginSamlConfigIdpX509certMulti', 'ExternalLoginSamlTestMapping', 'ExternalLoginSamlTestResult', 'ExternalLoginSamlTestStart', 'ExternalLoginUpdate', 'ExternalSystem', 'ExternalSystemCreate', 'ExternalSystemUpdate', 'FactNumber', 'FactNumberCreate', 'FactSelect', 'FactSelectCreate', 'FeatureUsage', 'FieldMapping', 'FieldMappingEntry', 'FileDomainUpdate', 'FileLinkCreate', 'FileMetaData', 'FileOrLink', 'FileUpdate', 'FileUpdateCopyTo', 'FileUploadResult', 'FinanceMasterData', 'FinanceTemplate', 'FinanceTemplateAccount', 'FinanceTemplateAccountClass', 'FinanceTemplateAccountGroup', 'FinanceTemplateAccountType', 'FinanceTemplateCashDiscount', 'FinanceTemplateCostCenter', 'FinanceTemplateCounts', 'FinanceTemplateExport', 'FinanceTemplateTaxRate', 'FinanceTemplateTaxType', 'FinanceYearValueComparison', 'FollowUp2', 'FollowUpCompletionCreate', 'FollowUpCreate', 'FollowUpNoteCreate', 'FollowUpPostponeCreate', 'FollowUpResetCreate', 'FollowUpSharedUpdate', 'FollowUpStatistics', 'FollowUpUpdate', 'FurtherLink', 'FurtherLinkCreate', 'GetCaptchaResponse', 'GetCaptchaResponseParameters', 'GetConfigResponse', 'GetConfigResponseLicenseSettings', 'GetGroupMemberstatusResponseItem', 'GetGroupsGroupIdMemberfieldsDataItemGroup', 'GetGroupsGroupIdMemberfieldsDataItemPerson', 'GetGroupsGroupIdMemberfieldsDataItemVariant1', 'GetGroupsGroupIdMemberfieldsDataItemVariant2', 'GetGroupsGroupIdMembersAutomationMigrationPreviewData', 'GetGroupsIdQrcodecheckinPersonIdPdfData', 'GetInfoResponse', 'GetLogsStatisticsLoginDataItem', 'GetMenuResponse', 'GetMenuResponseAdmin', 'GetMenuResponseAdminActionsItem', 'GetMenuResponseAdminPrimaryItem', 'GetMenuResponseFamilyItem', 'GetMenuResponseHelp', 'GetMenuResponseHelpActionsItem', 'GetMenuResponseHelpPrimaryItem', 'GetMenuResponseHelpSecondaryItem', 'GetMenuResponseModulesItem', 'GetMenuResponsePersonal', 'GetMenuResponseStationsItem', 'GetMenuResponseUser', 'GetPermissionsDefinitionsData', 'GetPermissionsGlobalPersonSummaryData', 'GetPermissionsOriginsGlobalDomainTypeDomainIdData', 'GetPermissionsOriginsGlobalGroupRolesGroupRoleIdData', 'GetPermissionsOriginsGlobalPersonsPersonIdData', 'GetPermissionsOriginsInternalPersonsPersonIdData', 'GetPermissionsOriginsInternalPersonsPersonIdDataGroupsItem', 'GetPermissionsOverviewData', 'GetPermissionsOverviewDataCategoriesItem', 'GetPermissionsOverviewDataCategoriesItemTargetsItem', 'GetPersonsBirthdaysDataItem', 'GetPersonsDuplicatesDataItem', 'GetPersonsIdLoginstringResponse', 'GetPersonsPersonIdConsentstatusData', 'GetPersonsRelationshipsDataItem', 'GetSearchDataItem', 'GetSecuritylevelsIdResponse', 'GetSyncExternalsystemsIdFieldmappingsDomaintypeNosuggestionsDataVariant1', 'GetWidgetsBlogData', 'GlobalPermissions', 'GlobalPermissionsChurchcal', 'GlobalPermissionsChurchcheckin', 'GlobalPermissionsChurchcore', 'GlobalPermissionsChurchdb', 'GlobalPermissionsChurchgroup', 'GlobalPermissionsChurchreport', 'GlobalPermissionsChurchresource', 'GlobalPermissionsChurchservice', 'GlobalPermissionsChurchsync', 'GlobalPermissionsChurchwiki', 'GlobalPermissionsFinance', 'GlobalPermissionsPost', 'Group', 'GroupAddressCreate', 'GroupAddressUpdate', 'GroupCategory', 'GroupCategoryCreate', 'GroupCategoryMeta', 'GroupDuplicateCreate', 'GroupExportCreate', 'GroupFollowUp', 'GroupHierarchy', 'GroupHomepage', 'GroupHomepageFilter', 'GroupHomepageFilterCreate', 'GroupHomepageUpdate', 'GroupInformation', 'GroupMeeting', 'GroupMeetingForMember', 'GroupMeetingMember', 'GroupMeetingStatistics', 'GroupMember', 'GroupMemberCounts', 'GroupMemberDeprecated', 'GroupMemberExportColumn', 'GroupMemberExportConfig', 'GroupMemberExportCreate', 'GroupMemberExportTemplate', 'GroupMemberFieldGroup', 'GroupMemberFieldGroupCreate', 'GroupMemberFieldGroupDeprecated', 'GroupMemberFieldGroupOption', 'GroupMemberFieldGroupOptionCreate', 'GroupMemberFieldGroupOptionPatch', 'GroupMemberFieldGroupPatch', 'GroupMemberFieldGroupUpdate', 'GroupMemberFieldPerson', 'GroupMemberFieldPersonDbField', 'GroupMemberFieldPersonUpdate', 'GroupMemberFieldsItem', 'GroupMemberGroup', 'GroupMemberHistoryEntry', 'GroupMemberHistoryEntryCurrent', 'GroupMemberHistoryEntryPrevious', 'GroupMemberMeeting', 'GroupMemberNewsletter', 'GroupMemberNewsletterPersonStatus', 'GroupMemberPerson', 'GroupMemberShort', 'GroupMemberStatistic', 'GroupMemberStatisticBucket', 'GroupMemberStatisticDateExtreme', 'GroupMemberStatistics', 'GroupMembershipRoutine', 'GroupMembershipRoutineUpdate', 'GroupModifiedPerson', 'GroupPermissions', 'GroupPostStatistics', 'GroupPublicPostsStatistic', 'GroupQRCodeCheckin', 'GroupRole', 'GroupRoleUpdate', 'GroupSettings', 'GroupSettingsGroupMeeting', 'GroupSettingsNewMember', 'GroupSignUpConditions', 'GroupSignUpNotificationRequest', 'GroupSignUpNotificationResult', 'GroupSignupConditions', 'GroupStatistics', 'GroupStatisticsMembersVariant1Value', 'GroupStatus', 'GroupType', 'GroupTypeChangeUpdate', 'GroupTypeCreate', 'GroupTypeMeta', 'GroupWikiCategoryPagesItem', 'GroupWikiCategoryPagesItemCategory', 'GroupWikiCategoryPagesItemCategoryPermissions', 'GroupedGroups', 'GroupedGroupsGroupedGroupsValue', 'GrowPath', 'GrowPathCreate', 'GrowPathUpdate', 'HistoryBeforeAfterValue', 'HistoryEntry', 'HistoryLink', 'HtmlTemplate', 'HtmlTemplateAssetUpload', 'HtmlTemplateCreate', 'HtmlTemplateInfo', 'HtmlTemplateUpdate', 'Image', 'ImageImageOption', 'ImageImageOptionCrop', 'ImageImageOptionFocus', 'ImageMetadataUpdateResult', 'ImageUpdate', 'InternalEventPermissions', 'InternalEventRights', 'InternalEventServiceGroupRights', 'InternalEventServiceRights', 'InternalGroupPermissions', 'InternalGroupPermissionsChurchdb', 'InternalGroupPermissionsChurchservice', 'InternalGroupPermissionsFinance', 'InternalPersonPermissions', 'InternalPersonPermissionsChurchdb', 'InternalPersonPermissionsChurchservice', 'Job', 'JobConfigurationReturn', 'JobGroupStatus', 'JobGroupStatusJobs', 'JobLogCreate', 'JobLogEntry', 'JobStatusUpdate', 'LabelCreate', 'LabelTotals', 'LabelTotalsIgnoreAddress', 'LabelTotalsOnlyCompleteAddress', 'LabelTotalsRequest', 'Language', 'LegacyFileMetadata', 'LinkingOpenGraph', 'LinkingOpenGraphData', 'LockedPermission', 'LockedPermissionChange', 'LockedPermissionState', 'LockedPermissionUpdate', 'Log', 'LoginCreate', 'LoginCredentials', 'LoginResult', 'LoginTokenResult', 'LoginTotpVerify', 'MarkdownRequest', 'MarkdownRequestOptions', 'MarkdownRequestSourcesItem', 'MarkdownRequestSourcesItemOptions', 'MeetingRequest', 'MeetingRequestCandidate', 'MeetingRequestCreate', 'MeetingRequestIcsReply', 'MeetingRequestInvitee', 'MeetingRequestInviter', 'MeetingRequestPerson', 'MeetingRequestUpdate', 'MeetingTemplate', 'MeetingTemplateCreate', 'MeetingTemplateField', 'MeetingTemplateMeta', 'MemberPreview', 'MemberPreviewRole', 'MembershipAutomation', 'MembershipAutomationConfigurationWarningsItem', 'MembershipAutomationControl', 'MembershipAutomationCreate', 'MembershipAutomationDefaultValue', 'MembershipAutomationDefinition', 'MembershipAutomationDefinitionScope', 'MembershipAutomationKeepEffect', 'MembershipAutomationMembershipState', 'MembershipAutomationMigration', 'MembershipAutomationMigrationWarning', 'MembershipAutomationPassEffect', 'MembershipAutomationRule', 'MembershipAutomationRuleWhenAbsentAddOrUpdate', 'MembershipAutomationRuleWhenAbsentCreate', 'MembershipAutomationRuleWhenAbsentRemove', 'MembershipAutomationRuleWhenAbsentVariant2', 'MembershipAutomationRun', 'MembershipAutomationRunSample', 'MembershipAutomationRunSampleRuleOutcomesItem', 'MembershipAutomationRunSummary', 'MembershipAutomationRunSummaryRulesItem', 'MembershipAutomationStatusPolicy', 'MembershipAutomationStatusPolicyByRoleValueVariant1Remove', 'MembershipAutomationStatusPolicyByRoleValueVariant1Retain', 'MembershipAutomationStatusPolicyByRoleValueVariant1Update', 'MembershipAutomationStatusPolicyByRoleValueVariant1Variant2', 'MembershipAutomationStatusPolicyByRoleValueVariant1Variant3', 'MembershipAutomationStatusPolicyByRoleValueVariant2', 'MembershipAutomationValues', 'MembershipCreate', 'MembershipUpdate', 'MetaDataCreatedId', 'MetaDataEntityId', 'MetaDataEntityPerson', 'MetaDataPersonId', 'MovementSuggestion', 'MovementSuggestionUpdate', 'MovementSuggestionsUpdate', 'NewsletterIntegrationGroupMapping', 'NewsletterIntegrationGroupMappingCreate', 'NewsletterIntegrationListOption', 'NewsletterIntegrationOptions', 'NewsletterOptInData', 'NewsletterOptInList', 'NewsletterOptInPerson', 'NewsletterOptInStatus', 'Note', 'NoteCreate', 'NoteDomainObjectLink', 'NoteLinks', 'NoteMetadata', 'NoteMetadataCreatedPersonVariant2', 'NoteUpdate', 'OAuthClient', 'OAuthClientCreate', 'OAuthClientCreated', 'OAuthClientUpdate', 'OpenGraphActor', 'OpenGraphAlbum', 'OpenGraphArticle', 'OpenGraphAudio', 'OpenGraphBook', 'OpenGraphImage', 'OpenGraphMusic', 'OpenGraphProfile', 'OpenGraphSong', 'OpenGraphVideo', 'OpenMeetingRequest', 'PasswordResetCreate', 'PasswordResetSessionCreate', 'PatchGroupsGroupIdMembersAutomationBody', 'PatchGroupsIdBody', 'PatchPersonsIdBody', 'PatchPersonsIdBodyPrivacyPolicyAgreement', 'PatchPersonsPersonidMergeDuplicateidData', 'PatchSecuritylevelsIdBody', 'PatchSecuritylevelsIdResponse', 'Permission', 'PermissionAssignmentGroup', 'PermissionAssignmentGroupType', 'PermissionAssignmentHigherTarget', 'PermissionAssignmentPerson', 'PermissionAssignmentStatus', 'PermissionAssignmentSummary', 'PermissionAssignmentSummaryAssignments', 'PermissionAssignmentTarget', 'PermissionAssignmentTargetReference', 'PermissionAssignmentTargetStatistics', 'PermissionBulkChange', 'PermissionDefinition', 'PermissionDefinitionModule', 'PermissionDefinitionSelection', 'PermissionDelete', 'PermissionModification', 'PermissionPersonSelection', 'PermissionPersonSummaryEntry', 'PermissionPersonSummarySelection', 'PermissionPersonWithOrigins', 'PermissionPersonWithOriginsOriginsItemGroupRole', 'PermissionPersonWithOriginsOriginsItemGroupTypeRole', 'PermissionPersonWithOriginsOriginsItemLoggedIn', 'PermissionPersonWithOriginsOriginsItemPerson', 'PermissionPersonWithOriginsOriginsItemPublicUser', 'PermissionPersonWithOriginsOriginsItemStatus', 'PermissionPersonWithOriginsOriginsItemSuperAdmin', 'PermissionPersonWithOriginsOriginsItemVariant1', 'PermissionPersonWithOriginsOriginsItemVariant2', 'PermissionPersonWithOriginsOriginsItemVariant3', 'PermissionPersonWithOriginsOriginsItemVariant4', 'PermissionPersonWithOriginsOriginsItemVariant5', 'PermissionPersonWithOriginsOriginsItemVariant6', 'PermissionPersonWithOriginsOriginsItemVariant7', 'PermissionPersons', 'PermissionPersonsMeta', 'PermissionReplace', 'PermissionUpdate', 'PermissionWithOrigins', 'Person', 'PersonDuplicate', 'PersonEmail', 'PersonEmailsItem', 'PersonInformationExport', 'PersonMasterData', 'PersonMergeGroupDiff', 'PersonMergeGroupsDiff', 'PersonMergeInfo', 'PersonMergePersonDiff', 'PersonPasswordUpdate', 'PersonPostStatistics', 'PersonPrivacyPolicy', 'PersonPrivacyPolicyAgreement', 'PersonPrivacyPolicyChildResult', 'PersonPrivacyPolicyChildUpdate', 'PersonPrivacyPolicyOwner', 'PersonPrivacyPolicyRelationshipsItem', 'PersonPrivacyPolicyRelationshipsItemRelationshipType', 'PersonPrivacyPolicyUpdate', 'PersonProperties', 'PersonRelationship', 'PersonServiceRequestUpdate', 'PersonSetting', 'PersonSettingUpdate', 'PersonTwoFactorEnabled', 'PersonTwoFactorForce', 'PersonTwoFactorForceUpdate', 'PersonTwoFactorVerify', 'PersonUpdateable', 'PlaceholderItem', 'PlaceholderItemItemsItem', 'PlaceholderMenuGroup', 'PollForNewsResult', 'PossibleEventPerson', 'PossiblePostGroup', 'Post', 'PostActionsBody', 'PostCaptchaBody', 'PostCaptchaResponse', 'PostCcliAuthorizationData', 'PostComment', 'PostCommentCreate', 'PostCommentReaction', 'PostCommentReactionCreate', 'PostCreate', 'PostDonationReceiptAccessTokenBody', 'PostEventsIdAgendaPrintBody', 'PostEventsIdAgendaPrintData', 'PostEventsIdCancelBody', 'PostExternalloginsSamlMetadataParseData', 'PostFeatureusageBody', 'PostFinanceBillsElectronicInvoiceInspectBody', 'PostFinanceDonatorsDonatorCoupleIdReceiptsDeliveryBody', 'PostFinanceEubpSubmissionsIdGenerateData', 'PostGroupsBody', 'PostGroupsGroupIdMeetingsMeetingIdMembersMissingBody', 'PostGroupsGroupIdMembersAutomationRunsBody', 'PostGroupsIdMeetingsBody', 'PostImageMeta', 'PostInstallationSyncOidcBody', 'PostInstallationSyncOidcData', 'PostInstance', 'PostLabelsData', 'PostLoginTwofactorSetupActivateData', 'PostMarkdownCheckBody', 'PostMarkdownCheckData', 'PostMarkdownCheckDataReasonItem', 'PostNpsBody', 'PostNpsResponse', 'PostPermissionsAssignmentTargetsHigherLevelsQueryBody', 'PostPermissionsAssignmentTargetsPersonSummaryQueryBody', 'PostPermissionsAssignmentTargetsPersonSummaryQueryData', 'PostPermissionsAssignmentTargetsPersonSummaryQueryDataTargetsItem', 'PostPermissionsBulkBody', 'PostPermissionsPromoteBody', 'PostPersonsBody', 'PostPersonsPersonIdArchiveBody', 'PostPersonsPersonIdRelationshipsBody', 'PostPersonsPropertiesBody', 'PostProbesBody', 'PostPublicgroupsGroupIdMailToLeadersData', 'PostPublicgroupsGroupIdSignupResponse', 'PostPublicgroupsGroupIdTokenDataVariant2', 'PostPublicgroupsSignupConfirmConfirmationTokenData', 'PostQueuesQueueData', 'PostReaction', 'PostResetPasswordData', 'PostSecuritylevelsIdBody', 'PostSecuritylevelsIdResponse', 'PostSimulateBody', 'PostSongsSongIdArrangementsArrangementIdFilesCcliBodyChordPro', 'PostSongsSongIdArrangementsArrangementIdFilesCcliBodyChordSheet', 'PostSongsSongIdArrangementsArrangementIdFilesCcliBodyLyrics', 'PostSongsSongIdArrangementsArrangementIdFilesCcliBodyVariant1', 'PostSongsSongIdArrangementsArrangementIdFilesCcliBodyVariant2', 'PostSongsSongIdArrangementsArrangementIdFilesCcliBodyVariant3', 'PostSummarySubscriptionOptions', 'PostTriggersBody', 'PostTwofactorTotpData', 'PostUpdate', 'Printer', 'Probe', 'ProbeInvocation', 'ProbeLogicalExpression', 'ProbeMembershipGroupTraversalExpression', 'ProbeMembershipTraversalExpression', 'ProbeMembershipTraversalExpressionData', 'ProbeRelationshipTraversalExpression', 'ProbeRelationshipTraversalExpressionData', 'ProbeTraversalExpression', 'ProbeTraversalExpressionData', 'Profile', 'ProfileAddressUpdate', 'ProfileGroupsItem', 'ProfileServicesItem', 'ProfileSignUpGroupVariant1', 'ProfileTagsItem', 'ProfileTeamItem', 'ProfileUpdate', 'ProfileUpdateDenominationVariant2', 'ProfileUpdateServicesItem', 'ProfileUpdateTeamItem', 'ProfileUpdateTeamItemPerson', 'PublicGroup', 'PublicGroupAddress', 'PublicGroupDeprecated', 'PublicGroupDetail', 'PublicGroupFormField', 'PublicGroupFormFieldOptionsItem', 'PublicGroupFormResult', 'PublicGroupFormResultSignUpPersonsItem', 'PublicGroupFormResultSignUpPersonsItemFormDataItem', 'PublicGroupInformation', 'PublicGroupLeaderMailCreate', 'PublicGroupPossibleRequesters', 'PublicGroupSettings', 'PublicGroupSignOutRequest', 'PublicGroupSignUpPersonsItem', 'PublicGroupSignoutData', 'PublicGroupSignupCreate', 'PublicGroupSignupCreateFormsItem', 'PublicGroupSignupCreateFormsItemFormItem', 'PublicGroupToken', 'PublicGroupTokenCreate', 'PublicRelationGroupHomepage', 'PublicRelationTag', 'PublicRelationsMasterData', 'PutConfigRequest', 'PutDynamicgroupsIdRulesetResponse', 'PutGroupsGroupIdMeetingsMeetingIdBody', 'PutGroupsGroupIdMembersAutomationControlsPersonIdBody', 'PutGroupsGroupIdMembersPersonIdData', 'PutGroupsGroupIdMembersPersonIdDataT0', 'PutPermissionsLockedData', 'PutPostsSeenBody', 'PutTagsDomainTypeDomainIdBody', 'Registration', 'RegistrationConfig', 'RegistrationConfigAdmin', 'RegistrationConfigCampusesItem', 'RegistrationConfigFieldsItem', 'RegistrationConfigFieldsItemField', 'RegistrationConfigUpdate', 'RegistrationConfigUpdateCampusesItem', 'RegistrationConfigUpdateFieldsItem', 'RegistrationConfirm', 'RegistrationConvert', 'RegistrationConvertFormData', 'RegistrationCreate', 'RegistrationPossibleMatchesItem', 'RelationshipType', 'RelationshipTypeCreate', 'RelationshipTypeUpdate', 'RepeatCalculationBase', 'RepeatCalculationCreate', 'RepeatCalculationOccurrence', 'RepeatCalculationOccurrenceCalculated', 'Report', 'ReportAnswer', 'ReportCreate', 'ReportCreateReporter', 'ReportObjectPost', 'ReportObjectPostComment', 'ResolvedDomainObject', 'Resource', 'ResourceCreate', 'ResourceMasterData', 'ResourceStatistics', 'ResourceType', 'ResourceTypeCreate', 'ResourceTypeUpdate', 'ResourceUpdate', 'Role', 'RoleCreate', 'RosterICalSetting', 'Routine', 'RoutineActionValidation', 'RoutineCreate', 'RoutineCreateDomainContext', 'RoutineRun', 'RoutineRunBulkUpdate', 'RoutineRunUpdate', 'RoutineStepRepeat', 'RoutineStepRepeatActionData', 'RoutineStepUpdateRepeat', 'RoutineStepUpdateWithoutRepeat', 'RoutineStepWithoutRepeat', 'RoutineTrigger', 'RoutineUpdate', 'RssFeed', 'SamlIdpMetadataDescriptor', 'SamlMetadataEndpoint', 'SamlMetadataParseCreate', 'SecurityLevel', 'Service', 'ServiceCandidate', 'ServiceCandidateAssignment', 'ServiceCandidateAssignmentEventService', 'ServiceCandidateScoreHint', 'ServiceCreate', 'ServiceExchangeCandidate', 'ServiceExchangeEvent', 'ServiceExchangePerson', 'ServiceExchangeRequest', 'ServiceExchangeRequestCreate', 'ServiceExchangeRequestMeta', 'ServiceGroup', 'ServiceGroupCreate', 'ServiceGroupPersonPreference', 'ServiceGroupPersonPreferenceModifiedPerson', 'ServiceGroupUpdate', 'ServiceRequest', 'ServiceRequestAnswer', 'ServiceRequestEvent', 'ServiceRequestPermissions', 'ServiceRequestUndoCreate', 'ServiceRequestUndoResult', 'ServiceRequestUpdate', 'ServiceUpdate', 'Sex', 'SexCreate', 'SexUpdate', 'SimpleAppointment', 'SimpleWikiPage', 'SimpleWikiPageDeprecated', 'SimpleWikiPagePermissions', 'Song', 'SongCategory', 'SongCategoryCreate', 'SongCategoryUpdate', 'SongCreate', 'SongDeprecated', 'SongSource', 'SongSourceCreate', 'SongSourceUpdate', 'SongUpdate', 'SongUsage', 'SplitTransaction', 'SplitTransactionChildCreate', 'SplitTransactionCreate', 'SplitTransactionStornoCreate', 'SplitTransactionUpdate', 'SsoLogin', 'StartStopChat', 'StatementMovement', 'StatementMovementUpdate', 'StatementStatistics', 'Status', 'StatusCreate', 'StatusUpdate', 'StoredAddress', 'StoredAddressDeprecated', 'SubscriptionGroup', 'SubscriptionGroupMeta', 'SubscriptionGroupMetaCreatedPerson', 'SubscriptionLegacyMeetingRequests', 'SubscriptionLegacyServiceRequests', 'SubscriptionMeetingRequests', 'SubscriptionPost', 'SubscriptionPostSummary', 'SubscriptionPostSummaryOptions', 'SubscriptionPublicChannel', 'SubscriptionResource', 'SubscriptionServiceRequests', 'SubscriptionUpdate', 'SumBalanceReportCreate', 'SyncAdapter', 'SyncAdapterCreate', 'SyncAdapterUpdate', 'SyncConflictCreate', 'SyncConflictData', 'SyncConflictDataCreate', 'SyncConflictUpdate', 'SyncConflicts', 'SyncEntityMapping', 'SyncEntityMappingCreate', 'SyncEntityMappingUpdate', 'SyncExecutionBehavior', 'SyncExecutionBehaviorCreate', 'SyncExecutionBehaviorDelete', 'SyncExecutionBehaviorLink', 'SyncExecutionBehaviorUpdate', 'SyncExecutionCounts', 'SyncExecutionCreate', 'SyncExecutionDetails', 'SyncExecutionDetailsFilterValue', 'SyncExecutionDetailsSystemES', 'SyncExecutionMapping', 'SyncExecutionProperty', 'SyncExecutionSummary', 'SyncExternalSystemTestCreate', 'SyncFieldMappingEntries', 'SyncFieldMappingEntryCreate', 'SyncFieldMappingUpdate', 'SyncJobConfigurationCreate', 'SyncJobConfigurationUpdate', 'SyncJobFilter', 'SyncJobFilterCreate', 'SyncJobFilters', 'SyncJobFiltersUpdate', 'SyncJobProperties', 'SyncJobPropertiesUpdate', 'SyncJobProperty', 'SyncJobPropertyCreate', 'SyncJobPropertyLists', 'SyncLog', 'SyncLogCreate', 'SyncLogCreateChangesItem', 'SyncLogJob', 'SyncLogJobExternalSystem', 'SyncLogsCreate', 'SyncLogsPersisted', 'Tag', 'TagAssignmentCreate', 'TagCreate', 'TagUpdate', 'TagWithCount', 'TargetGroup', 'TargetGroupCreate', 'TaxRate', 'TaxRateCreate', 'TaxRateUpdate', 'TaxType', 'TaxTypeCreate', 'TaxTypeUpdate', 'Transaction', 'TransactionBatchFilter', 'TransactionBatchResult', 'TransactionBatchUpdate', 'TransactionBatchUpdateChangeset', 'TransactionBulkCreateItem', 'TransactionCreate', 'TransactionDeprecated', 'TransactionPermissions', 'TransactionPurpose', 'TransactionPurposeCreate', 'TransactionPurposeUpdate', 'TransactionStornoCreate', 'TransactionSummaryCostCenter', 'TransactionSummaryCostCenterPeriods', 'TransactionSummaryCostCenterPeriodsEndDate', 'TransactionSummaryCostCenterSummary', 'TransactionSummaryCreditDebit', 'TransactionSummaryCreditDebitSummary', 'TransactionSummaryCreditDebitSummaryAccountsItem', 'TransactionSummaryDonation', 'TransactionSummaryDonationSummary', 'TransactionSummaryDonationSummaryDonatorsItem', 'TransactionUpdate', 'Translation', 'TranslationKey', 'TranslationKeyUpdate', 'TurnoverReportCreate', 'TwoFactorLoginResult', 'TwoFactorSetupActivate', 'TwoFactorSetupSecret', 'UserRule', 'UserRuleCreate', 'UserRulesUpdate', 'WebsiteDataCalendar', 'WebsiteDataCreate', 'WebsiteDataPerson', 'WebsiteDataPersonDomainData', 'WebsiteDataPostsInGroup', 'WebsiteDataPostsInGroupDomainData', 'WebsiteDataStaff', 'WebsiteDataWithoutInclude', 'Weekday', 'WidgetActionAllBirthdaysAll', 'WidgetActionAppointmentsAll', 'WidgetActionDataAppointment', 'WidgetActionDataBooking', 'WidgetActionDataEvent', 'WidgetActionDataGroup', 'WidgetActionDataPerson', 'WidgetActionDataPostExternal', 'WidgetActionDataPostInternal', 'WidgetActionDataResource', 'WidgetActionDataUrl', 'WidgetActionExchangeRequestsAll', 'WidgetActionFavoriteGroupsAll', 'WidgetActionGeneralUrl', 'WidgetActionGroupMeetingAll', 'WidgetActionMyBookingsAll', 'WidgetActionMyGroupsAll', 'WidgetActionMyResourcesAll', 'WidgetActionPostsAll', 'WidgetActionServiceRequestsAll', 'WidgetActionSongsToLearnAll', 'WidgetActionUpcomingServicesAll', 'WidgetAvatar', 'WidgetCommon', 'WidgetCommonItem', 'WidgetCommonItemDetails', 'WidgetCount', 'WidgetDate', 'WidgetDateFilterVariant1', 'WidgetDateFilterVariant1OptionsItem', 'WidgetDateItem', 'WidgetDateItemDetails', 'WidgetDateItemInfosItem', 'WidgetDateWidgetSettings', 'WidgetDetail', 'WidgetDetailItem', 'WidgetDetailItemRowEntry', 'WidgetDetailRowDomainObjects', 'WidgetDetailRowInfoLine', 'WidgetDetailRowPrimary', 'WidgetDetailRowProperties', 'WidgetDetailRowPropertiesPropertiesItem', 'WidgetDetailRowStatus', 'WidgetDetailRowStatusStatusItem', 'WidgetDetailRowTopLine', 'WidgetDomainObject', 'WidgetDomainObjectItem', 'WidgetDomainObjectItemDetails', 'WidgetDomainObjectItemInfosItem', 'WidgetGroupingOption', 'WidgetHidden', 'WidgetInfoItem', 'WidgetInfoList', 'WidgetInfoSubItem', 'WidgetItemActionAppointmentDetails', 'WidgetItemActionBirthdayDetails', 'WidgetItemActionBookingDetails', 'WidgetItemActionEventAgenda', 'WidgetItemActionEventDetails', 'WidgetItemActionEventfactDetails', 'WidgetItemActionExchangeRequests', 'WidgetItemActionGroupDetails', 'WidgetItemActionMyResourcesDetails', 'WidgetItemActionPostDetails', 'WidgetItemActionServiceRequests', 'WidgetItemActionSongsToLearnDetails', 'WidgetPost', 'WidgetPostItem', 'WidgetPostItemDetails', 'WidgetSettingsCommon', 'WidgetTopLine', 'WikiCategory', 'WikiCategoryCreate', 'WikiCategoryUpdate', 'WikiPage', 'WikiPageCreate', 'WikiPageUpdate', 'WikiSearchResult']
 
 
 class Absence(CTModel):
@@ -688,9 +688,9 @@ class AddressInterface(CTModel):
 class AddressSearchResult(CTModel):
     """"""
     address: AddressInterface
-    domain_object: _t.Union[DomainObjectOsmAddress, DomainObjectPerson, AddressSearchResultDomainObjectVariant3] = Field(validation_alias='domainObject', serialization_alias='domainObject')
+    domain_object: _t.Union[DomainObjectOsmAddress, DomainObjectPerson, AddressSearchResultDomainObjectCampusOrChurch] = Field(validation_alias='domainObject', serialization_alias='domainObject')
 
-class AddressSearchResultDomainObjectVariant3(CTModel):
+class AddressSearchResultDomainObjectCampusOrChurch(CTModel):
     """
     Compact, domain-independent representation for displaying a link to a ChurchTools object. It is not the full resource returned by the object’s own API.
     """
@@ -9008,16 +9008,7 @@ class GetGroupMemberstatusResponseItem(CTModel):
     name: str
     """Translated name of the member status."""
 
-class GetGroupsGroupIdMemberfieldsDataItemVariant1(CTModel):
-    """"""
-    field: GroupMemberFieldPerson
-    """
-    A global person field configured for this group’s membership/signup UI. id identifies the configuration row; dbField.id identifies the underlying person field used in the /memberfields/person/{fieldId} path.
-    """
-    type_: _t.Union[_t.Literal['person'], str] = Field(validation_alias='type', serialization_alias='type')
-    """Allowed values: `person`."""
-
-class GetGroupsGroupIdMemberfieldsDataItemVariant2(CTModel):
+class GetGroupsGroupIdMemberfieldsDataItemGroup(CTModel):
     """"""
     field: GroupMemberFieldGroup
     """
@@ -9025,6 +9016,15 @@ class GetGroupsGroupIdMemberfieldsDataItemVariant2(CTModel):
     """
     type_: _t.Union[_t.Literal['group'], str] = Field(validation_alias='type', serialization_alias='type')
     """Allowed values: `group`."""
+
+class GetGroupsGroupIdMemberfieldsDataItemPerson(CTModel):
+    """"""
+    field: GroupMemberFieldPerson
+    """
+    A global person field configured for this group’s membership/signup UI. id identifies the configuration row; dbField.id identifies the underlying person field used in the /memberfields/person/{fieldId} path.
+    """
+    type_: _t.Union[_t.Literal['person'], str] = Field(validation_alias='type', serialization_alias='type')
+    """Allowed values: `person`."""
 
 class GetGroupsGroupIdMembersAutomationMigrationPreviewData(CTModel):
     """"""
@@ -12629,7 +12629,7 @@ class MembershipAutomationRule(CTModel):
     """
     id: str
     name: str
-    when_absent: _t.Union[MembershipAutomationPassEffect, MembershipAutomationRuleWhenAbsentVariant2, MembershipAutomationRuleWhenAbsentVariant3] = Field(validation_alias='whenAbsent', serialization_alias='whenAbsent')
+    when_absent: _t.Union[MembershipAutomationPassEffect, MembershipAutomationRuleWhenAbsentRemove, MembershipAutomationRuleWhenAbsentAddOrUpdate] = Field(validation_alias='whenAbsent', serialization_alias='whenAbsent')
     """
     Effect when the person matches and has no membership at the start of planning. `add` requests admission, `update` only contributes assignments if another rule creates the membership, `remove` vetoes admission and `pass` does nothing. Version 1 accepts only one rule.
     """
@@ -12643,16 +12643,7 @@ class MembershipAutomationRule(CTModel):
     Policy for owned existing memberships. The current role's effect takes precedence over the current status's effect, then default. Used by whenPresent for matches and whenNoMatch for non-matches or persons outside scope; whenNoMatch never creates a membership. Persons excluded by the archived/deceased inclusion toggles bypass role overrides and use the status effect or default.
     """
 
-class MembershipAutomationRuleWhenAbsentVariant2(CTModel):
-    """"""
-    operation: str
-    values: _t.Optional[MembershipAutomationValues] = Field(default=None, deprecated=True)
-    """
-    Omitted values preserve current values on update and use normal defaults on creation. Null explicitly empties a nullable value; {default: true} restores its configured default. Role and status cannot be null.
-    Removed in ChurchTools 3.140.2; only older servers send or read it.
-    """
-
-class MembershipAutomationRuleWhenAbsentVariant3(CTModel):
+class MembershipAutomationRuleWhenAbsentAddOrUpdate(CTModel):
     """"""
     operation: _t.Union[_t.Literal['add', 'update'], str]
     """Allowed values: `add`, `update`."""
@@ -12660,6 +12651,18 @@ class MembershipAutomationRuleWhenAbsentVariant3(CTModel):
     """
     Omitted values preserve current values on update and use normal defaults on creation. Null explicitly empties a nullable value; {default: true} restores its configured default. Role and status cannot be null.
     """
+
+class MembershipAutomationRuleWhenAbsentCreate(CTModel):
+    """Removed in ChurchTools 3.140.2."""
+    operation: str
+    values: MembershipAutomationValues
+    """
+    Omitted values preserve current values on update and use normal defaults on creation. Null explicitly empties a nullable value; {default: true} restores its configured default. Role and status cannot be null.
+    """
+
+class MembershipAutomationRuleWhenAbsentRemove(CTModel):
+    """"""
+    operation: str
 
 class MembershipAutomationRun(CTModel):
     """"""
@@ -12765,42 +12768,42 @@ class MembershipAutomationStatusPolicy(CTModel):
     """
     Policy for owned existing memberships. The current role's effect takes precedence over the current status's effect, then default. Used by whenPresent for matches and whenNoMatch for non-matches or persons outside scope; whenNoMatch never creates a membership. Persons excluded by the archived/deceased inclusion toggles bypass role overrides and use the status effect or default.
     """
-    by_role: _t.Optional[StrMap[_t.Union[MembershipAutomationPassEffect, MembershipAutomationStatusPolicyByRoleValueVariant1Variant2, MembershipAutomationStatusPolicyByRoleValueVariant1Variant3, MembershipAutomationStatusPolicyByRoleValueVariant1Variant4, MembershipAutomationStatusPolicyByRoleValueVariant2]]] = Field(default=None, validation_alias='byRole', serialization_alias='byRole')
+    by_role: _t.Optional[StrMap[_t.Union[MembershipAutomationPassEffect, MembershipAutomationStatusPolicyByRoleValueVariant1Retain, MembershipAutomationStatusPolicyByRoleValueVariant1Update, MembershipAutomationStatusPolicyByRoleValueVariant1Remove, MembershipAutomationStatusPolicyByRoleValueVariant2]]] = Field(default=None, validation_alias='byRole', serialization_alias='byRole')
     """
     Keys are current role IDs from the target group's group type. These override byStatus and default, without evaluating a self-membership probe. A retain effect without assignments may specify groupCondition, evaluated on the target group for each reconciliation batch. A false condition falls back to byStatus or default; an unknown condition preserves the membership. Ignored for persons excluded by the archived/deceased scope toggles.
     """
-    by_status: _t.Optional[StrMap[_t.Union[MembershipAutomationPassEffect, MembershipAutomationStatusPolicyByRoleValueVariant1Variant2, MembershipAutomationStatusPolicyByRoleValueVariant1Variant3, MembershipAutomationStatusPolicyByRoleValueVariant1Variant4]]] = Field(default=None, validation_alias='byStatus', serialization_alias='byStatus')
+    by_status: _t.Optional[StrMap[_t.Union[MembershipAutomationPassEffect, MembershipAutomationStatusPolicyByRoleValueVariant1Retain, MembershipAutomationStatusPolicyByRoleValueVariant1Update, MembershipAutomationStatusPolicyByRoleValueVariant1Remove]]] = Field(default=None, validation_alias='byStatus', serialization_alias='byStatus')
     """
     Keys are existing membership statuses from GroupMemberStatus, including waiting. These select inputs, not allowed output statuses.
     """
-    default: _t.Union[MembershipAutomationPassEffect, MembershipAutomationStatusPolicyByRoleValueVariant1Variant2, MembershipAutomationStatusPolicyByRoleValueVariant1Variant3, MembershipAutomationStatusPolicyByRoleValueVariant1Variant4]
+    default: _t.Union[MembershipAutomationPassEffect, MembershipAutomationStatusPolicyByRoleValueVariant1Retain, MembershipAutomationStatusPolicyByRoleValueVariant1Update, MembershipAutomationStatusPolicyByRoleValueVariant1Remove]
     """
     `pass` makes no assignment. `update` assigns values without requiring membership. `retain` requires continued membership and may assign values. `ifUnclaimed: true` limits an update or removal to memberships no rule retains. A conditional update must assign at least one property or custom field. It overrides conditional removal and merges with ordinary updates in rule order. Unconditional `remove` overrides retention.
     """
 
-class MembershipAutomationStatusPolicyByRoleValueVariant1Variant2(CTModel):
-    """"""
-    operation: str
-    values: _t.Optional[MembershipAutomationValues] = Field(default=None)
-    """
-    Omitted values preserve current values on update and use normal defaults on creation. Null explicitly empties a nullable value; {default: true} restores its configured default. Role and status cannot be null.
-    """
-
-class MembershipAutomationStatusPolicyByRoleValueVariant1Variant3(CTModel):
+class MembershipAutomationStatusPolicyByRoleValueVariant1Remove(CTModel):
     """"""
     if_unclaimed: _t.Optional[bool] = Field(default=None, validation_alias='ifUnclaimed', serialization_alias='ifUnclaimed')
     """Since ChurchTools 3.140.2."""
     operation: str
+
+class MembershipAutomationStatusPolicyByRoleValueVariant1Retain(CTModel):
+    """"""
+    operation: str
     values: _t.Optional[MembershipAutomationValues] = Field(default=None)
     """
     Omitted values preserve current values on update and use normal defaults on creation. Null explicitly empties a nullable value; {default: true} restores its configured default. Role and status cannot be null.
-    Since ChurchTools 3.140.2.
     """
 
-class MembershipAutomationStatusPolicyByRoleValueVariant1Variant4(CTModel):
+class MembershipAutomationStatusPolicyByRoleValueVariant1Update(CTModel):
     """"""
     if_unclaimed: _t.Optional[bool] = Field(default=None, validation_alias='ifUnclaimed', serialization_alias='ifUnclaimed')
+    """Since ChurchTools 3.140.2."""
     operation: str
+    values: MembershipAutomationValues
+    """
+    Omitted values preserve current values on update and use normal defaults on creation. Null explicitly empties a nullable value; {default: true} restores its configured default. Role and status cannot be null.
+    """
 
 class MembershipAutomationStatusPolicyByRoleValueVariant2(CTModel):
     """"""
@@ -13858,130 +13861,11 @@ class PermissionPersonSummarySelection(CTModel):
 
 class PermissionPersonWithOrigins(CTModel):
     """"""
-    origins: _t.List[_t.Union[PermissionPersonWithOriginsOriginsItemVariant1, PermissionPersonWithOriginsOriginsItemVariant2, PermissionPersonWithOriginsOriginsItemVariant3, PermissionPersonWithOriginsOriginsItemVariant4, PermissionPersonWithOriginsOriginsItemVariant5, PermissionPersonWithOriginsOriginsItemVariant6, PermissionPersonWithOriginsOriginsItemVariant7]]
+    origins: _t.List[_t.Union[PermissionPersonWithOriginsOriginsItemLoggedIn, PermissionPersonWithOriginsOriginsItemSuperAdmin, PermissionPersonWithOriginsOriginsItemPublicUser, PermissionPersonWithOriginsOriginsItemPerson, PermissionPersonWithOriginsOriginsItemStatus, PermissionPersonWithOriginsOriginsItemGroupRole, PermissionPersonWithOriginsOriginsItemGroupTypeRole]]
     """Sources that contribute the requested permission selection"""
     person_id: int = Field(validation_alias='personId', serialization_alias='personId')
 
-class PermissionPersonWithOriginsOriginsItemVariant1(CTModel):
-    """"""
-    contributes_unrestricted: _t.Optional[bool] = Field(default=None, validation_alias='contributesUnrestricted', serialization_alias='contributesUnrestricted')
-    """
-    This source contributes unrestricted indirect coverage after revocations. Unlike unrestricted, this describes its remaining contribution, not the original assignment.
-    Since ChurchTools 3.139.0.
-    """
-    revoked_by_group_role_id: _t.Optional[int] = Field(default=None, validation_alias='revokedByGroupRoleId', serialization_alias='revokedByGroupRoleId')
-    """
-    If set, this group type role permission is revoked by the group role with this ID and does not contribute to the effective value
-    """
-    unrestricted: _t.Optional[bool] = Field(default=None)
-    """
-    This source has an explicit unrestricted (-1) assignment. This is provenance, not an assertion that its remaining contribution is unrestricted after revocations; use value and indirectValue.
-    Since ChurchTools 3.139.0.
-    """
-    value: _t.Union[bool, int, _t.List[int]]
-    """
-    Value this source contributes: `true` for simple permissions, a number for level permissions (e.g. security levels) or a list of IDs for data permissions
-    """
-    type_: _t.Union[_t.Literal['loggedIn'], str] = Field(validation_alias='type', serialization_alias='type')
-    """Allowed values: `loggedIn`."""
-
-class PermissionPersonWithOriginsOriginsItemVariant2(CTModel):
-    """"""
-    contributes_unrestricted: _t.Optional[bool] = Field(default=None, validation_alias='contributesUnrestricted', serialization_alias='contributesUnrestricted')
-    """
-    This source contributes unrestricted indirect coverage after revocations. Unlike unrestricted, this describes its remaining contribution, not the original assignment.
-    Since ChurchTools 3.139.0.
-    """
-    revoked_by_group_role_id: _t.Optional[int] = Field(default=None, validation_alias='revokedByGroupRoleId', serialization_alias='revokedByGroupRoleId')
-    """
-    If set, this group type role permission is revoked by the group role with this ID and does not contribute to the effective value
-    """
-    unrestricted: _t.Optional[bool] = Field(default=None)
-    """
-    This source has an explicit unrestricted (-1) assignment. This is provenance, not an assertion that its remaining contribution is unrestricted after revocations; use value and indirectValue.
-    Since ChurchTools 3.139.0.
-    """
-    value: _t.Union[bool, int, _t.List[int]]
-    """
-    Value this source contributes: `true` for simple permissions, a number for level permissions (e.g. security levels) or a list of IDs for data permissions
-    """
-    type_: _t.Union[_t.Literal['superAdmin'], str] = Field(validation_alias='type', serialization_alias='type')
-    """Allowed values: `superAdmin`."""
-
-class PermissionPersonWithOriginsOriginsItemVariant3(CTModel):
-    """"""
-    contributes_unrestricted: _t.Optional[bool] = Field(default=None, validation_alias='contributesUnrestricted', serialization_alias='contributesUnrestricted')
-    """
-    This source contributes unrestricted indirect coverage after revocations. Unlike unrestricted, this describes its remaining contribution, not the original assignment.
-    Since ChurchTools 3.139.0.
-    """
-    revoked_by_group_role_id: _t.Optional[int] = Field(default=None, validation_alias='revokedByGroupRoleId', serialization_alias='revokedByGroupRoleId')
-    """
-    If set, this group type role permission is revoked by the group role with this ID and does not contribute to the effective value
-    """
-    unrestricted: _t.Optional[bool] = Field(default=None)
-    """
-    This source has an explicit unrestricted (-1) assignment. This is provenance, not an assertion that its remaining contribution is unrestricted after revocations; use value and indirectValue.
-    Since ChurchTools 3.139.0.
-    """
-    value: _t.Union[bool, int, _t.List[int]]
-    """
-    Value this source contributes: `true` for simple permissions, a number for level permissions (e.g. security levels) or a list of IDs for data permissions
-    """
-    type_: _t.Union[_t.Literal['publicUser'], str] = Field(validation_alias='type', serialization_alias='type')
-    """Allowed values: `publicUser`."""
-
-class PermissionPersonWithOriginsOriginsItemVariant4(CTModel):
-    """"""
-    contributes_unrestricted: _t.Optional[bool] = Field(default=None, validation_alias='contributesUnrestricted', serialization_alias='contributesUnrestricted')
-    """
-    This source contributes unrestricted indirect coverage after revocations. Unlike unrestricted, this describes its remaining contribution, not the original assignment.
-    Since ChurchTools 3.139.0.
-    """
-    revoked_by_group_role_id: _t.Optional[int] = Field(default=None, validation_alias='revokedByGroupRoleId', serialization_alias='revokedByGroupRoleId')
-    """
-    If set, this group type role permission is revoked by the group role with this ID and does not contribute to the effective value
-    """
-    unrestricted: _t.Optional[bool] = Field(default=None)
-    """
-    This source has an explicit unrestricted (-1) assignment. This is provenance, not an assertion that its remaining contribution is unrestricted after revocations; use value and indirectValue.
-    Since ChurchTools 3.139.0.
-    """
-    value: _t.Union[bool, int, _t.List[int]]
-    """
-    Value this source contributes: `true` for simple permissions, a number for level permissions (e.g. security levels) or a list of IDs for data permissions
-    """
-    person_id: int = Field(validation_alias='personId', serialization_alias='personId')
-    """ID of the person the permission is set on directly"""
-    type_: _t.Union[_t.Literal['person'], str] = Field(validation_alias='type', serialization_alias='type')
-    """Allowed values: `person`."""
-
-class PermissionPersonWithOriginsOriginsItemVariant5(CTModel):
-    """"""
-    contributes_unrestricted: _t.Optional[bool] = Field(default=None, validation_alias='contributesUnrestricted', serialization_alias='contributesUnrestricted')
-    """
-    This source contributes unrestricted indirect coverage after revocations. Unlike unrestricted, this describes its remaining contribution, not the original assignment.
-    Since ChurchTools 3.139.0.
-    """
-    revoked_by_group_role_id: _t.Optional[int] = Field(default=None, validation_alias='revokedByGroupRoleId', serialization_alias='revokedByGroupRoleId')
-    """
-    If set, this group type role permission is revoked by the group role with this ID and does not contribute to the effective value
-    """
-    unrestricted: _t.Optional[bool] = Field(default=None)
-    """
-    This source has an explicit unrestricted (-1) assignment. This is provenance, not an assertion that its remaining contribution is unrestricted after revocations; use value and indirectValue.
-    Since ChurchTools 3.139.0.
-    """
-    value: _t.Union[bool, int, _t.List[int]]
-    """
-    Value this source contributes: `true` for simple permissions, a number for level permissions (e.g. security levels) or a list of IDs for data permissions
-    """
-    status_id: int = Field(validation_alias='statusId', serialization_alias='statusId')
-    """ID of the person status that grants the permission"""
-    type_: _t.Union[_t.Literal['status'], str] = Field(validation_alias='type', serialization_alias='type')
-    """Allowed values: `status`."""
-
-class PermissionPersonWithOriginsOriginsItemVariant6(CTModel):
+class PermissionPersonWithOriginsOriginsItemGroupRole(CTModel):
     """"""
     contributes_unrestricted: _t.Optional[bool] = Field(default=None, validation_alias='contributesUnrestricted', serialization_alias='contributesUnrestricted')
     """
@@ -14014,7 +13898,7 @@ class PermissionPersonWithOriginsOriginsItemVariant6(CTModel):
     type_: _t.Union[_t.Literal['groupRole'], str] = Field(validation_alias='type', serialization_alias='type')
     """Allowed values: `groupRole`."""
 
-class PermissionPersonWithOriginsOriginsItemVariant7(CTModel):
+class PermissionPersonWithOriginsOriginsItemGroupTypeRole(CTModel):
     """"""
     contributes_unrestricted: _t.Optional[bool] = Field(default=None, validation_alias='contributesUnrestricted', serialization_alias='contributesUnrestricted')
     """
@@ -14046,6 +13930,125 @@ class PermissionPersonWithOriginsOriginsItemVariant7(CTModel):
     """Whether the permission reaches the target group through inheritance from a superior group"""
     type_: _t.Union[_t.Literal['groupTypeRole'], str] = Field(validation_alias='type', serialization_alias='type')
     """Allowed values: `groupTypeRole`."""
+
+class PermissionPersonWithOriginsOriginsItemLoggedIn(CTModel):
+    """"""
+    contributes_unrestricted: _t.Optional[bool] = Field(default=None, validation_alias='contributesUnrestricted', serialization_alias='contributesUnrestricted')
+    """
+    This source contributes unrestricted indirect coverage after revocations. Unlike unrestricted, this describes its remaining contribution, not the original assignment.
+    Since ChurchTools 3.139.0.
+    """
+    revoked_by_group_role_id: _t.Optional[int] = Field(default=None, validation_alias='revokedByGroupRoleId', serialization_alias='revokedByGroupRoleId')
+    """
+    If set, this group type role permission is revoked by the group role with this ID and does not contribute to the effective value
+    """
+    unrestricted: _t.Optional[bool] = Field(default=None)
+    """
+    This source has an explicit unrestricted (-1) assignment. This is provenance, not an assertion that its remaining contribution is unrestricted after revocations; use value and indirectValue.
+    Since ChurchTools 3.139.0.
+    """
+    value: _t.Union[bool, int, _t.List[int]]
+    """
+    Value this source contributes: `true` for simple permissions, a number for level permissions (e.g. security levels) or a list of IDs for data permissions
+    """
+    type_: _t.Union[_t.Literal['loggedIn'], str] = Field(validation_alias='type', serialization_alias='type')
+    """Allowed values: `loggedIn`."""
+
+class PermissionPersonWithOriginsOriginsItemPerson(CTModel):
+    """"""
+    contributes_unrestricted: _t.Optional[bool] = Field(default=None, validation_alias='contributesUnrestricted', serialization_alias='contributesUnrestricted')
+    """
+    This source contributes unrestricted indirect coverage after revocations. Unlike unrestricted, this describes its remaining contribution, not the original assignment.
+    Since ChurchTools 3.139.0.
+    """
+    revoked_by_group_role_id: _t.Optional[int] = Field(default=None, validation_alias='revokedByGroupRoleId', serialization_alias='revokedByGroupRoleId')
+    """
+    If set, this group type role permission is revoked by the group role with this ID and does not contribute to the effective value
+    """
+    unrestricted: _t.Optional[bool] = Field(default=None)
+    """
+    This source has an explicit unrestricted (-1) assignment. This is provenance, not an assertion that its remaining contribution is unrestricted after revocations; use value and indirectValue.
+    Since ChurchTools 3.139.0.
+    """
+    value: _t.Union[bool, int, _t.List[int]]
+    """
+    Value this source contributes: `true` for simple permissions, a number for level permissions (e.g. security levels) or a list of IDs for data permissions
+    """
+    person_id: int = Field(validation_alias='personId', serialization_alias='personId')
+    """ID of the person the permission is set on directly"""
+    type_: _t.Union[_t.Literal['person'], str] = Field(validation_alias='type', serialization_alias='type')
+    """Allowed values: `person`."""
+
+class PermissionPersonWithOriginsOriginsItemPublicUser(CTModel):
+    """"""
+    contributes_unrestricted: _t.Optional[bool] = Field(default=None, validation_alias='contributesUnrestricted', serialization_alias='contributesUnrestricted')
+    """
+    This source contributes unrestricted indirect coverage after revocations. Unlike unrestricted, this describes its remaining contribution, not the original assignment.
+    Since ChurchTools 3.139.0.
+    """
+    revoked_by_group_role_id: _t.Optional[int] = Field(default=None, validation_alias='revokedByGroupRoleId', serialization_alias='revokedByGroupRoleId')
+    """
+    If set, this group type role permission is revoked by the group role with this ID and does not contribute to the effective value
+    """
+    unrestricted: _t.Optional[bool] = Field(default=None)
+    """
+    This source has an explicit unrestricted (-1) assignment. This is provenance, not an assertion that its remaining contribution is unrestricted after revocations; use value and indirectValue.
+    Since ChurchTools 3.139.0.
+    """
+    value: _t.Union[bool, int, _t.List[int]]
+    """
+    Value this source contributes: `true` for simple permissions, a number for level permissions (e.g. security levels) or a list of IDs for data permissions
+    """
+    type_: _t.Union[_t.Literal['publicUser'], str] = Field(validation_alias='type', serialization_alias='type')
+    """Allowed values: `publicUser`."""
+
+class PermissionPersonWithOriginsOriginsItemStatus(CTModel):
+    """"""
+    contributes_unrestricted: _t.Optional[bool] = Field(default=None, validation_alias='contributesUnrestricted', serialization_alias='contributesUnrestricted')
+    """
+    This source contributes unrestricted indirect coverage after revocations. Unlike unrestricted, this describes its remaining contribution, not the original assignment.
+    Since ChurchTools 3.139.0.
+    """
+    revoked_by_group_role_id: _t.Optional[int] = Field(default=None, validation_alias='revokedByGroupRoleId', serialization_alias='revokedByGroupRoleId')
+    """
+    If set, this group type role permission is revoked by the group role with this ID and does not contribute to the effective value
+    """
+    unrestricted: _t.Optional[bool] = Field(default=None)
+    """
+    This source has an explicit unrestricted (-1) assignment. This is provenance, not an assertion that its remaining contribution is unrestricted after revocations; use value and indirectValue.
+    Since ChurchTools 3.139.0.
+    """
+    value: _t.Union[bool, int, _t.List[int]]
+    """
+    Value this source contributes: `true` for simple permissions, a number for level permissions (e.g. security levels) or a list of IDs for data permissions
+    """
+    status_id: int = Field(validation_alias='statusId', serialization_alias='statusId')
+    """ID of the person status that grants the permission"""
+    type_: _t.Union[_t.Literal['status'], str] = Field(validation_alias='type', serialization_alias='type')
+    """Allowed values: `status`."""
+
+class PermissionPersonWithOriginsOriginsItemSuperAdmin(CTModel):
+    """"""
+    contributes_unrestricted: _t.Optional[bool] = Field(default=None, validation_alias='contributesUnrestricted', serialization_alias='contributesUnrestricted')
+    """
+    This source contributes unrestricted indirect coverage after revocations. Unlike unrestricted, this describes its remaining contribution, not the original assignment.
+    Since ChurchTools 3.139.0.
+    """
+    revoked_by_group_role_id: _t.Optional[int] = Field(default=None, validation_alias='revokedByGroupRoleId', serialization_alias='revokedByGroupRoleId')
+    """
+    If set, this group type role permission is revoked by the group role with this ID and does not contribute to the effective value
+    """
+    unrestricted: _t.Optional[bool] = Field(default=None)
+    """
+    This source has an explicit unrestricted (-1) assignment. This is provenance, not an assertion that its remaining contribution is unrestricted after revocations; use value and indirectValue.
+    Since ChurchTools 3.139.0.
+    """
+    value: _t.Union[bool, int, _t.List[int]]
+    """
+    Value this source contributes: `true` for simple permissions, a number for level permissions (e.g. security levels) or a list of IDs for data permissions
+    """
+    type_: _t.Union[_t.Literal['superAdmin'], str] = Field(validation_alias='type', serialization_alias='type')
+    """Allowed values: `superAdmin`."""
 
 class PermissionPersons(CTModel):
     """
@@ -14142,7 +14145,7 @@ class PermissionWithOrigins(CTModel):
     """
     module: str
     """Module the permission belongs to"""
-    origins: _t.List[_t.Union[PermissionPersonWithOriginsOriginsItemVariant1, PermissionPersonWithOriginsOriginsItemVariant2, PermissionPersonWithOriginsOriginsItemVariant3, PermissionPersonWithOriginsOriginsItemVariant4, PermissionPersonWithOriginsOriginsItemVariant5, PermissionPersonWithOriginsOriginsItemVariant6, PermissionPersonWithOriginsOriginsItemVariant7]]
+    origins: _t.List[_t.Union[PermissionPersonWithOriginsOriginsItemLoggedIn, PermissionPersonWithOriginsOriginsItemSuperAdmin, PermissionPersonWithOriginsOriginsItemPublicUser, PermissionPersonWithOriginsOriginsItemPerson, PermissionPersonWithOriginsOriginsItemStatus, PermissionPersonWithOriginsOriginsItemGroupRole, PermissionPersonWithOriginsOriginsItemGroupTypeRole]]
     redundant_data_ids: _t.Optional[_t.List[_t.Optional[int]]] = Field(default=None, validation_alias='redundantDataIds', serialization_alias='redundantDataIds')
     """
     Safely removable redundant direct selections. Null identifies a boolean assignment. A finite selection never makes an explicit -1 redundant; maximum-level redundancy requires at least the direct level. Propagated assignments are excluded.
@@ -15339,12 +15342,17 @@ class PostSimulateBody(CTModel):
     """"""
     person_id: int = Field(validation_alias='personId', serialization_alias='personId')
 
-class PostSongsSongIdArrangementsArrangementIdFilesCcliBodyVariant1(CTModel):
+class PostSongsSongIdArrangementsArrangementIdFilesCcliBodyChordPro(CTModel):
     """"""
-    type_: _t.Union[_t.Literal['lyrics'], str] = Field(validation_alias='type', serialization_alias='type')
-    """Allowed values: `lyrics`."""
+    key: _t.Union[_t.Literal['A', 'A#', 'A#m', 'Ab', 'Abm', 'Am', 'B', 'B#', 'B#m', 'Bb', 'Bbm', 'Bm', 'C', 'C#', 'C#m', 'Cb', 'Cbm', 'Cm', 'D', 'D#', 'D#m', 'Db', 'Dbm', 'Dm', 'E', 'E#', 'E#m', 'Eb', 'Ebm', 'Em', 'F', 'F#', 'F#m', 'Fb', 'Fbm', 'Fm', 'G', 'G#', 'G#m', 'Gb', 'Gbm', 'Gm'], str]
+    """
+    Supported musical keys. A–G use international note names (B is German H); `b` means flat, `#` means sharp, and `m` means minor. Values without `m` are major. Enharmonic spellings are accepted as separate values.
+    Allowed values: `A`, `A#`, `A#m`, `Ab`, `Abm`, `Am`, `B`, `B#`, `B#m`, `Bb`, `Bbm`, `Bm`, `C`, `C#`, `C#m`, `Cb`, `Cbm`, `Cm`, `D`, `D#`, `D#m`, `Db`, `Dbm`, `Dm`, `E`, `E#`, `E#m`, `Eb`, `Ebm`, `Em`, ….
+    """
+    type_: _t.Union[_t.Literal['chordPro'], str] = Field(validation_alias='type', serialization_alias='type')
+    """Allowed values: `chordPro`."""
 
-class PostSongsSongIdArrangementsArrangementIdFilesCcliBodyVariant2(CTModel):
+class PostSongsSongIdArrangementsArrangementIdFilesCcliBodyChordSheet(CTModel):
     """"""
     columns: _t.Optional[_t.Union[_t.Literal[1, 2], int]] = Field(default=None)
     """Allowed values: `1`, `2`."""
@@ -15358,15 +15366,10 @@ class PostSongsSongIdArrangementsArrangementIdFilesCcliBodyVariant2(CTModel):
     type_: _t.Union[_t.Literal['chordSheet'], str] = Field(validation_alias='type', serialization_alias='type')
     """Allowed values: `chordSheet`."""
 
-class PostSongsSongIdArrangementsArrangementIdFilesCcliBodyVariant3(CTModel):
+class PostSongsSongIdArrangementsArrangementIdFilesCcliBodyLyrics(CTModel):
     """"""
-    key: _t.Union[_t.Literal['A', 'A#', 'A#m', 'Ab', 'Abm', 'Am', 'B', 'B#', 'B#m', 'Bb', 'Bbm', 'Bm', 'C', 'C#', 'C#m', 'Cb', 'Cbm', 'Cm', 'D', 'D#', 'D#m', 'Db', 'Dbm', 'Dm', 'E', 'E#', 'E#m', 'Eb', 'Ebm', 'Em', 'F', 'F#', 'F#m', 'Fb', 'Fbm', 'Fm', 'G', 'G#', 'G#m', 'Gb', 'Gbm', 'Gm'], str]
-    """
-    Supported musical keys. A–G use international note names (B is German H); `b` means flat, `#` means sharp, and `m` means minor. Values without `m` are major. Enharmonic spellings are accepted as separate values.
-    Allowed values: `A`, `A#`, `A#m`, `Ab`, `Abm`, `Am`, `B`, `B#`, `B#m`, `Bb`, `Bbm`, `Bm`, `C`, `C#`, `C#m`, `Cb`, `Cbm`, `Cm`, `D`, `D#`, `D#m`, `Db`, `Dbm`, `Dm`, `E`, `E#`, `E#m`, `Eb`, `Ebm`, `Em`, ….
-    """
-    type_: _t.Union[_t.Literal['chordPro'], str] = Field(validation_alias='type', serialization_alias='type')
-    """Allowed values: `chordPro`."""
+    type_: _t.Union[_t.Literal['lyrics'], str] = Field(validation_alias='type', serialization_alias='type')
+    """Allowed values: `lyrics`."""
 
 class PostSummarySubscriptionOptions(CTModel):
     """"""
@@ -21687,3 +21690,51 @@ class WikiSearchResult(CTModel):
     preview: str
     """Search excerpt, possibly empty, with Markdown emphasis for matching text."""
     type_: str = Field(validation_alias='type', serialization_alias='type')
+
+#: Deprecated name of `AddressSearchResultDomainObjectCampusOrChurch`.
+AddressSearchResultDomainObjectVariant3 = AddressSearchResultDomainObjectCampusOrChurch
+
+#: Deprecated name of `GetGroupsGroupIdMemberfieldsDataItemPerson`.
+GetGroupsGroupIdMemberfieldsDataItemVariant1 = GetGroupsGroupIdMemberfieldsDataItemPerson
+
+#: Deprecated name of `GetGroupsGroupIdMemberfieldsDataItemGroup`.
+GetGroupsGroupIdMemberfieldsDataItemVariant2 = GetGroupsGroupIdMemberfieldsDataItemGroup
+
+#: Deprecated name of `MembershipAutomationRuleWhenAbsentCreate`.
+MembershipAutomationRuleWhenAbsentVariant2 = MembershipAutomationRuleWhenAbsentCreate
+
+#: Deprecated name of `MembershipAutomationStatusPolicyByRoleValueVariant1Update`.
+MembershipAutomationStatusPolicyByRoleValueVariant1Variant2 = MembershipAutomationStatusPolicyByRoleValueVariant1Update
+
+#: Deprecated name of `MembershipAutomationStatusPolicyByRoleValueVariant1Remove`.
+MembershipAutomationStatusPolicyByRoleValueVariant1Variant3 = MembershipAutomationStatusPolicyByRoleValueVariant1Remove
+
+#: Deprecated name of `PermissionPersonWithOriginsOriginsItemLoggedIn`.
+PermissionPersonWithOriginsOriginsItemVariant1 = PermissionPersonWithOriginsOriginsItemLoggedIn
+
+#: Deprecated name of `PermissionPersonWithOriginsOriginsItemSuperAdmin`.
+PermissionPersonWithOriginsOriginsItemVariant2 = PermissionPersonWithOriginsOriginsItemSuperAdmin
+
+#: Deprecated name of `PermissionPersonWithOriginsOriginsItemPublicUser`.
+PermissionPersonWithOriginsOriginsItemVariant3 = PermissionPersonWithOriginsOriginsItemPublicUser
+
+#: Deprecated name of `PermissionPersonWithOriginsOriginsItemPerson`.
+PermissionPersonWithOriginsOriginsItemVariant4 = PermissionPersonWithOriginsOriginsItemPerson
+
+#: Deprecated name of `PermissionPersonWithOriginsOriginsItemStatus`.
+PermissionPersonWithOriginsOriginsItemVariant5 = PermissionPersonWithOriginsOriginsItemStatus
+
+#: Deprecated name of `PermissionPersonWithOriginsOriginsItemGroupRole`.
+PermissionPersonWithOriginsOriginsItemVariant6 = PermissionPersonWithOriginsOriginsItemGroupRole
+
+#: Deprecated name of `PermissionPersonWithOriginsOriginsItemGroupTypeRole`.
+PermissionPersonWithOriginsOriginsItemVariant7 = PermissionPersonWithOriginsOriginsItemGroupTypeRole
+
+#: Deprecated name of `PostSongsSongIdArrangementsArrangementIdFilesCcliBodyLyrics`.
+PostSongsSongIdArrangementsArrangementIdFilesCcliBodyVariant1 = PostSongsSongIdArrangementsArrangementIdFilesCcliBodyLyrics
+
+#: Deprecated name of `PostSongsSongIdArrangementsArrangementIdFilesCcliBodyChordSheet`.
+PostSongsSongIdArrangementsArrangementIdFilesCcliBodyVariant2 = PostSongsSongIdArrangementsArrangementIdFilesCcliBodyChordSheet
+
+#: Deprecated name of `PostSongsSongIdArrangementsArrangementIdFilesCcliBodyChordPro`.
+PostSongsSongIdArrangementsArrangementIdFilesCcliBodyVariant3 = PostSongsSongIdArrangementsArrangementIdFilesCcliBodyChordPro

@@ -37,7 +37,25 @@ HISTORY = Path(__file__).resolve().parent / "spec" / "history"
 REMOVED_OPS: dict[str, str] = {}
 # Model name of an earlier client version -> its name now, when the spec renamed or merged
 # a schema. The old name stays as a deprecated alias (Python and Rust).
-MODEL_ALIASES: dict[str, str] = {}
+MODEL_ALIASES: dict[str, str] = {
+    # 0.6.0: oneOf variants are named after their discriminator value instead of their position.
+    "AddressSearchResultDomainObjectVariant3": "AddressSearchResultDomainObjectCampusOrChurch",
+    "GetGroupsGroupIdMemberfieldsDataItemVariant1": "GetGroupsGroupIdMemberfieldsDataItemPerson",
+    "GetGroupsGroupIdMemberfieldsDataItemVariant2": "GetGroupsGroupIdMemberfieldsDataItemGroup",
+    "MembershipAutomationRuleWhenAbsentVariant2": "MembershipAutomationRuleWhenAbsentCreate",
+    "MembershipAutomationStatusPolicyByRoleValueVariant1Variant2": "MembershipAutomationStatusPolicyByRoleValueVariant1Update",
+    "MembershipAutomationStatusPolicyByRoleValueVariant1Variant3": "MembershipAutomationStatusPolicyByRoleValueVariant1Remove",
+    "PermissionPersonWithOriginsOriginsItemVariant1": "PermissionPersonWithOriginsOriginsItemLoggedIn",
+    "PermissionPersonWithOriginsOriginsItemVariant2": "PermissionPersonWithOriginsOriginsItemSuperAdmin",
+    "PermissionPersonWithOriginsOriginsItemVariant3": "PermissionPersonWithOriginsOriginsItemPublicUser",
+    "PermissionPersonWithOriginsOriginsItemVariant4": "PermissionPersonWithOriginsOriginsItemPerson",
+    "PermissionPersonWithOriginsOriginsItemVariant5": "PermissionPersonWithOriginsOriginsItemStatus",
+    "PermissionPersonWithOriginsOriginsItemVariant6": "PermissionPersonWithOriginsOriginsItemGroupRole",
+    "PermissionPersonWithOriginsOriginsItemVariant7": "PermissionPersonWithOriginsOriginsItemGroupTypeRole",
+    "PostSongsSongIdArrangementsArrangementIdFilesCcliBodyVariant1": "PostSongsSongIdArrangementsArrangementIdFilesCcliBodyLyrics",
+    "PostSongsSongIdArrangementsArrangementIdFilesCcliBodyVariant2": "PostSongsSongIdArrangementsArrangementIdFilesCcliBodyChordSheet",
+    "PostSongsSongIdArrangementsArrangementIdFilesCcliBodyVariant3": "PostSongsSongIdArrangementsArrangementIdFilesCcliBodyChordPro",
+}
 
 
 def version_key(version: str) -> tuple[int, ...]:
