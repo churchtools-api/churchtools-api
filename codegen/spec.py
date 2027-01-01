@@ -271,7 +271,8 @@ class Schemas:
 
         for key in ("oneOf", "anyOf"):
             if key in s:
-                members = [self.type_of(m, f"{hint}Variant{i + 1}") for i, m in enumerate(s[key])]
+                names = variant_names(s[key])
+                members = [self.type_of(m, f"{hint}{name}") for m, name in zip(s[key], names, strict=True)]
                 t = union(members)
                 return opt(t) if nullable else t
         if "allOf" in s:
@@ -347,6 +348,34 @@ def prim(t: str | None, s: dict) -> T:
         fmt = s.get("format")
         return T("date") if fmt == "date" else T("datetime") if fmt == "date-time" else T("str")
     return {"integer": T("int"), "number": T("float"), "boolean": T("bool")}.get(t or "", ANY)
+
+
+def variant_names(members: list) -> list[str]:
+    """Name suffixes for the members of a oneOf/anyOf.
+
+    Where the object members share a property that tells them apart (a `const`, or an `enum` of values no other
+    member has, such as `operation`), each is named after its value(s): `…Keep`, `…AddOrUpdate`. So a name keeps its
+    meaning when ChurchTools reorders or inserts variants. Otherwise the position decides (`…Variant1`).
+    """
+    fallback = [f"Variant{i + 1}" for i in range(len(members))]
+    objects = [merge_object(m)[0] if isinstance(m, dict) and is_object(m) else None for m in members]
+    if len(members) < 2 or any(o is None for o in objects):
+        return fallback
+    for key in sorted(set.intersection(*(set(o) for o in objects))):
+        values = []
+        for o in objects:
+            p = o[key] if isinstance(o[key], dict) else {}
+            v = [p["const"]] if "const" in p else [e for e in p.get("enum") or [] if e is not None]
+            values.append(v if v and all(isinstance(x, (str, int)) and not isinstance(x, bool) for x in v) else None)
+        if any(v is None for v in values):
+            continue
+        flat = [x for v in values for x in v]
+        if len(flat) != len(set(flat)):
+            continue
+        names = ["Or".join(pascal(str(x)) for x in v) for v in values]
+        if len(set(names)) == len(names):
+            return names
+    return fallback
 
 
 def is_object(s: dict) -> bool:

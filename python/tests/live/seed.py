@@ -172,13 +172,14 @@ class Seed:
         self.undo("device", lambda: c.persons.devices.delete(me, f"{PREFIX}-device"))
 
     def membership_automation(self) -> None:
-        """A disabled automation (adds the current user, keeps everyone else) with one preview run."""
+        """A disabled automation (changes nobody) with one preview run."""
         me = self.me
         if not self.raw("GET", "/config").get("feature_probe_automations"):
             self.raw("PUT", "/config", {"feature_probe_automations": True})
             self.undo("automation feature", lambda: self.raw("PUT", "/config", {"feature_probe_automations": False}))
         gid = self.group("Automatisierung")  # deleting the group deletes its automation and runs
-        keep = {"default": {"operation": "keep"}}
+        # Format since ChurchTools 3.140.2: `whenNoMatch` per rule, `pass` instead of `keep`.
+        keep = {"default": {"operation": "pass"}}
         definition = {
             "schemaVersion": 1,
             "scope": {"includeArchivedPersons": False, "includeDeceasedPersons": False},
@@ -187,11 +188,11 @@ class Seed:
                     "id": "me",
                     "name": f"{PREFIX} Regel",
                     "condition": {"probe": "probe-person-field", "data": {"fieldKey": "id", "operator": "eq", "value": me}},
-                    "whenAbsent": {"operation": "keep"},
+                    "whenAbsent": {"operation": "pass"},
                     "whenPresent": keep,
+                    "whenNoMatch": keep,
                 }
             ],
-            "whenNoMatch": keep,
         }
         automation = self.raw("POST", f"/groups/{gid}/members/automation", {"name": PREFIX, "definition": definition})["data"]
         run = self.raw(

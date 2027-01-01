@@ -214,3 +214,14 @@ def test_example_values_respect_enums() -> None:
     assert ex.json_example(s, T("str", values=("active",)), "status", example="bogus") == "active"
     assert ex.json_example(s, T("str"), "email") == "anna@example.org"
     assert ex.json_example(s, T("str"), "url") == "https://example.org"
+
+
+def test_variants_are_named_after_their_discriminator() -> None:
+    def op(value: object, key: str = "const") -> dict:
+        return {"type": "object", "properties": {"operation": {key: value}, "values": {"type": "object"}}}
+
+    assert spec.variant_names([op("keep"), op("create")]) == ["Keep", "Create"]
+    assert spec.variant_names([op("pass"), op(["add", "update"], "enum")]) == ["Pass", "AddOrUpdate"]
+    # Without a property that tells the variants apart, the position decides.
+    assert spec.variant_names([op("keep"), op("keep")]) == ["Variant1", "Variant2"]
+    assert spec.variant_names([op("keep"), {"type": "string"}]) == ["Variant1", "Variant2"]

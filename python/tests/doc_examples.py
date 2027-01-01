@@ -5036,7 +5036,7 @@ def example_get_groups_groupid_members_automation_migration_preview(client: ct.C
 def example_post_groups_groupid_members_automation(client: ct.Client) -> None:
     result = client.groups.members.automation.create(
         42,
-        definition=ct.models.MembershipAutomationDefinition.model_validate({"rules": [{"condition": {}, "id": "members", "name": "Members with email", "whenAbsent": {}, "whenPresent": {}}], "schemaVersion": 1, "scope": {"includeArchivedPersons": False, "includeDeceasedPersons": False}, "whenNoMatch": {"default": {"operation": "keep"}}}),
+        definition=ct.models.MembershipAutomationDefinition.model_validate({"rules": [{"condition": {}, "id": "members", "name": "Members with email", "whenAbsent": {}, "whenPresent": {}}], "schemaVersion": 1, "scope": {"includeArchivedPersons": False, "includeDeceasedPersons": False}}),
         name="Membership with email",
     )
     print(result.name)
@@ -5249,7 +5249,7 @@ def example_post_songs_songid_arrangements_arrangementid_files_ccli(client: ct.C
     for file in client.songs.arrangements.files.ccli(
         42,
         42,
-        body=ct.models.PostSongsSongIdArrangementsArrangementIdFilesCcliBodyVariant1.model_validate({"type": "lyrics"}),
+        body=ct.models.PostSongsSongIdArrangementsArrangementIdFilesCcliBodyLyrics.model_validate({"type": "lyrics"}),
     ):
         print(file.name)
 

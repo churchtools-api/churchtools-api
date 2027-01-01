@@ -288,7 +288,7 @@
    "address": "AddressInterface / AddressInterface",
    "domainObject": "union / serde_json::Value"
   },
-  "AddressSearchResultDomainObjectVariant3": {
+  "AddressSearchResultDomainObjectCampusOrChurch": {
    "apiUrl": "opt[str] / Option<String>",
    "color": "opt[union] / serde_json::Value",
    "domainIdentifier": "str / String",
@@ -4175,12 +4175,12 @@
    "id": "str / String",
    "name": "str / String"
   },
-  "GetGroupsGroupIdMemberfieldsDataItemVariant1": {
-   "field": "GroupMemberFieldPerson / GroupMemberFieldPerson",
+  "GetGroupsGroupIdMemberfieldsDataItemGroup": {
+   "field": "GroupMemberFieldGroup / GroupMemberFieldGroup",
    "type": "str / String"
   },
-  "GetGroupsGroupIdMemberfieldsDataItemVariant2": {
-   "field": "GroupMemberFieldGroup / GroupMemberFieldGroup",
+  "GetGroupsGroupIdMemberfieldsDataItemPerson": {
+   "field": "GroupMemberFieldPerson / GroupMemberFieldPerson",
    "type": "str / String"
   },
   "GetGroupsGroupIdMembersAutomationMigrationPreviewData": {
@@ -5865,6 +5865,7 @@
    "type": "str / String"
   },
   "MembershipAutomation": {
+   "configurationWarnings": "opt[list[MembershipAutomationConfigurationWarningsItem]] / Option<Vec<MembershipAutomationConfigurationWarningsItem>>",
    "definition": "MembershipAutomationDefinition / MembershipAutomationDefinition",
    "description": "opt[str] / Option<String>",
    "id": "int / i64",
@@ -5873,6 +5874,10 @@
    "revision": "int / i64",
    "status": "str / String",
    "targetGroupId": "int / i64"
+  },
+  "MembershipAutomationConfigurationWarningsItem": {
+   "code": "str / String",
+   "ruleId": "str / String"
   },
   "MembershipAutomationControl": {
    "automationId": "int / i64",
@@ -5895,7 +5900,7 @@
    "rules": "list[MembershipAutomationRule] / Vec<MembershipAutomationRule>",
    "schemaVersion": "int / i64",
    "scope": "MembershipAutomationDefinitionScope / MembershipAutomationDefinitionScope",
-   "whenNoMatch": "MembershipAutomationStatusPolicy / MembershipAutomationStatusPolicy"
+   "whenNoMatch": "opt[MembershipAutomationStatusPolicy] / Option<MembershipAutomationStatusPolicy>"
   },
   "MembershipAutomationDefinitionScope": {
    "condition": "opt[union] / serde_json::Value",
@@ -5924,16 +5929,27 @@
    "legacyBehavior": "str / String",
    "path": "str / String"
   },
+  "MembershipAutomationPassEffect": {
+   "operation": "str / String"
+  },
   "MembershipAutomationRule": {
    "condition": "union / serde_json::Value",
    "id": "str / String",
    "name": "str / String",
    "whenAbsent": "union / serde_json::Value",
+   "whenNoMatch": "opt[MembershipAutomationStatusPolicy] / Option<MembershipAutomationStatusPolicy>",
    "whenPresent": "MembershipAutomationStatusPolicy / MembershipAutomationStatusPolicy"
   },
-  "MembershipAutomationRuleWhenAbsentVariant2": {
+  "MembershipAutomationRuleWhenAbsentAddOrUpdate": {
    "operation": "str / String",
    "values": "MembershipAutomationValues / MembershipAutomationValues"
+  },
+  "MembershipAutomationRuleWhenAbsentCreate": {
+   "operation": "str / String",
+   "values": "MembershipAutomationValues / MembershipAutomationValues"
+  },
+  "MembershipAutomationRuleWhenAbsentRemove": {
+   "operation": "str / String"
   },
   "MembershipAutomationRun": {
    "automationId": "int / i64",
@@ -5951,12 +5967,20 @@
   "MembershipAutomationRunSample": {
    "after": "opt[MembershipAutomationMembershipState] / Option<MembershipAutomationMembershipState>",
    "before": "opt[MembershipAutomationMembershipState] / Option<MembershipAutomationMembershipState>",
+   "contributingRuleIds": "opt[list[str]] / Option<Vec<String>>",
    "errorCode": "opt[str] / Option<String>",
    "operation": "opt[str] / Option<String>",
    "outcome": "str / String",
    "personId": "int / i64",
    "reason": "str / String",
-   "ruleId": "opt[str] / Option<String>"
+   "ruleId": "opt[str] / Option<String>",
+   "ruleOutcomes": "opt[list[MembershipAutomationRunSampleRuleOutcomesItem]] / Option<Vec<MembershipAutomationRunSampleRuleOutcomesItem>>"
+  },
+  "MembershipAutomationRunSampleRuleOutcomesItem": {
+   "action": "opt[str] / Option<String>",
+   "ifUnclaimed": "opt[bool] / Option<bool>",
+   "outcome": "str / String",
+   "ruleId": "str / String"
   },
   "MembershipAutomationRunSummary": {
    "applied": "opt[int] / Option<i64>",
@@ -5968,22 +5992,35 @@
    "matched": "opt[int] / Option<i64>",
    "noMatch": "opt[int] / Option<i64>",
    "planned": "opt[int] / Option<i64>",
+   "rules": "opt[list[MembershipAutomationRunSummaryRulesItem]] / Option<Vec<MembershipAutomationRunSummaryRulesItem>>",
    "samples": "opt[list[MembershipAutomationRunSample]] / Option<Vec<MembershipAutomationRunSample>>",
    "unchanged": "opt[int] / Option<i64>",
    "unknown": "opt[int] / Option<i64>",
    "unmanaged": "opt[int] / Option<i64>"
+  },
+  "MembershipAutomationRunSummaryRulesItem": {
+   "matched": "int / i64",
+   "noMatch": "int / i64",
+   "ruleId": "str / String",
+   "unknown": "int / i64"
   },
   "MembershipAutomationStatusPolicy": {
    "byRole": "opt[map[union]] / Option<std::collections::BTreeMap<String, serde_json::Value>>",
    "byStatus": "opt[map[union]] / Option<std::collections::BTreeMap<String, serde_json::Value>>",
    "default": "union / serde_json::Value"
   },
-  "MembershipAutomationStatusPolicyByRoleValueVariant1Variant2": {
+  "MembershipAutomationStatusPolicyByRoleValueVariant1Remove": {
+   "ifUnclaimed": "opt[bool] / Option<bool>",
+   "operation": "str / String"
+  },
+  "MembershipAutomationStatusPolicyByRoleValueVariant1Retain": {
+   "operation": "str / String",
+   "values": "opt[MembershipAutomationValues] / Option<MembershipAutomationValues>"
+  },
+  "MembershipAutomationStatusPolicyByRoleValueVariant1Update": {
+   "ifUnclaimed": "opt[bool] / Option<bool>",
    "operation": "str / String",
    "values": "MembershipAutomationValues / MembershipAutomationValues"
-  },
-  "MembershipAutomationStatusPolicyByRoleValueVariant1Variant3": {
-   "operation": "str / String"
   },
   "MembershipAutomationStatusPolicyByRoleValueVariant2": {
    "groupCondition": "union / serde_json::Value",
@@ -6458,44 +6495,7 @@
    "origins": "list[union] / Vec<serde_json::Value>",
    "personId": "int / i64"
   },
-  "PermissionPersonWithOriginsOriginsItemVariant1": {
-   "contributesUnrestricted": "opt[bool] / Option<bool>",
-   "revokedByGroupRoleId": "opt[int] / Option<i64>",
-   "type": "str / String",
-   "unrestricted": "opt[bool] / Option<bool>",
-   "value": "union / serde_json::Value"
-  },
-  "PermissionPersonWithOriginsOriginsItemVariant2": {
-   "contributesUnrestricted": "opt[bool] / Option<bool>",
-   "revokedByGroupRoleId": "opt[int] / Option<i64>",
-   "type": "str / String",
-   "unrestricted": "opt[bool] / Option<bool>",
-   "value": "union / serde_json::Value"
-  },
-  "PermissionPersonWithOriginsOriginsItemVariant3": {
-   "contributesUnrestricted": "opt[bool] / Option<bool>",
-   "revokedByGroupRoleId": "opt[int] / Option<i64>",
-   "type": "str / String",
-   "unrestricted": "opt[bool] / Option<bool>",
-   "value": "union / serde_json::Value"
-  },
-  "PermissionPersonWithOriginsOriginsItemVariant4": {
-   "contributesUnrestricted": "opt[bool] / Option<bool>",
-   "personId": "int / i64",
-   "revokedByGroupRoleId": "opt[int] / Option<i64>",
-   "type": "str / String",
-   "unrestricted": "opt[bool] / Option<bool>",
-   "value": "union / serde_json::Value"
-  },
-  "PermissionPersonWithOriginsOriginsItemVariant5": {
-   "contributesUnrestricted": "opt[bool] / Option<bool>",
-   "revokedByGroupRoleId": "opt[int] / Option<i64>",
-   "statusId": "int / i64",
-   "type": "str / String",
-   "unrestricted": "opt[bool] / Option<bool>",
-   "value": "union / serde_json::Value"
-  },
-  "PermissionPersonWithOriginsOriginsItemVariant6": {
+  "PermissionPersonWithOriginsOriginsItemGroupRole": {
    "contributesUnrestricted": "opt[bool] / Option<bool>",
    "groupId": "int / i64",
    "groupRoleId": "int / i64",
@@ -6506,12 +6506,49 @@
    "unrestricted": "opt[bool] / Option<bool>",
    "value": "union / serde_json::Value"
   },
-  "PermissionPersonWithOriginsOriginsItemVariant7": {
+  "PermissionPersonWithOriginsOriginsItemGroupTypeRole": {
    "contributesUnrestricted": "opt[bool] / Option<bool>",
    "groupId": "opt[int] / Option<i64>",
    "groupTypeId": "int / i64",
    "groupTypeRoleId": "int / i64",
    "inherited": "bool / bool",
+   "revokedByGroupRoleId": "opt[int] / Option<i64>",
+   "type": "str / String",
+   "unrestricted": "opt[bool] / Option<bool>",
+   "value": "union / serde_json::Value"
+  },
+  "PermissionPersonWithOriginsOriginsItemLoggedIn": {
+   "contributesUnrestricted": "opt[bool] / Option<bool>",
+   "revokedByGroupRoleId": "opt[int] / Option<i64>",
+   "type": "str / String",
+   "unrestricted": "opt[bool] / Option<bool>",
+   "value": "union / serde_json::Value"
+  },
+  "PermissionPersonWithOriginsOriginsItemPerson": {
+   "contributesUnrestricted": "opt[bool] / Option<bool>",
+   "personId": "int / i64",
+   "revokedByGroupRoleId": "opt[int] / Option<i64>",
+   "type": "str / String",
+   "unrestricted": "opt[bool] / Option<bool>",
+   "value": "union / serde_json::Value"
+  },
+  "PermissionPersonWithOriginsOriginsItemPublicUser": {
+   "contributesUnrestricted": "opt[bool] / Option<bool>",
+   "revokedByGroupRoleId": "opt[int] / Option<i64>",
+   "type": "str / String",
+   "unrestricted": "opt[bool] / Option<bool>",
+   "value": "union / serde_json::Value"
+  },
+  "PermissionPersonWithOriginsOriginsItemStatus": {
+   "contributesUnrestricted": "opt[bool] / Option<bool>",
+   "revokedByGroupRoleId": "opt[int] / Option<i64>",
+   "statusId": "int / i64",
+   "type": "str / String",
+   "unrestricted": "opt[bool] / Option<bool>",
+   "value": "union / serde_json::Value"
+  },
+  "PermissionPersonWithOriginsOriginsItemSuperAdmin": {
+   "contributesUnrestricted": "opt[bool] / Option<bool>",
    "revokedByGroupRoleId": "opt[int] / Option<i64>",
    "type": "str / String",
    "unrestricted": "opt[bool] / Option<bool>",
@@ -7212,17 +7249,17 @@
   "PostSimulateBody": {
    "personId": "int / i64"
   },
-  "PostSongsSongIdArrangementsArrangementIdFilesCcliBodyVariant1": {
+  "PostSongsSongIdArrangementsArrangementIdFilesCcliBodyChordPro": {
+   "key": "str / String",
    "type": "str / String"
   },
-  "PostSongsSongIdArrangementsArrangementIdFilesCcliBodyVariant2": {
+  "PostSongsSongIdArrangementsArrangementIdFilesCcliBodyChordSheet": {
    "columns": "opt[int] / Option<i64>",
    "key": "str / String",
    "style": "opt[str] / Option<String>",
    "type": "str / String"
   },
-  "PostSongsSongIdArrangementsArrangementIdFilesCcliBodyVariant3": {
-   "key": "str / String",
+  "PostSongsSongIdArrangementsArrangementIdFilesCcliBodyLyrics": {
    "type": "str / String"
   },
   "PostSummarySubscriptionOptions": {

@@ -36,6 +36,11 @@
        "default": {
         "operation": "keep"
        }
+      },
+      "whenNoMatch": {
+       "default": {
+        "operation": "pass"
+       }
       }
      }
     ],
@@ -68,7 +73,23 @@
       "after": null,
       "personId": 1,
       "outcome": "match",
-      "ruleId": "me"
+      "ruleId": "me",
+      "ruleOutcomes": [
+       {
+        "ruleId": "me",
+        "outcome": "match",
+        "action": "pass"
+       }
+      ],
+      "contributingRuleIds": []
+     }
+    ],
+    "rules": [
+     {
+      "ruleId": "me",
+      "matched": 1,
+      "noMatch": 0,
+      "unknown": 0
      }
     ]
    },

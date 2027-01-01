@@ -13,6 +13,35 @@ Jede Version hat denselben Aufbau, `codegen/changelog.py` prüft ihn:
 - Danach nur die Abschnitte, die etwas enthalten, in dieser Reihenfolge: `### Inkompatibel` (jeweils mit dem, was
   beim Umstieg zu ändern ist), `### Neu`, `### Geändert`, `### Korrigiert`.
 
+## [Unreleased]
+
+ChurchTools 3.140.2 (Build 32976) · 898 Operationen · 1203 Modelle
+
+Update auf ChurchTools 3.140.2, das die Mitgliedschafts-Automatisierung in Gruppen umbaut; Varianten tragen jetzt
+feste Namen.
+
+### Inkompatibel
+
+- `MembershipAutomationDefinition.when_no_match` ist optional (Rust: `Option<MembershipAutomationStatusPolicy>`) und
+  veraltet: Seit 3.140.2 steht die Regel für Personen ohne Treffer in jeder Regel
+  (`MembershipAutomationRule.when_no_match`). Ein 3.140.2-Server liefert das Feld nicht mehr und lehnt eine Definition
+  im alten Format ab; die Wirkung `keep` heißt dort `pass` (`MembershipAutomationPassEffect`), `create` heißt `add`.
+- Beim Anlegen von Automatisierungs-Regeln (`MembershipAutomationRule.when_absent`, `MembershipAutomationStatusPolicy`)
+  nehmen die Felder nur noch die Modelle von 3.140.2 an: `MembershipAutomationPassEffect` statt
+  `MembershipAutomationKeepEffect`, `MembershipAutomationRuleWhenAbsentAddOrUpdate` statt
+  `MembershipAutomationRuleWhenAbsentVariant2`. Antworten älterer Server werden weiter gelesen.
+
+### Neu
+
+- Varianten einer Auswahl (oneOf) heißen nach dem Wert, der sie unterscheidet, statt nach ihrer Position, etwa
+  `MembershipAutomationRuleWhenAbsentCreate` statt `MembershipAutomationRuleWhenAbsentVariant2` oder
+  `PermissionPersonWithOriginsOriginsItemPerson` statt `PermissionPersonWithOriginsOriginsItemVariant4`. So behält ein
+  Name seine Bedeutung, wenn ChurchTools Varianten umsortiert oder ergänzt. Die bisherigen Namen bleiben als veraltete
+  Aliase erhalten.
+- ChurchTools 3.140.2: `MembershipAutomationRule.when_no_match`, `MembershipAutomation.configuration_warnings`,
+  `MembershipAutomationRunSummary.rules`, `MembershipAutomationRunSample.rule_outcomes` und
+  `MembershipAutomationRunSample.contributing_rule_ids` (statt `rule_id`, das veraltet ist).
+
 ## [0.5.0] – 2027-01-01
 
 ChurchTools 3.140.1 (Build 32974) · 898 Operationen · 1196 Modelle
