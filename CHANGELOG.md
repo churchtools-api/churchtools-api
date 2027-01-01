@@ -26,6 +26,10 @@ feste Namen.
   veraltet: Seit 3.140.2 steht die Regel für Personen ohne Treffer in jeder Regel
   (`MembershipAutomationRule.when_no_match`). Ein 3.140.2-Server liefert das Feld nicht mehr und lehnt eine Definition
   im alten Format ab; die Wirkung `keep` heißt dort `pass` (`MembershipAutomationPassEffect`), `create` heißt `add`.
+- Beim Anlegen von Automatisierungs-Regeln (`MembershipAutomationRule.when_absent`, `MembershipAutomationStatusPolicy`)
+  nehmen die Felder nur noch die Modelle von 3.140.2 an: `MembershipAutomationPassEffect` statt
+  `MembershipAutomationKeepEffect`, `MembershipAutomationRuleWhenAbsentAddOrUpdate` statt
+  `MembershipAutomationRuleWhenAbsentVariant2`. Antworten älterer Server werden weiter gelesen.
 
 ### Neu
 
