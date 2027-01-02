@@ -293,7 +293,10 @@ fn http_client() -> reqwest::blocking::ClientBuilder {
     // so rustls does not pull in aws-lc-rs; `ring` is installed here instead,
     // unless the application has already chosen a provider.
     if rustls::crypto::CryptoProvider::get_default().is_none() {
-        let _ = rustls::crypto::ring::default_provider().install_default();
+        // Deprecated since rustls 0.23.48 only because ring has no post-quantum key exchange;
+        // the provider itself is unchanged. Switching to aws-lc-rs is a separate decision (build needs CMake).
+        #[allow(deprecated)]
+        let _ =rustls::crypto::ring::default_provider().install_default();
     }
     reqwest::blocking::Client::builder()
         .user_agent(USER_AGENT)
