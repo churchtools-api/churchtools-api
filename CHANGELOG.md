@@ -13,7 +13,7 @@ Jede Version hat denselben Aufbau, `codegen/changelog.py` prüft ihn:
 - Danach nur die Abschnitte, die etwas enthalten, in dieser Reihenfolge: `### Inkompatibel` (jeweils mit dem, was
   beim Umstieg zu ändern ist), `### Neu`, `### Geändert`, `### Korrigiert`.
 
-## [Unreleased]
+## [0.6.1] – 2027-01-02
 
 ChurchTools 3.140.2 (Build 32976) · 898 Operationen · 1203 Modelle
 
