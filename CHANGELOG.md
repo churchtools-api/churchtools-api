@@ -13,6 +13,18 @@ Jede Version hat denselben Aufbau, `codegen/changelog.py` prüft ihn:
 - Danach nur die Abschnitte, die etwas enthalten, in dieser Reihenfolge: `### Inkompatibel` (jeweils mit dem, was
   beim Umstieg zu ändern ist), `### Neu`, `### Geändert`, `### Korrigiert`.
 
+## [Unreleased]
+
+ChurchTools 3.140.2 (Build 32976) · 898 Operationen · 1203 Modelle
+
+Aktualisierte Abhängigkeiten, ohne Änderung an der API des Clients.
+
+### Geändert
+
+- Rust-Abhängigkeiten aktualisiert, darunter reqwest 0.13.6, rustls 0.23.49, serde 1.0.230, serde_json 1.0.158,
+  chrono 0.4.46 und thiserror 2.0.31. TLS läuft weiter über rustls mit `ring`; rustls markiert diesen Anbieter seit
+  0.23.48 als veraltet, weil er keinen Post-Quanten-Schlüsselaustausch kann, an der Verbindung selbst ändert sich nichts.
+
 ## [0.6.0] – 2027-01-01
 
 ChurchTools 3.140.2 (Build 32976) · 898 Operationen · 1203 Modelle
